@@ -867,9 +867,21 @@ function runSim(){
  setTimeout(one,50);
 }
 
+/* ================= PWA install ================= */
+let installEvt=null;
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); installEvt=e; const b=$('tInstall'); if(b) b.style.display=''; });
+addEventListener('appinstalled',()=>{ installEvt=null; const b=$('tInstall'); if(b) b.style.display='none'; });
+function setupInstall(){
+ const standalone=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
+ if(standalone) return;
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&location.protocol.startsWith('http')) $('iosHint').style.display='';
+ $('tInstall').addEventListener('click',async()=>{ if(!installEvt) return; installEvt.prompt(); try{ await installEvt.userChoice; }catch(e){} installEvt=null; $('tInstall').style.display='none'; });
+}
+
 /* ================= boot ================= */
 function boot(){
- fit(); wire();
+ fit(); wire(); setupInstall();
  AUD.musicOn=SAVE.music; AUD.sfxOn=SAVE.sfx; AUD.mVol=SAVE.mVol; AUD.sVol=SAVE.sVol; syncSettings();
  if(SIM){ runSim(); return; }
  if(Q.get('stage')){ startBattle(+Q.get('stage')); }

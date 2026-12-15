@@ -1,6 +1,6 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.1.1';
+const GAME_VER = '0.1.2';
 const FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 const WORLD = 3400, LANE_TOP = 400, LANE_BOT = 582, VW = 1280, VH = 720;
 

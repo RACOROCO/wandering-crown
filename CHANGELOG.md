@@ -1,5 +1,10 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.2 — 2026-12-15 · Home-screen install (PWA)
+- The game can now be **installed as an app** from the phone browser like the other games: `manifest.json` (fullscreen, landscape), service worker `sw.js` (offline play, network-first updates), crown icons 192/512.
+- Title screen shows an **⤓ Install App** button when the browser allows installing (Android Chrome); on iPhone it shows "Share ▸ Add to Home Screen".
+- Inline crown favicon.
+
 ## v0.1.1 — 2026-12-15 · Operator feedback round 1
 - Prince healing moved from SHIFT to **Q** (hold). Mending and striking now work at the same time; the prince still cannot move while mending.
 - Enemy units now **march out from the GOAL line** (the frontier). The standing garrison that waited near the frontier was removed: those units now leave the line one by one in the first seconds, and chapter bosses march out at 6 s. No enemy can stand or be knocked behind the goal line, so ranged foes can no longer shoot from a safe zone.

@@ -8,7 +8,7 @@ h2{font-size:18px;color:#fff;border-bottom:1px solid rgba(127,227,255,.25);paddi
 ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monospace;color:#9fe8ff;background:rgba(127,227,255,.1);padding:0 4px;border-radius:4px}
 .q{border-left:3px solid #7fe3ff;padding:4px 10px;background:rgba(127,227,255,.07);border-radius:0 8px 8px 0}
 .st{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-right:4px}.st.ok{background:#1f8f5a;color:#fff}.st.on{background:#2f8fd8;color:#fff}.st.no{background:#b3261e;color:#fff}</style></head><body><div class="wrap"><header><h1>방랑의 왕관 · 일일 개발 아카이브</h1><p>날짜별 운영자 지시 · 배포 버전 · 커밋 · 결정 필요 · 다음 할 일 (최신순 1일)</p></header><nav><a href="#d2026-12-15">2026-12-15</a></nav><article id="d2026-12-15"><h2>2026-12-15 · 방랑의 왕관 일일 아카이브</h2>
-<p class="q">신규 게임 「방랑의 왕관(WANDERING CROWN)」 기획서·첫 빌드 v0.1.0 제작 후, 운영자 피드백 1차(Q 회복·적 GOAL 라인 진격) 반영 v0.1.1 + 대시보드 + 모바일 점검 + GitHub 배포</p>
+<p class="q">신규 게임 「방랑의 왕관(WANDERING CROWN)」 기획서·첫 빌드 v0.1.0 제작 후, 운영자 피드백 1차(Q 회복·적 GOAL 라인 진격) 반영 v0.1.1 + 대시보드 + 모바일 점검 + GitHub 배포 · v0.1.2 앱 설치(PWA) 연동</p>
 <h3>운영자 지시</h3>
 <ul>
 <li><b>DIR-01</b> <span class="st ok">완료</span> [1차] 전쟁의 왕자 2 모티브 신규 게임 — 게임명 작명, 인기도·완성도 방안 MD 작성, MD 의거 실제 제작 (유닛 15종·모션 3종씩, 40스테이지 하한/상한, 별점 툴팁, 궁서체 영어, 고독한 황야 BGM)
@@ -27,12 +27,22 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <ul>
 <li>보고: tools/build_dashboard.py → dashboard/Dashboard_방랑의 왕관_(ver 0.1.1_26.12.15).html + index.html, 패치노트 details 접기/펴기, 40스테이지 시뮬 격자, 스크린샷.</li>
 </ul></li>
-<li><b>DIR-05</b> <span class="st on">진행 중</span> [2차] 모바일 구성 확인 후 GitHub 배포 (15분 내)
+<li><b>DIR-05</b> <span class="st ok">완료</span> [2차] 모바일 구성 확인 후 GitHub 배포 (15분 내)
 <ul>
-<li>보고: 가로 844×390 정상(스틱·STRIKE·MEND·카드 15장). 세로 화면은 가로 전환 안내 + 첫 터치 시 전체화면·가로 고정 추가. GitHub 배포 진행 중.</li>
+<li>보고: 가로 844×390 정상(스틱·STRIKE·MEND·카드 15장), 세로는 가로 전환 안내. RACOROCO/wandering-crown 공개 저장소 + Pages 배포, 라이브 페이지 PC·폰 화면 오류 0건.</li>
+</ul></li>
+<li><b>DIR-06</b> <span class="st ok">완료</span> [3차] 모바일 GitHub에서 타 게임처럼 설치 경로(앱 설치) 나오게 연동
+<ul>
+<li>보고: v0.1.2 PWA: manifest.json(전체화면·가로)·sw.js(오프라인)·아이콘 192/512, 타이틀 ⤓ Install App 버튼(안드로이드) / 아이폰은 공유 ▸ 홈 화면에 추가 안내.</li>
 </ul></li>
 </ul>
 <h3>오늘 배포한 버전</h3>
+<h4>v0.1.2 — 2026-12-15 · Home-screen install (PWA)</h4>
+<ul>
+<li>The game can now be <b>installed as an app</b> from the phone browser like the other games: <code>manifest.json</code> (fullscreen, landscape), service worker <code>sw.js</code> (offline play, network-first updates), crown icons 192/512.</li>
+<li>Title screen shows an <b>⤓ Install App</b> button when the browser allows installing (Android Chrome); on iPhone it shows &quot;Share ▸ Add to Home Screen&quot;.</li>
+<li>Inline crown favicon.</li>
+</ul>
 <h4>v0.1.1 — 2026-12-15 · Operator feedback round 1</h4>
 <ul>
 <li>Prince healing moved from SHIFT to <b>Q</b> (hold). Mending and striking now work at the same time; the prince still cannot move while mending.</li>
@@ -53,6 +63,11 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li>All UI text in English with the Gungsuh typeface.</li>
 <li>Mobile: virtual stick + STRIKE / MEND buttons, auto-fit screen.</li>
 <li>Test harness: <code>?sim=1&amp;from=1&amp;to=40&amp;up=0</code> (bot sim), <code>?stage=N&amp;bot=1</code> (watch the bot), <code>?stage=N</code> (jump to a stage).</li>
+</ul>
+<h3>커밋 (2건)</h3>
+<ul>
+<li>23:23 <code>4534ce4</code> Wandering Crown v0.1.1: Q heal with simultaneous strike, enemies march from the goal line, dev dashboard, mobile rotate prompt</li>
+<li>23:25 <code>50a05e4</code> Add inline crown favicon</li>
 </ul>
 <h3>확인한 것</h3>
 <ul>
@@ -76,5 +91,5 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>그날 대시보드 스냅숏</h3>
 <ul>
-<li><code>snapshots/2026-12-15_Dashboard_방랑의 왕관_(ver 0.1.1_26.12.15).html</code></li>
+<li><code>snapshots/2026-12-15_Dashboard_방랑의 왕관_(ver 0.1.2_26.12.15).html</code></li>
 </ul></article></div></body></html>
