@@ -3,3 +3,5 @@ dist/
 # design doc stays in Drive only (not in the public repo)
 WANDERING_CROWN_GDD.md
 __pycache__/
+# internal todo list stays in Drive only
+미결리스트.md
