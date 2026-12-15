@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0806">
+<title>Wandering Crown — The Prince's Odyssey</title>
+<style>
+:root{--gold:#e8c77a;--gold2:#f6d878;--parch:#f1e3c2;--ink:#1a120b;--edge:#6a5434;--F:"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#050302;overflow:hidden;font-family:var(--F);color:var(--parch);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+#game{position:fixed;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;background:#000}
+#cv{position:absolute;left:0;top:0;width:1280px;height:720px}
+button{font-family:var(--F)}
+.btn{display:inline-block;min-width:210px;padding:11px 26px;margin:6px;font-size:21px;letter-spacing:1px;color:var(--parch);background:linear-gradient(#3a2a1a,#20160d);border:1px solid var(--gold);border-radius:4px;box-shadow:0 0 0 3px rgba(0,0,0,.45),inset 0 0 12px rgba(232,199,122,.15);cursor:pointer;transition:transform .1s,background .15s}
+.btn:hover{background:linear-gradient(#55402a,#2a1d10);transform:translateY(-1px);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn.sm{min-width:0;font-size:15px;padding:7px 14px}
+.btn.gold{background:linear-gradient(#8a6a2a,#4a3410);color:#fff6d8}
+.scr{position:absolute;inset:0;display:none;z-index:20}
+.scr.on{display:flex}
+/* title */
+#title{flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 30%,rgba(0,0,0,.25) 100%)}
+#title .pre{font-size:20px;letter-spacing:6px;color:rgba(241,227,194,.75);margin-bottom:6px}
+#title h1{font-size:104px;font-weight:normal;letter-spacing:6px;color:var(--gold);text-shadow:0 0 30px rgba(255,190,90,.35),0 4px 0 #3a2510,0 6px 18px #000;line-height:1}
+#title h2{font-size:34px;font-weight:normal;font-style:italic;color:var(--parch);margin-top:6px;text-shadow:0 2px 8px #000}
+#title .tag{font-size:18px;color:rgba(241,227,194,.7);margin:18px 0 26px;font-style:italic}
+#title .row{display:flex;gap:4px}
+#title .keys{position:absolute;bottom:24px;left:0;right:0;font-size:15px;color:rgba(241,227,194,.6);letter-spacing:.5px}
+#title .press{margin-top:16px;font-size:16px;color:rgba(241,227,194,.55);animation:blink 2.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+#ver{position:absolute;right:14px;bottom:8px;font-size:13px;color:rgba(241,227,194,.4);z-index:30}
+.small{font-size:15px;margin:4px}
+/* parchment panel */
+.panel{margin:auto;background:linear-gradient(#2a1f15f0,#150e08f2);border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(0,0,0,.5),0 20px 60px #000;border-radius:6px;padding:22px 30px;position:relative}
+.panel h3{font-size:34px;font-weight:normal;color:var(--gold);text-align:center;letter-spacing:3px}
+.panel .sub{text-align:center;color:rgba(241,227,194,.7);font-size:16px;margin-bottom:12px}
+/* map */
+#map .panel{width:1180px}
+.chap{margin:8px 0 10px}
+.ch-h{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid rgba(232,199,122,.3);padding-bottom:4px;margin-bottom:8px}
+.ch-n{color:var(--gold);font-size:17px;letter-spacing:2px}.ch-t{font-size:22px}
+.nodes{display:flex;gap:10px;justify-content:space-between}
+.node{width:100px;height:64px;border:1px solid var(--edge);background:linear-gradient(#3a2b1c,#1f150c);color:var(--parch);border-radius:5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .1s}
+.node:hover{transform:translateY(-2px);border-color:var(--gold)}
+.node .nn{font-size:24px}.node .nst{font-size:14px;color:var(--gold2);letter-spacing:1px}.node .nst i{font-style:normal;color:rgba(255,255,255,.15)}
+.node.boss{border-color:#a8402a;background:linear-gradient(#4a1e16,#20100a)}
+.node.cur{box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(232,199,122,.5);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold),0 0 4px rgba(232,199,122,.2)}}
+.node.lock{opacity:.35;cursor:not-allowed}
+.mapfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.mapfoot .info{font-size:18px}.mapfoot b{color:var(--gold2);font-weight:normal}
+/* brief */
+#brief .panel{width:900px;text-align:center}
+#bfCh{color:var(--gold);letter-spacing:3px;font-size:17px}
+#bfName{font-size:40px;margin:4px 0 10px;color:var(--parch)}
+#bfIntro{font-style:italic;color:rgba(241,227,194,.82);font-size:18px;line-height:1.5;margin:0 30px 14px}
+.lbl{color:var(--gold);font-size:15px;letter-spacing:2px;margin-top:10px}
+.prow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0}
+.prow canvas{width:48px;height:40px;border:1px solid rgba(232,199,122,.4);border-radius:3px;background:rgba(0,0,0,.3)}
+.prow canvas.off{opacity:.2;filter:grayscale(1)}
+#bfRange{font-size:15px;color:rgba(241,227,194,.8)}
+#bfGoals{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;font-size:17px;margin:12px 0}
+#bfGoals div{color:var(--gold2)} #bfGoals .bfb{width:100%;color:rgba(241,227,194,.6);font-size:15px}
+/* result */
+#result{align-items:center;justify-content:center}
+#result .panel{width:720px;text-align:center}
+#rsTitle{font-size:80px;font-weight:normal;letter-spacing:8px}
+#rsTitle.win{color:var(--gold);text-shadow:0 0 30px rgba(255,200,100,.5)}#rsTitle.lose{color:#d8604a;text-shadow:0 0 30px rgba(255,60,40,.4)}
+#rsSub{font-size:19px;color:rgba(241,227,194,.85);margin-bottom:16px}
+#rsStars{display:flex;justify-content:center;gap:30px;margin:8px 0 14px}
+.rst{display:flex;flex-direction:column;align-items:center;opacity:.25}
+.rst b{font-size:64px;font-weight:normal;color:#666;line-height:1}
+.rst span{font-size:15px}
+.rst.got{animation:starIn .5s both}
+.rst.got b{color:var(--gold2);text-shadow:0 0 20px rgba(255,210,100,.8)}
+@keyframes starIn{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
+#rsStats{font-size:17px;margin:6px 0}#rsShards{font-size:15px;color:rgba(241,227,194,.65);margin:8px 0 12px}
+/* armory / codex */
+#armory .panel{width:860px}
+#armList{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.arm{border:1px solid var(--edge);border-radius:5px;padding:12px 14px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.arm .an{font-size:22px;color:var(--gold)}.arm .ad{font-size:15px;color:rgba(241,227,194,.75);grid-column:1}.arm .ap{font-size:18px;color:var(--gold2);grid-column:1;letter-spacing:3px}.arm .ap i{font-style:normal;color:rgba(255,255,255,.25)}
+.arm button{grid-column:2;grid-row:1/4}
+#codex .panel{width:1200px;height:680px;display:flex;flex-direction:column}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.tab{font-size:18px;padding:5px 20px;border:1px solid var(--edge);background:transparent;color:var(--parch);cursor:pointer;border-radius:3px}
+.tab.on{border-color:var(--gold);color:var(--gold);background:rgba(232,199,122,.1)}
+#cdxList{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-right:6px;touch-action:pan-y}
+.cdx{display:flex;gap:8px;border:1px solid rgba(106,84,52,.8);border-radius:5px;padding:6px;background:rgba(0,0,0,.25)}
+.cdx canvas{width:88px;height:70px;flex:none}
+.ci .tn{font-size:17px}.ci .tr{font-size:13px}.ci .ts{font-size:12px}.ci .ts > span:first-child{width:34px}.ci .tm{font-size:12px;margin-top:2px}
+/* bottom card bar */
+#bar{position:absolute;left:0;right:0;bottom:0;height:116px;display:none;justify-content:center;align-items:flex-end;gap:4px;padding-bottom:7px;z-index:10;background:linear-gradient(to top,rgba(10,6,4,.95),rgba(10,6,4,.65) 75%,rgba(10,6,4,0))}
+.card{position:relative;width:78px;height:102px;border:1px solid var(--edge);border-radius:6px;background:linear-gradient(#2e2218,#15100b);box-shadow:inset 0 0 0 1px rgba(232,199,122,.12),0 2px 6px rgba(0,0,0,.6);cursor:pointer;overflow:hidden;transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 0 14px rgba(232,199,122,.35)}
+.card canvas{width:72px;height:56px;display:block;margin:3px auto 0}
+.card .nm{font-size:11.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;margin-top:1px}
+.card .cs{font-size:14px;text-align:center;color:var(--gold2)}
+.card .hk{position:absolute;left:3px;top:3px;font-size:13px;color:#fff;background:rgba(0,0,0,.65);border:1px solid var(--gold);border-radius:3px;padding:0 4px;line-height:16px}
+.card .lk{position:absolute;left:0;right:0;top:22px;text-align:center;font-size:12px;letter-spacing:2px;color:#d8c8a8}
+.card .cdv{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.62);pointer-events:none}
+.card.poor canvas,.card.poor .cs{filter:grayscale(.8) brightness(.6)}.card.poor .cs{color:#c86050}
+.card.locked{cursor:not-allowed;background:#0e0a07}.card.locked canvas{filter:grayscale(1) brightness(.3)}.card.locked .nm,.card.locked .cs{opacity:.35}
+/* tooltip */
+#tip{position:absolute;display:none;z-index:40;width:300px;padding:12px 14px;background:linear-gradient(#f3e6c6,#e2cfa4);color:#2a1a0c;border:1px solid #8a6a3a;border-radius:4px;box-shadow:0 0 0 3px rgba(20,12,6,.75),0 10px 30px rgba(0,0,0,.7);pointer-events:none}
+#tip .tn,.ci .tn{font-size:22px;color:#4a2410}.ci .tn{color:var(--gold)}
+#tip .tr{font-size:14px;color:#6a4a2a;margin-bottom:6px}.ci .tr{color:rgba(241,227,194,.7)}
+#tip b{font-weight:normal;color:#8a3a10}
+.ts{display:flex;align-items:center;gap:6px;font-size:15px;letter-spacing:1px;line-height:1.3}
+.ts > span:first-child{width:66px;font-size:12px;letter-spacing:1px}
+.ts .on{color:#b8741a}.ts .off{color:rgba(90,60,30,.28)}
+.ci .ts .on{color:var(--gold2)}.ci .ts .off{color:rgba(255,255,255,.15)}
+#tip .tm{font-size:13px;margin-top:6px;color:#4a3420;font-style:italic}.ci .tm{color:rgba(241,227,194,.7);font-style:italic}
+#tip .td{font-size:13px;margin-top:4px;line-height:1.4;color:#3a2816}
+#tip .tl{font-size:13px;margin-top:6px;color:#9a2a1a}
+/* pause */
+#pause{align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:35}
+#pause .panel{width:440px;text-align:center}
+.vol{display:flex;align-items:center;gap:10px;justify-content:center;font-size:15px;margin:6px}
+.vol input{width:200px;accent-color:#e8c77a}
+#pauseBtn{position:absolute;right:14px;top:96px;z-index:12;font-size:14px;padding:3px 10px;background:rgba(16,10,6,.7);color:var(--parch);border:1px solid rgba(232,199,122,.45);border-radius:4px;cursor:pointer;display:none}
+body.inbattle #pauseBtn{display:block}
+/* touch */
+#touch{position:absolute;inset:0;z-index:11;pointer-events:none;display:none}
+#touch.on{display:block}
+#stick{position:absolute;left:34px;bottom:140px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(232,199,122,.35);pointer-events:auto;touch-action:none}
+#knob{position:absolute;left:45px;top:45px;width:60px;height:60px;border-radius:50%;background:rgba(232,199,122,.35);border:2px solid rgba(232,199,122,.7)}
+.tb{position:absolute;width:112px;height:112px;border-radius:50%;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:18px;letter-spacing:1px;color:#fff;border:2px solid rgba(232,199,122,.6);background:rgba(60,30,20,.45)}
+.tb.dn{background:rgba(232,199,122,.45)}
+#tAtk{right:40px;bottom:150px}#tHeal{right:170px;bottom:140px;width:86px;height:86px;font-size:15px;background:rgba(40,80,90,.45)}
+#rot{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0b0806;color:#e8c77a;font-family:var(--F);text-align:center;font-size:22px;gap:14px}
+#rot .ph{width:60px;height:96px;border:3px solid #e8c77a;border-radius:10px;animation:rotp 2.4s infinite}
+@keyframes rotp{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
+#simOut{position:absolute;left:10px;top:10px;right:10px;bottom:10px;overflow:auto;background:rgba(0,0,0,.85);color:#bfe;font:13px monospace;white-space:pre;display:none;z-index:99;padding:10px}
+</style>
+</head>
+<body>
+<div id="rot"><div class="ph"></div><div>WANDERING CROWN</div><div style="font-size:16px;color:#f1e3c2">Turn your device sideways<br>to begin the journey</div></div>
+<div id="game">
+ <canvas id="cv" width="1280" height="720"></canvas>
+
+ <div id="title" class="scr">
+  <div class="pre">~ A TALE OF THE FALLEN REALM ~</div>
+  <h1>WANDERING CROWN</h1>
+  <h2>The Prince's Odyssey</h2>
+  <div class="tag">"Where the crown wanders, the kingdom endures."</div>
+  <button class="btn gold" id="tBegin">Begin the Journey</button>
+  <div class="row"><button class="btn sm" id="tArmory">Royal Armory</button><button class="btn sm" id="tCodex">Codex</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button></div>
+  <div class="press">press ENTER</div>
+  <div class="keys">W A S D / Arrows : move &nbsp;·&nbsp; SPACE : strike &nbsp;·&nbsp; hold Q : mend &nbsp;·&nbsp; 1 – 0 : summon &nbsp;·&nbsp; P : pause &nbsp;·&nbsp; M : music</div>
+ </div>
+
+ <div id="map" class="scr">
+  <div class="panel">
+   <h3>THE LONG ROAD</h3>
+   <div class="sub">Forty battles lie between the prince and the Obsidian Gate.</div>
+   <div id="mapGrid"></div>
+   <div class="mapfoot">
+    <div class="info">Stars <b id="mapStars">0</b> &nbsp;·&nbsp; Crown Shards <b id="mapShards">0</b></div>
+    <div><button class="btn sm" id="mArmory">Royal Armory</button><button class="btn sm" id="mCodex">Codex</button><button class="btn sm" id="mBack">Title</button></div>
+   </div>
+  </div>
+ </div>
+
+ <div id="brief" class="scr">
+  <div class="panel">
+   <div id="bfCh"></div>
+   <div id="bfName"></div>
+   <div id="bfIntro"></div>
+   <div class="lbl">YOUR MERCENARIES</div>
+   <div class="prow" id="bfAllies"></div>
+   <div id="bfRange"></div>
+   <div class="lbl">SCOUTS REPORT</div>
+   <div class="prow" id="bfEnemies"></div>
+   <div id="bfGoals"></div>
+   <button class="btn gold" id="bMarch">March  (Enter)</button><button class="btn" id="bBack">Back</button>
+  </div>
+ </div>
+
+ <div id="result" class="scr">
+  <div class="panel">
+   <h3 id="rsTitle">VICTORY</h3>
+   <div id="rsSub"></div>
+   <div id="rsStars"></div>
+   <div id="rsStats"></div>
+   <div id="rsShards"></div>
+   <button class="btn gold" id="rsNext">Next Stage</button><button class="btn" id="rsRetry">Fight Again</button><button class="btn" id="rsMap">The Road</button>
+  </div>
+ </div>
+
+ <div id="armory" class="scr">
+  <div class="panel">
+   <h3>THE ROYAL ARMORY</h3>
+   <div class="sub">Every star earned on the road becomes a Crown Shard. Shards: <b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
+   <div id="armList"></div>
+   <div style="text-align:center"><button class="btn" id="aBack">The Road</button></div>
+  </div>
+ </div>
+
+ <div id="codex" class="scr">
+  <div class="panel">
+   <h3>CODEX</h3>
+   <div class="tabs"><button class="tab on" id="cTab0">The Crown's Mercenaries</button><button class="tab" id="cTab1">The Ashen Host</button></div>
+   <div id="cdxList"></div>
+   <div style="text-align:center;margin-top:8px"><button class="btn sm" id="cBack">The Road</button></div>
+  </div>
+ </div>
+
+ <div id="pause" class="scr">
+  <div class="panel">
+   <h3>PAUSED</h3>
+   <div class="sub">The wind waits for no one.</div>
+   <button class="btn gold" id="pResume">Resume</button><br>
+   <button class="btn" id="pRestart">Restart Stage</button><br>
+   <button class="btn" id="pMap">Retreat to the Road</button><br>
+   <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button>
+   <div class="vol">Music <input type="range" class="volM" min="0" max="100"></div>
+   <div class="vol">Effects <input type="range" class="volS" min="0" max="100"></div>
+  </div>
+ </div>
+
+ <div id="bar"></div>
+ <div id="tip"></div>
+ <button id="pauseBtn">❚❚ Pause</button>
+ <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal">MEND</div><div class="tb" id="tAtk">STRIKE</div></div>
+ <div id="ver"></div>
+ <pre id="simOut"></pre>
+</div>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

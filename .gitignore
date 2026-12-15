@@ -1,0 +1,5 @@
+# shareable single-file build — regenerate with tools/build_single.py
+dist/
+# design doc stays in Drive only (not in the public repo)
+WANDERING_CROWN_GDD.md
+__pycache__/
