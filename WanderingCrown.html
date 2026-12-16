@@ -134,7 +134,7 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 #pause .panel{width:440px;text-align:center}
 .vol{display:flex;align-items:center;gap:10px;justify-content:center;font-size:15px;margin:6px}
 .vol input{width:200px;accent-color:#e8c77a}
-#pauseBtn{position:absolute;right:14px;top:96px;z-index:12;font-size:17px;padding:7px 16px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 12px rgba(57,200,255,.55);cursor:pointer;display:none;font-family:var(--F)}
+#pauseBtn{position:absolute;right:calc(14px + var(--sr,0px));top:96px;z-index:12;font-size:17px;padding:7px 16px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 12px rgba(57,200,255,.55);cursor:pointer;display:none;font-family:var(--F)}
 #pauseBtn:hover{background:rgba(20,60,80,.9)}
 body.inbattle #pauseBtn{display:block}
 kbd{display:inline-block;margin-left:10px;padding:0 6px;font:12px/18px var(--F);color:#06141c;background:rgba(223,250,255,.85);border-radius:3px;vertical-align:2px;letter-spacing:0}
@@ -144,17 +144,19 @@ body.touch kbd{display:none}
 .btn.back:hover{background:linear-gradient(#22506a,#10283a)}
 .keyhint{font-size:15px;color:#bfefff;margin:-4px 0 10px}
 /* touch */
-#touch{position:absolute;inset:0;z-index:11;pointer-events:none;display:none}
+#touch{position:absolute;inset:0;z-index:11;pointer-events:none;display:none;opacity:var(--ctrlA,1)}
+#safeProbe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body:not(.touch) .optCtrl{display:none}
 #touch.on{display:block}
-#stick{position:absolute;left:26px;bottom:128px;width:255px;height:255px;border-radius:50%;background:rgba(255,255,255,.08);border:3px solid rgba(232,199,122,.45);pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:calc(26px + var(--sl,0px));bottom:128px;width:255px;height:255px;border-radius:50%;background:rgba(255,255,255,.08);border:3px solid rgba(232,199,122,.45);pointer-events:auto;touch-action:none}
 #stick::before{content:'';position:absolute;inset:-30px;border-radius:50%}
 #knob{position:absolute;left:75px;top:75px;width:100px;height:100px;border-radius:50%;background:rgba(232,199,122,.4);border:3px solid rgba(232,199,122,.85);pointer-events:none}
 .tb{position:absolute;width:150px;height:150px;border-radius:50%;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:1px;color:#fff;text-shadow:0 2px 4px #000,0 0 8px rgba(0,0,0,.8);border:4px solid #f6d878;background:radial-gradient(circle,rgba(150,60,30,.82),rgba(70,24,12,.82));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(246,216,120,.55)}
 .tb::before{content:'';position:absolute;inset:-18px;border-radius:50%}
 .tb.dn{background:radial-gradient(circle,rgba(255,220,140,.95),rgba(200,140,50,.9));color:#2a1406;text-shadow:none;transform:scale(.94)}
-#tAtk{right:34px;bottom:140px}
-#tHeal,#tHeal2{right:212px;bottom:128px;width:124px;height:124px;font-size:23px;border-color:#9ff0ff;background:radial-gradient(circle,rgba(40,150,170,.85),rgba(14,60,74,.85));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(127,232,255,.6)}
-#tHeal2{right:auto;left:97px;bottom:430px;width:112px;height:112px;font-size:21px}
+#tAtk{right:calc(34px + var(--sr,0px));bottom:140px}
+#tHeal,#tHeal2{right:calc(212px + var(--sr,0px));bottom:128px;width:124px;height:124px;font-size:23px;border-color:#9ff0ff;background:radial-gradient(circle,rgba(40,150,170,.85),rgba(14,60,74,.85));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(127,232,255,.6)}
+#tHeal2{right:auto;left:calc(97px + var(--sl,0px));bottom:430px;width:112px;height:112px;font-size:21px}
 #tHeal.dn,#tHeal2.dn{background:radial-gradient(circle,rgba(200,255,255,.95),rgba(80,200,220,.9));color:#06202a}
 #rot{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0b0806;color:#e8c77a;font-family:var(--F);text-align:center;font-size:22px;gap:14px}
 #rot .ph{width:60px;height:96px;border:3px solid #e8c77a;border-radius:10px;animation:rotp 2.4s infinite}
@@ -165,6 +167,7 @@ body.touch kbd{display:none}
 </head>
 <body>
 <div id="rot"><div class="ph"></div><div data-i="h1">WANDERING CROWN</div><div style="font-size:16px;color:#f1e3c2" data-i="rot">Turn your device sideways<br>to begin the journey</div></div>
+<div id="safeProbe"></div>
 <div id="game">
  <canvas id="cv" width="1280" height="720"></canvas>
 
@@ -174,7 +177,7 @@ body.touch kbd{display:none}
   <h2 data-i="h2">The Prince's Odyssey</h2>
   <div class="tag" data-i="tag">"Where the crown wanders, the kingdom endures."</div>
   <button class="btn gold" id="tBegin" data-i="begin">Begin the Journey</button>
-  <div class="row"><button class="btn sm" id="tArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="tCodex" data-i="units">Units</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button></div>
+  <div class="row"><button class="btn sm" id="tArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="tCodex" data-i="units">Units</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button></div>
   <button class="btn sm" id="tInstall" style="display:none" data-i="install">⤓ Install App</button>
   <div id="iosHint" style="display:none;font-size:15px;color:#f1e3c2;margin-top:6px" data-i="iosHint">To install on iPhone: Share ▸ Add to Home Screen</div>
   <div class="langRow"><span data-i="lang">Language</span><button class="langBtn" data-l="en">EN</button><button class="langBtn" data-l="zh">中文</button><button class="langBtn" data-l="ja">日本語</button><button class="langBtn" data-l="ko">한국어</button></div>
@@ -246,7 +249,7 @@ body.touch kbd{display:none}
    <button class="btn gold" id="pResume"><span data-i="resume">Resume</span><kbd>P · Esc</kbd></button><br>
    <button class="btn" id="pRestart"><span data-i="restart">Restart Stage</span><kbd>R</kbd></button><br>
    <button class="btn back" id="pMap"><span data-i="retreat">Retreat to the Road</span><kbd>B</kbd></button><br>
-   <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button>
+   <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button>
    <div class="vol"><span data-i="music">Music</span> <input type="range" class="volM" min="0" max="100"></div>
    <div class="vol"><span data-i="sfx">Effects</span> <input type="range" class="volS" min="0" max="100"></div>
   </div>

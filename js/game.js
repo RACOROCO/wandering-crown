@@ -2,7 +2,7 @@
 'use strict';
 /* ================= save ================= */
 const SAVE_KEY='wcrown_save_v1';
-function defaultSave(){ return {v:1,unlocked:1,stars:{},best:{},up:{blade:0,vigor:0,mend:0,treasury:0,chest:0,drill:0},spent:0,music:true,sfx:true,mVol:.7,sVol:.75,gfx:'auto',lang:'en'}; }
+function defaultSave(){ return {v:1,unlocked:1,stars:{},best:{},up:{blade:0,vigor:0,mend:0,treasury:0,chest:0,drill:0},spent:0,music:true,sfx:true,mVol:.7,sVol:.75,gfx:'auto',lang:'en',ctrlA:1}; }
 function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s&&s.v===1){ const d=defaultSave(); Object.assign(d,s); d.up=Object.assign(defaultSave().up,s.up||{}); return d; } }catch(e){} return defaultSave(); }
 let SAVE=loadSave();
 function persist(){ if(SIM) return; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }catch(e){} }
@@ -608,7 +608,8 @@ function drawHUD(g,dt){
  g.fillStyle='#d8a830'; circ(g,350,44,12); g.fillStyle='#f6d878'; circ(g,350,44,8); g.fillStyle='#b88820'; g.font='bold 12px '+FONT; g.textAlign='center'; g.fillText('G',350,48);
  g.textAlign='left'; g.font='28px '+FONT; g.fillStyle=goldFlash>0&&Math.floor(goldFlash*12)%2?'#ff6a5a':'#f6d878'; g.fillText(Math.floor(G.gold),370,54);
  g.font='13px '+FONT; g.fillStyle='rgba(241,227,194,.7)'; g.fillText(L('perSec',G.inc.toFixed(1)),370,76);
- // center: stage & minimap
+ // center: stage & minimap (kept centred on wide screens)
+ g.save(); g.translate((VW-BASE_VW)/2,0);
  hudPanel(g,510,12,460,78);
  g.textAlign='center'; g.fillStyle='#f1e3c2'; g.font='17px '+FONT; g.fillText(L('stage',G.s)+'  ·  '+tx(G.si.name),740,34);
  const mx0=530, mw=420, my=52;
@@ -618,7 +619,9 @@ function drawHUD(g,dt){
  if(!P.dead){ g.fillStyle='#ffd34a'; circ(g,mx0+P.x/WORLD*mw,my+1,3.4); }
  g.fillStyle='#7fe3ff'; g.fillRect(mx0-2,my-8,2,18); g.fillStyle='#ff5a46'; g.fillRect(mx0+mw,my-8,2,18);
  g.font='12px '+FONT; g.fillStyle='rgba(241,227,194,.6)'; g.textAlign='left'; g.fillText(L('leadOne'),mx0,82); g.textAlign='right'; g.fillText(L('timePar',fmtTime(G.t),fmtTime(G.si.par)),mx0+mw,82);
- // enemy host
+ g.restore();
+ // enemy host (kept at the right edge)
+ g.save(); g.translate(VW-BASE_VW,0);
  hudPanel(g,984,12,282,78);
  const left=G.queue.length-G.qi+G.enemies.length+G.wave.length;
  g.textAlign='left'; g.font='16px '+FONT; g.fillStyle='#ff9a80'; g.fillText(L('host'),998,34);
@@ -626,8 +629,11 @@ function drawHUD(g,dt){
  g.fillStyle='rgba(0,0,0,.6)'; g.fillRect(998,42,254,12);
  g.fillStyle='#b8322a'; g.fillRect(998,42,254*Math.min(1,left/G.hostTotal),12); g.strokeStyle='rgba(232,199,122,.5)'; g.strokeRect(998.5,42.5,253,11);
  g.textAlign='left'; g.font='13px '+FONT; g.fillStyle='rgba(241,227,194,.6)'; g.fillText(L('kills',G.kills)+(TOUCHUI?'':'   ·   '+L('pauseKey')),998,74);
+ g.restore();
  // boss bar
+ g.save(); g.translate((VW-BASE_VW)/2,0);
  const B=G.bossRef; if(B&&!B.dead){ hudPanel(g,340,100,600,40); g.textAlign='center'; g.font='15px '+FONT; g.fillStyle='#ffcf80'; g.fillText(tx(B.def.name).toUpperCase(),640,116); g.fillStyle='rgba(0,0,0,.6)'; g.fillRect(356,122,568,10); g.fillStyle='#d8402a'; g.fillRect(356,122,568*B.hp/B.mhp,10); }
+ g.restore();
  // banner
  if(G.banner){ const b=G.banner; b.t+=dt/G.slow; const k=b.t/b.dur; if(k>=1) G.banner=null; else {
   const a=k<.12?k/.12:(k>.8?(1-k)/.2:1); g.globalAlpha=a; g.textAlign='center';
@@ -804,7 +810,10 @@ function togglePause(on){
  if(MODE!=='battle'||!G||G.over) return;
  G.paused=on!=null?on:!G.paused; $('pause').classList.toggle('on',G.paused); syncSettings();
 }
+const CTRL_STEPS=[1,.8,.6,.4,.25];
+function applyCtrlAlpha(){ $('touch').style.setProperty('--ctrlA',SAVE.ctrlA); }
 function syncSettings(){
+ applyCtrlAlpha(); document.querySelectorAll('.optCtrl').forEach(b=>b.textContent=L('ctrl')+': '+Math.round(SAVE.ctrlA*100)+'%');
  document.querySelectorAll('.optGfx').forEach(b=>b.textContent=L('gfx')+': '+L('gfx_'+GFX.mode));
  document.querySelectorAll('.optMusic').forEach(b=>b.textContent=L('music')+': '+L(AUD.musicOn?'on':'off'));
  document.querySelectorAll('.optSfx').forEach(b=>b.textContent=L('sfx')+': '+L(AUD.sfxOn?'on':'off'));
@@ -852,8 +861,12 @@ function setupTouch(){
 /* ================= layout ================= */
 function fit(){
  const vv=window.visualViewport; const w=vv?vv.width:innerWidth, h=vv?vv.height:innerHeight;
+ const nv=clamp(Math.round(VH*w/h),BASE_VW,1720);
+ if(nv!==VW){ VW=nv; GFX.vig=GFX.vig2=GFX.banG=null; TS.bg=null; TS.dust=null; if(G&&G.bg) G.bg=buildBackground(G.si.ch,G.s); if(G&&G.dust) for(const d of G.dust) d.x=Math.random()*VW; }
  SCALE=Math.min(w/VW,h/VH); OFFX=(w-VW*SCALE)/2; OFFY=(h-VH*SCALE)/2;
- const gm=$('game'); gm.style.transform=`translate(${OFFX}px,${OFFY}px) scale(${SCALE})`;
+ const gm=$('game'); gm.style.width=VW+'px'; cv.style.width=VW+'px'; gm.style.transform=`translate(${OFFX}px,${OFFY}px) scale(${SCALE})`;
+ // phone notch / rounded corners: keep the touch controls clear of the unsafe edge (values in game px)
+ const sp=$('safeProbe'); if(sp){ const cs=getComputedStyle(sp); gm.style.setProperty('--sl',(parseFloat(cs.paddingLeft)||0)/SCALE+'px'); gm.style.setProperty('--sr',(parseFloat(cs.paddingRight)||0)/SCALE+'px'); }
  const r=clamp(SCALE*(devicePixelRatio||1),.75,gfxResCap()); if(Math.abs(r-RES)>.01||cv.width!==Math.round(VW*r)){ RES=r; cv.width=Math.round(VW*RES); cv.height=Math.round(VH*RES); }
 }
 addEventListener('resize',fit); if(window.visualViewport) visualViewport.addEventListener('resize',fit);
@@ -871,6 +884,7 @@ function wire(){
  on('pauseBtn',()=>togglePause(true));
  document.querySelectorAll('.optMusic').forEach(b=>b.addEventListener('click',()=>{ audToggleMusic(); SAVE.music=AUD.musicOn; persist(); syncSettings(); }));
  document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>{ audInit(); SFX.click(); setLang(b.dataset.l); }));
+ document.querySelectorAll('.optCtrl').forEach(b=>b.addEventListener('click',()=>{ const i=CTRL_STEPS.indexOf(SAVE.ctrlA); SAVE.ctrlA=CTRL_STEPS[(i+1)%CTRL_STEPS.length]; persist(); syncSettings(); }));
  document.querySelectorAll('.optGfx').forEach(b=>b.addEventListener('click',()=>{ GFX.mode={auto:'high',high:'low',low:'auto'}[GFX.mode]; GFX.drop=0; SAVE.gfx=GFX.mode; persist(); gfxLevel(); fit(); syncSettings(); }));
  document.querySelectorAll('.optSfx').forEach(b=>b.addEventListener('click',()=>{ audToggleSfx(); SAVE.sfx=AUD.sfxOn; persist(); syncSettings(); }));
  document.querySelectorAll('.volM').forEach(s=>s.addEventListener('input',()=>{ audSetVol(s.value/100,null); SAVE.mVol=AUD.mVol; persist(); }));

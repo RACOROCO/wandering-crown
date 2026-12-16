@@ -20,6 +20,7 @@ const UI = {
  units:['Units','兵种','ユニット','유닛'],
  music:['Music','音乐','音楽','음악'], sfx:['Effects','音效','効果音','효과음'],
  on:['ON','开','オン','켜짐'], off:['OFF','关','オフ','꺼짐'],
+ ctrl:['Touch buttons','触控按键','タッチボタン','터치 버튼 진하기'],
  gfx:['Graphics','画质','画質','그래픽'],
  gfx_auto:['Auto','自动','自動','자동'], gfx_high:['High','高','高','높음'], gfx_low:['Low','低','低','낮음'],
  install:['⤓ Install App','⤓ 安装应用','⤓ アプリをインストール','⤓ 앱 설치'],

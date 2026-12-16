@@ -1,5 +1,11 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.7 — 2026-12-16 · Touch button opacity, full-width phone screen
+- Operator report: the touch controls (stick, HEAL, STRIKE) were drawn so solid that they covered the battlefield. A new **Touch buttons** setting is on the title screen and in the pause menu, cycling 100 → 80 → 60 → 40 → 25%. It is saved on the device, and the button still works while faded. It is shown only on touch screens.
+- **Full-width screen on wide phones.** On a 19.5:9 phone in landscape the game no longer leaves black bars at the sides: the visible battlefield grows sideways to fill the screen, up to 1720 wide (was always 1280). Tested at 844×390: 1558 wide, no black bars. PCs (16:9) look the same as before.
+- **Camera / notch area.** The page already filled the notch area (`viewport-fit=cover`). The stick, both HEAL buttons, STRIKE and Pause now move inward by the phone's safe-area margin, so they never sit under the camera cut-out.
+- The HUD (stage panel, boss bar, enemy panel) recentres on the wider view.
+
 ## v0.1.6 — 2026-12-16 · Second HEAL button on the left (mobile)
 - Operator report: healing and striking together meant holding both right-hand buttons with one hand. A **second HEAL button now sits just above the move stick**, so the left thumb can heal while the right thumb strikes; the right HEAL button stays for players who prefer it.
 - The prince cannot move while healing anyway, so the left thumb is free to leave the stick.
