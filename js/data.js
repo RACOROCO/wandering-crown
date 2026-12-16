@@ -1,7 +1,7 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.1.2';
-const FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
+const GAME_VER = '0.1.3';
+let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 const WORLD = 3400, LANE_TOP = 400, LANE_BOT = 582, VW = 1280, VH = 720;
 
 /* Motion fields:
@@ -212,7 +212,7 @@ function stageInfo(s){
 const UPGRADES = [
  {k:'blade',name:'Sword Edge',desc:'Prince attack +12% per rank'},
  {k:'vigor',name:'Royal Vigor',desc:'Prince max HP +15% per rank'},
- {k:'mend',name:'Mending Rite',desc:'Q healing +25% per rank'},
+ {k:'mend',name:'Healing Rite',desc:'Q healing +25% per rank'},
  {k:'treasury',name:'Treasury',desc:'Gold income +0.8 / sec per rank'},
  {k:'chest',name:'War Chest',desc:'Starting gold +40 per rank'},
  {k:'drill',name:'Muster Drill',desc:'Summon cooldown -8% per rank'},

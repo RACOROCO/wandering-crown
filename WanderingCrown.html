@@ -52,8 +52,16 @@ button{font-family:var(--F)}
 .node:hover{transform:translateY(-2px);border-color:var(--gold)}
 .node .nn{font-size:24px}.node .nst{font-size:14px;color:var(--gold2);letter-spacing:1px}.node .nst i{font-style:normal;color:rgba(255,255,255,.15)}
 .node.boss{border-color:#a8402a;background:linear-gradient(#4a1e16,#20100a)}
-.node.cur{box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(232,199,122,.5);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 2px var(--gold),0 0 4px rgba(232,199,122,.2)}}
+.node{position:relative}
+.node.cur{border:2px solid #7fe8ff;color:#fff;background:linear-gradient(#1d3a4a,#0d1c26);animation:neon 1s ease-in-out infinite;z-index:1}
+.node.cur .nn{color:#dffaff;text-shadow:0 0 8px #7fe8ff,0 0 16px #39c8ff}
+.node.cur::after{content:attr(data-next);position:absolute;top:-20px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;letter-spacing:1px;color:#06141c;background:#7fe8ff;border-radius:3px;padding:0 6px;line-height:17px;box-shadow:0 0 10px #39c8ff;animation:neonTag 1s ease-in-out infinite}
+@keyframes neon{0%,100%{box-shadow:0 0 0 2px rgba(127,232,255,.9),0 0 14px 4px rgba(57,200,255,.85),0 0 34px 10px rgba(57,200,255,.45);transform:translateY(-2px)}50%{box-shadow:0 0 0 1px rgba(127,232,255,.35),0 0 4px 1px rgba(57,200,255,.25),0 0 0 0 rgba(57,200,255,0);transform:translateY(0)}}
+@keyframes neonTag{50%{opacity:.45}}
+.langRow{display:flex;gap:4px;margin-top:8px;align-items:center;font-size:15px;color:rgba(241,227,194,.7)}
+.langBtn{font-family:var(--F);font-size:15px;padding:4px 12px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--parch);border-radius:3px;cursor:pointer}
+.langBtn.on{border-color:#7fe8ff;color:#dffaff;box-shadow:0 0 8px rgba(57,200,255,.6)}
+body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spacing:1px}
 .node.lock{opacity:.35;cursor:not-allowed}
 .mapfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .mapfoot .info{font-size:18px}.mapfoot b{color:var(--gold2);font-weight:normal}
@@ -131,11 +139,15 @@ body.inbattle #pauseBtn{display:block}
 /* touch */
 #touch{position:absolute;inset:0;z-index:11;pointer-events:none;display:none}
 #touch.on{display:block}
-#stick{position:absolute;left:34px;bottom:140px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(232,199,122,.35);pointer-events:auto;touch-action:none}
-#knob{position:absolute;left:45px;top:45px;width:60px;height:60px;border-radius:50%;background:rgba(232,199,122,.35);border:2px solid rgba(232,199,122,.7)}
-.tb{position:absolute;width:112px;height:112px;border-radius:50%;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:18px;letter-spacing:1px;color:#fff;border:2px solid rgba(232,199,122,.6);background:rgba(60,30,20,.45)}
-.tb.dn{background:rgba(232,199,122,.45)}
-#tAtk{right:40px;bottom:150px}#tHeal{right:170px;bottom:140px;width:86px;height:86px;font-size:15px;background:rgba(40,80,90,.45)}
+#stick{position:absolute;left:26px;bottom:128px;width:255px;height:255px;border-radius:50%;background:rgba(255,255,255,.08);border:3px solid rgba(232,199,122,.45);pointer-events:auto;touch-action:none}
+#stick::before{content:'';position:absolute;inset:-30px;border-radius:50%}
+#knob{position:absolute;left:75px;top:75px;width:100px;height:100px;border-radius:50%;background:rgba(232,199,122,.4);border:3px solid rgba(232,199,122,.85);pointer-events:none}
+.tb{position:absolute;width:150px;height:150px;border-radius:50%;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:1px;color:#fff;text-shadow:0 2px 4px #000,0 0 8px rgba(0,0,0,.8);border:4px solid #f6d878;background:radial-gradient(circle,rgba(150,60,30,.82),rgba(70,24,12,.82));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(246,216,120,.55)}
+.tb::before{content:'';position:absolute;inset:-18px;border-radius:50%}
+.tb.dn{background:radial-gradient(circle,rgba(255,220,140,.95),rgba(200,140,50,.9));color:#2a1406;text-shadow:none;transform:scale(.94)}
+#tAtk{right:34px;bottom:140px}
+#tHeal{right:212px;bottom:128px;width:124px;height:124px;font-size:23px;border-color:#9ff0ff;background:radial-gradient(circle,rgba(40,150,170,.85),rgba(14,60,74,.85));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(127,232,255,.6)}
+#tHeal.dn{background:radial-gradient(circle,rgba(200,255,255,.95),rgba(80,200,220,.9));color:#06202a}
 #rot{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0b0806;color:#e8c77a;font-family:var(--F);text-align:center;font-size:22px;gap:14px}
 #rot .ph{width:60px;height:96px;border:3px solid #e8c77a;border-radius:10px;animation:rotp 2.4s infinite}
 @keyframes rotp{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -144,31 +156,32 @@ body.inbattle #pauseBtn{display:block}
 </style>
 </head>
 <body>
-<div id="rot"><div class="ph"></div><div>WANDERING CROWN</div><div style="font-size:16px;color:#f1e3c2">Turn your device sideways<br>to begin the journey</div></div>
+<div id="rot"><div class="ph"></div><div data-i="h1">WANDERING CROWN</div><div style="font-size:16px;color:#f1e3c2" data-i="rot">Turn your device sideways<br>to begin the journey</div></div>
 <div id="game">
  <canvas id="cv" width="1280" height="720"></canvas>
 
  <div id="title" class="scr">
-  <div class="pre">~ A TALE OF THE FALLEN REALM ~</div>
-  <h1>WANDERING CROWN</h1>
-  <h2>The Prince's Odyssey</h2>
-  <div class="tag">"Where the crown wanders, the kingdom endures."</div>
-  <button class="btn gold" id="tBegin">Begin the Journey</button>
-  <div class="row"><button class="btn sm" id="tArmory">Royal Armory</button><button class="btn sm" id="tCodex">Codex</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button></div>
-  <button class="btn sm" id="tInstall" style="display:none">⤓ Install App</button>
-  <div id="iosHint" style="display:none;font-size:15px;color:#f1e3c2;margin-top:6px">To install on iPhone: Share ▸ Add to Home Screen</div>
-  <div class="press">press ENTER</div>
-  <div class="keys">W A S D / Arrows : move &nbsp;·&nbsp; SPACE : strike &nbsp;·&nbsp; hold Q : mend &nbsp;·&nbsp; 1 – 0 : summon &nbsp;·&nbsp; P : pause &nbsp;·&nbsp; M : music</div>
+  <div class="pre" data-i="pre">~ A TALE OF THE FALLEN REALM ~</div>
+  <h1 data-i="h1">WANDERING CROWN</h1>
+  <h2 data-i="h2">The Prince's Odyssey</h2>
+  <div class="tag" data-i="tag">"Where the crown wanders, the kingdom endures."</div>
+  <button class="btn gold" id="tBegin" data-i="begin">Begin the Journey</button>
+  <div class="row"><button class="btn sm" id="tArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="tCodex" data-i="units">Units</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button></div>
+  <button class="btn sm" id="tInstall" style="display:none" data-i="install">⤓ Install App</button>
+  <div id="iosHint" style="display:none;font-size:15px;color:#f1e3c2;margin-top:6px" data-i="iosHint">To install on iPhone: Share ▸ Add to Home Screen</div>
+  <div class="langRow"><span data-i="lang">Language</span><button class="langBtn" data-l="en">EN</button><button class="langBtn" data-l="zh">中文</button><button class="langBtn" data-l="ja">日本語</button><button class="langBtn" data-l="ko">한국어</button></div>
+  <div class="press" data-i="press">press ENTER</div>
+  <div class="keys" data-i="keys">W A S D / Arrows : move &nbsp;·&nbsp; SPACE : strike &nbsp;·&nbsp; hold Q : heal &nbsp;·&nbsp; 1 – 0 : summon &nbsp;·&nbsp; P : pause &nbsp;·&nbsp; M : music</div>
  </div>
 
  <div id="map" class="scr">
   <div class="panel">
-   <h3>THE LONG ROAD</h3>
-   <div class="sub">Forty battles lie between the prince and the Obsidian Gate.</div>
+   <h3 data-i="mapH">THE LONG ROAD</h3>
+   <div class="sub" data-i="mapSub">Forty battles lie between the prince and the Obsidian Gate.</div>
    <div id="mapGrid"></div>
    <div class="mapfoot">
-    <div class="info">Stars <b id="mapStars">0</b> &nbsp;·&nbsp; Crown Shards <b id="mapShards">0</b></div>
-    <div><button class="btn sm" id="mArmory">Royal Armory</button><button class="btn sm" id="mCodex">Codex</button><button class="btn sm" id="mBack">Title</button></div>
+    <div class="info"><span data-i="stars">Stars</span> <b id="mapStars">0</b> &nbsp;·&nbsp; <span data-i="shards">Crown Shards</span> <b id="mapShards">0</b></div>
+    <div><button class="btn sm" id="mArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="mCodex" data-i="units">Units</button><button class="btn sm" id="mBack" data-i="title">Title</button></div>
    </div>
   </div>
  </div>
@@ -178,13 +191,13 @@ body.inbattle #pauseBtn{display:block}
    <div id="bfCh"></div>
    <div id="bfName"></div>
    <div id="bfIntro"></div>
-   <div class="lbl">YOUR MERCENARIES</div>
+   <div class="lbl" data-i="yourMercs">YOUR MERCENARIES</div>
    <div class="prow" id="bfAllies"></div>
    <div id="bfRange"></div>
-   <div class="lbl">SCOUTS REPORT</div>
+   <div class="lbl" data-i="scouts">SCOUTS REPORT</div>
    <div class="prow" id="bfEnemies"></div>
    <div id="bfGoals"></div>
-   <button class="btn gold" id="bMarch">March  (Enter)</button><button class="btn" id="bBack">Back</button>
+   <button class="btn gold" id="bMarch" data-i="march">March  (Enter)</button><button class="btn" id="bBack" data-i="back">Back</button>
   </div>
  </div>
 
@@ -195,49 +208,50 @@ body.inbattle #pauseBtn{display:block}
    <div id="rsStars"></div>
    <div id="rsStats"></div>
    <div id="rsShards"></div>
-   <button class="btn gold" id="rsNext">Next Stage</button><button class="btn" id="rsRetry">Fight Again</button><button class="btn" id="rsMap">The Road</button>
+   <button class="btn gold" id="rsNext" data-i="nextStage">Next Stage</button><button class="btn" id="rsRetry" data-i="retry">Fight Again</button><button class="btn" id="rsMap" data-i="road">The Road</button>
   </div>
  </div>
 
  <div id="armory" class="scr">
   <div class="panel">
-   <h3>THE ROYAL ARMORY</h3>
-   <div class="sub">Every star earned on the road becomes a Crown Shard. Shards: <b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
+   <h3 data-i="armH">THE ROYAL ARMORY</h3>
+   <div class="sub"><span data-i="armSub">Every star earned on the road becomes a Crown Shard. Shards: </span><b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
    <div id="armList"></div>
-   <div style="text-align:center"><button class="btn" id="aBack">The Road</button></div>
+   <div style="text-align:center"><button class="btn" id="aBack" data-i="road">The Road</button></div>
   </div>
  </div>
 
  <div id="codex" class="scr">
   <div class="panel">
-   <h3>CODEX</h3>
-   <div class="tabs"><button class="tab on" id="cTab0">The Crown's Mercenaries</button><button class="tab" id="cTab1">The Ashen Host</button></div>
+   <h3 data-i="unitsH">UNITS</h3>
+   <div class="tabs"><button class="tab on" id="cTab0" data-i="tabAlly">The Crown's Mercenaries</button><button class="tab" id="cTab1" data-i="tabFoe">The Ashen Host</button></div>
    <div id="cdxList"></div>
-   <div style="text-align:center;margin-top:8px"><button class="btn sm" id="cBack">The Road</button></div>
+   <div style="text-align:center;margin-top:8px"><button class="btn sm" id="cBack" data-i="road">The Road</button></div>
   </div>
  </div>
 
  <div id="pause" class="scr">
   <div class="panel">
-   <h3>PAUSED</h3>
-   <div class="sub">The wind waits for no one.</div>
-   <button class="btn gold" id="pResume">Resume</button><br>
-   <button class="btn" id="pRestart">Restart Stage</button><br>
-   <button class="btn" id="pMap">Retreat to the Road</button><br>
-   <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button>
-   <div class="vol">Music <input type="range" class="volM" min="0" max="100"></div>
-   <div class="vol">Effects <input type="range" class="volS" min="0" max="100"></div>
+   <h3 data-i="pausedH">PAUSED</h3>
+   <div class="sub" data-i="pauseSub">The wind waits for no one.</div>
+   <button class="btn gold" id="pResume" data-i="resume">Resume</button><br>
+   <button class="btn" id="pRestart" data-i="restart">Restart Stage</button><br>
+   <button class="btn" id="pMap" data-i="retreat">Retreat to the Road</button><br>
+   <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button>
+   <div class="vol"><span data-i="music">Music</span> <input type="range" class="volM" min="0" max="100"></div>
+   <div class="vol"><span data-i="sfx">Effects</span> <input type="range" class="volS" min="0" max="100"></div>
   </div>
  </div>
 
  <div id="bar"></div>
  <div id="tip"></div>
- <button id="pauseBtn">❚❚ Pause</button>
- <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal">MEND</div><div class="tb" id="tAtk">STRIKE</div></div>
+ <button id="pauseBtn" data-i="pauseBtn">❚❚ Pause</button>
+ <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div></div>
  <div id="ver"></div>
  <pre id="simOut"></pre>
 </div>
 <script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/art.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>

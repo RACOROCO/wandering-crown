@@ -18,6 +18,11 @@ function kf(list,t){
  }
  return list[list.length-1][1];
 }
+// pre-rendered radial glow sprites (one per colour) — replaces per-frame createRadialGradient
+const GLOW={};
+function glowSprite(col){ if(GLOW[col]) return GLOW[col]; const c=document.createElement('canvas'); c.width=c.height=64; const g=c.getContext('2d');
+ const gr=g.createRadialGradient(32,32,1,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.3,rgba(col,.85)); gr.addColorStop(1,rgba(col,0)); g.fillStyle=gr; g.fillRect(0,0,64,64); return GLOW[col]=c; }
+function drawGlow(g,x,y,r,col,a){ if(a!=null) g.globalAlpha=a; g.drawImage(glowSprite(col),x-r,y-r,r*2,r*2); if(a!=null) g.globalAlpha=1; }
 function rr(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
 function line(g,x1,y1,x2,y2){ g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke(); }
 function circ(g,x,y,r){ g.beginPath(); g.arc(x,y,r,0,TAU); g.fill(); }
@@ -365,7 +370,7 @@ function drawWraith(g,L,p,ph,moving,o){
  g.lineTo(-14,-10); g.closePath(); g.fill();
  g.fillStyle=shade(L.robe,.12); g.beginPath(); g.moveTo(-6,-60); g.quadraticCurveTo(6,-66,12,-54); g.lineTo(10,-42); g.lineTo(-8,-44); g.closePath(); g.fill();
  g.fillStyle='#000'; ell(g,5,-50,5,6);
- g.fillStyle=L.glow; g.shadowColor=L.glow; g.shadowBlur=8; circ(g,7,-51,1.5); circ(g,3,-51,1.3); g.shadowBlur=0;
+ g.fillStyle=rgba(L.glow,.35); circ(g,7,-51,3); circ(g,3,-51,2.6); g.fillStyle=L.glow; circ(g,7,-51,1.5); circ(g,3,-51,1.3);
  if(L.crown){ g.fillStyle='#c8a040'; g.beginPath(); g.moveTo(-4,-60); g.lineTo(-4,-68); g.lineTo(0,-64); g.lineTo(3,-70); g.lineTo(6,-64); g.lineTo(10,-68); g.lineTo(9,-58); g.fill(); }
  const L2 = Object.assign({},L,{arm:L.robe,skin:'#d8d0c8',skel:0});
  drawArm(g,L2,p,true);
@@ -402,7 +407,7 @@ function drawDragon(g,L,p,ph,moving,o){
  g.fillStyle=sc; g.beginPath(); g.moveTo(-10,-8); g.lineTo(14,-6); g.lineTo(24,-1); g.lineTo(14,2); g.lineTo(-8,6); g.closePath(); g.fill();
  g.fillStyle=dk; g.beginPath(); g.moveTo(-6,4); g.lineTo(20,4+hd*8); g.lineTo(-4,10); g.closePath(); g.fill();
  g.strokeStyle=L.belly; g.lineWidth=3; g.beginPath(); g.moveTo(-8,-6); g.quadraticCurveTo(-18,-14,-22,-24); g.stroke(); g.beginPath(); g.moveTo(-2,-7); g.quadraticCurveTo(-8,-18,-8,-26); g.stroke();
- g.fillStyle=L.eye; g.shadowColor=L.glow; g.shadowBlur=10; circ(g,6,-3,2); g.shadowBlur=0;
+ g.fillStyle=rgba(L.glow,.4); circ(g,6,-3,4.5); g.fillStyle=L.eye; circ(g,6,-3,2);
  if(p.glow>0.1){ g.fillStyle=rgba(L.glow,.6*p.glow); circ(g,24,2,6+6*p.glow); }
  g.restore();
  // near wing
@@ -494,10 +499,10 @@ function drawProj(g,pr){
   case 'spear': g.rotate(ang); g.strokeStyle='#8a6a40'; g.lineWidth=3.4; line(g,-26,0,12,0); g.fillStyle='#ddd'; g.beginPath(); g.moveTo(12,-4); g.lineTo(22,0); g.lineTo(12,4); g.fill(); break;
   case 'stone': g.fillStyle='#8a8478'; circ(g,0,0,3); break;
   case 'boulder': g.rotate(t*8); g.fillStyle='#7a7468'; g.beginPath(); g.moveTo(-8,-4); g.lineTo(-2,-9); g.lineTo(7,-6); g.lineTo(9,3); g.lineTo(1,8); g.lineTo(-8,5); g.closePath(); g.fill(); g.fillStyle='#5a544a'; circ(g,2,1,2.4); break;
-  case 'fire': { const r=pr.big?12:7; const gr=g.createRadialGradient(0,0,1,0,0,r*1.8); gr.addColorStop(0,'#fff6c0'); gr.addColorStop(.35,'#ffa030'); gr.addColorStop(1,'rgba(255,60,20,0)'); g.fillStyle=gr; circ(g,0,0,r*1.8); break; }
-  case 'light': { g.rotate(ang); const gr=g.createLinearGradient(-24,0,8,0); gr.addColorStop(0,'rgba(255,240,170,0)'); gr.addColorStop(1,'#fffbe0'); g.fillStyle=gr; ell(g,-8,0,16,3); g.fillStyle='#fff'; circ(g,6,0,3); break; }
-  case 'hex': { const gr=g.createRadialGradient(0,0,1,0,0,12); gr.addColorStop(0,'#f0d8ff'); gr.addColorStop(.4,pr.col||'#a050ff'); gr.addColorStop(1,'rgba(80,0,120,0)'); g.fillStyle=gr; circ(g,0,0,12); break; }
-  case 'meteor': { const r=pr.big?20:16; g.rotate(ang); const gr=g.createLinearGradient(-70,0,r,0); gr.addColorStop(0,'rgba(255,80,20,0)'); gr.addColorStop(1,pr.col||'#ffb040'); g.fillStyle=gr; ell(g,-26,0,46,r*.8); g.fillStyle='#fff0c0'; circ(g,0,0,r*.6); g.fillStyle='#5a3a2a'; circ(g,0,0,r*.4); break; }
+  case 'fire': { const r=pr.big?12:7; drawGlow(g,0,0,r*1.9,'#ffa030'); break; }
+  case 'light': { g.rotate(ang); g.fillStyle='rgba(255,240,170,.45)'; ell(g,-8,0,16,3); drawGlow(g,6,0,8,'#fff2b0'); break; }
+  case 'hex': { drawGlow(g,0,0,13,pr.col||'#a050ff'); break; }
+  case 'meteor': { const r=pr.big?20:16; g.rotate(ang); g.fillStyle=rgba(pr.col||'#ffb040',.22); ell(g,-30,0,46,r*.7); g.fillStyle=rgba(pr.col||'#ffb040',.4); ell(g,-12,0,26,r*.75); drawGlow(g,0,0,r*1.4,pr.col||'#ffb040'); g.fillStyle='#fff0c0'; circ(g,0,0,r*.6); g.fillStyle='#5a3a2a'; circ(g,0,0,r*.4); break; }
  }
  g.restore();
 }

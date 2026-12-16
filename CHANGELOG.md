@@ -1,5 +1,17 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.3 — 2026-12-16 · Lag fix, mobile controls, 4 languages
+- **Lag fix (phone + PC).** Self-diagnosed with a new `?perf=1` profiler (headless phone 844×390 @3x, 4× CPU throttle): the canvas was drawn at up to 2080×1170 and every hit ran a canvas `filter` plus new gradients each frame.
+  - Hit flash is now a light additive overdraw (no `ctx.filter`). Explosion / fire / hex / light / meteor glows use pre-drawn sprites; no `shadowBlur`, no per-frame gradients (HUD, vignette and haze gradients are cached).
+  - Render resolution is capped (phone 1.25×, PC 1.5×) and **Graphics: Auto / High / Low** was added to the title and pause screens. Auto lowers the resolution step by step when frames run slow; Low also drops vignette, dust and half the particles.
+  - Hitstop shortened (max 0.06 s → 0.035 s), swing sound no longer uses a timer, reverb tail 3.6 s → 2.2 s, cheaper damage-number text.
+  - Measured frame interval in the same test: 1106 ms → 257 ms average (with 20+ units on screen instead of 6).
+- **Mobile controls.** Move stick diameter ×1.7 (150 → 255 px, knob and travel scaled to match). STRIKE / HEAL buttons are larger (150 / 124 px), with bright borders, glow and a wider invisible touch area. The button **MEND is now HEAL**.
+- **Stage map.** The next stage to play blinks with a sky-blue neon border and a "NEXT ▶" tag.
+- **Codex is now "Units".**
+- **Language select on the title screen:** English · 中文 · 日本語 · 한국어. Covers menus, HUD, banners, tutorial, tooltips, unit / enemy names, roles, descriptions and motions, chapter and stage names, upgrades. The choice is saved. Fonts: Gungsuh (EN / KO), Mincho (JA), Kaiti (ZH).
+- **Unit damage numbers.** Hits between mercenaries and enemies now show small damage numbers (gold on enemies, red on allies); the prince's own hits stay larger.
+
 ## v0.1.2 — 2026-12-15 · Home-screen install (PWA)
 - The game can now be **installed as an app** from the phone browser like the other games: `manifest.json` (fullscreen, landscape), service worker `sw.js` (offline play, network-first updates), crown icons 192/512.
 - Title screen shows an **⤓ Install App** button when the browser allows installing (Android Chrome); on iPhone it shows "Share ▸ Add to Home Screen".

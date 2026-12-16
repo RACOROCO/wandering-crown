@@ -18,7 +18,7 @@ function audInit(){
  AUD.music = c.createGain(); AUD.music.gain.value = AUD.musicOn?AUD.mVol:0; AUD.music.connect(comp);
  AUD.sfx = c.createGain(); AUD.sfx.gain.value = AUD.sfxOn?AUD.sVol:0; AUD.sfx.connect(comp);
  // reverb
- const len = c.sampleRate*3.6, ir = c.createBuffer(2,len,c.sampleRate);
+ const len = Math.floor(c.sampleRate*2.2), ir = c.createBuffer(2,len,c.sampleRate);
  for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6); }
  AUD.rev = c.createConvolver(); AUD.rev.buffer=ir;
  AUD.revIn = c.createGain(); AUD.revIn.gain.value=.55; AUD.revIn.connect(AUD.rev);
