@@ -1,6 +1,6 @@
 // WANDERING CROWN — service worker (home-screen install + offline play)
 // Bump VERSION whenever game files change so phones fetch the new build.
-const VERSION = 'wc-0.1.5-a';
+const VERSION = 'wc-0.1.6-a';
 const CORE = ['./', './index.html', './WanderingCrown.html', './manifest.json', './js/data.js', './js/i18n.js', './js/art.js', './js/audio.js', './js/game.js', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -8,7 +8,7 @@ h2{font-size:18px;color:#fff;border-bottom:1px solid rgba(127,227,255,.25);paddi
 ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monospace;color:#9fe8ff;background:rgba(127,227,255,.1);padding:0 4px;border-radius:4px}
 .q{border-left:3px solid #7fe3ff;padding:4px 10px;background:rgba(127,227,255,.07);border-radius:0 8px 8px 0}
 .st{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-right:4px}.st.ok{background:#1f8f5a;color:#fff}.st.on{background:#2f8fd8;color:#fff}.st.no{background:#b3261e;color:#fff}</style></head><body><div class="wrap"><header><h1>방랑의 왕관 · 일일 개발 아카이브</h1><p>날짜별 운영자 지시 · 배포 버전 · 커밋 · 결정 필요 · 다음 할 일 (최신순 2일)</p></header><nav><a href="#d2026-12-16">2026-12-16</a><a href="#d2026-12-15">2026-12-15</a></nav><article id="d2026-12-16"><h2>2026-12-16 · 방랑의 왕관 일일 아카이브</h2>
-<p class="q">방랑의 왕관 v0.1.3 렉 개선·4개 언어 / v0.1.4 Q 회복 골드 소모(1:2) / v0.1.5 맵 2/5 축소·이동속도 +25%·일시정지/뒤로가기 강조·유닛 이름 잘림 해결</p>
+<p class="q">방랑의 왕관 v0.1.3 렉 개선·4개 언어 / v0.1.4 Q 회복 골드 소모(1:2) / v0.1.5 맵 2/5 축소·이동속도 +25%·일시정지/뒤로가기 강조·유닛 이름 잘림 해결 / v0.1.6 모바일 왼쪽 회복 버튼 추가</p>
 <h3>운영자 지시</h3>
 <ul>
 <li><b>DIR-01</b> <span class="st ok">완료</span> [최우선] 오늘자 미결리스트 직접 실시 — 화면이 멈칫하는 렉 개선 (해결방안 보고 후 실시, 폰·컴퓨터 모두)
@@ -55,8 +55,19 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <ul>
 <li>보고: 카드 이름 2줄 줄바꿈, 한 단어가 긴 이름(Shieldbearer, グリフォン騎兵, 残り火の魔導士)은 끊지 않고 글자를 10.5px로 줄여 맞춤. 4개 언어 15개 카드 모두 잘림 0건 확인.</li>
 </ul></li>
+<li><b>DIR-11</b> <span class="st ok">완료</span> [5차] 모바일에서 회복+공격 동시 입력이 오른손으로 어려움 — 왼쪽 이동 스틱 위에도 회복 버튼 추가, 편한 쪽 선택
+<ul>
+<li>보고: 스틱 바로 위에 HEAL(한국어 &#x27;회복&#x27;) 버튼 추가, 오른쪽 HEAL도 유지. 회복 중엔 어차피 이동이 막히므로 왼손 엄지로 회복 + 오른손으로 공격 가능. 두 버튼 중 하나라도 누르고 있으면 회복 유지. 멀티터치 시험: 왼쪽 회복+공격 동시 → HP 200→228·공격 진행, 한쪽 손을 떼도 다른 쪽 누르는 동안 회복 유지, 모두 떼면 해제.</li>
+</ul></li>
 </ul>
 <h3>오늘 배포한 버전</h3>
+<h4>v0.1.6 — 2026-12-16 · Second HEAL button on the left (mobile)</h4>
+<ul>
+<li>Operator report: healing and striking together meant holding both right-hand buttons with one hand. A <b>second HEAL button now sits just above the move stick</b>, so the left thumb can heal while the right thumb strikes; the right HEAL button stays for players who prefer it.</li>
+<li>The prince cannot move while healing anyway, so the left thumb is free to leave the stick.</li>
+<li>Either HEAL button works, and healing continues while at least one is held. Multi-touch checked: left HEAL + STRIKE together, then let go of one HEAL while the other is held.</li>
+<li>The touch tutorial mentions both buttons, and the tutorial banner widens to fit longer lines.</li>
+</ul>
 <h4>v0.1.5 — 2026-12-16 · Shorter battlefield, faster march, clearer pause</h4>
 <ul>
 <li><b>Battlefield cut to 2/5</b> (3400 → 1360 px). The prince no longer reaches the enemy line long before his army. The title screen keeps its long scrolling landscape.</li>
@@ -84,11 +95,12 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li><b>Language select on the title screen:</b> English · 中文 · 日本語 · 한국어. Covers menus, HUD, banners, tutorial, tooltips, unit / enemy names, roles, descriptions and motions, chapter and stage names, upgrades. The choice is saved. Fonts: Gungsuh (EN / KO), Mincho (JA), Kaiti (ZH).</li>
 <li><b>Unit damage numbers.</b> Hits between mercenaries and enemies now show small damage numbers (gold on enemies, red on allies); the prince&#x27;s own hits stay larger.</li>
 </ul>
-<h3>커밋 (3건)</h3>
+<h3>커밋 (4건)</h3>
 <ul>
 <li>22:03 <code>fe0d16a</code> v0.1.3: lag fix, bigger mobile controls, next-stage neon, Units, 4 languages, unit damage numbers</li>
 <li>22:23 <code>e2984e9</code> v0.1.4: Q heal costs gold (1 G = 2 HP), heal speed 4.5%/s</li>
 <li>22:28 <code>ed992e0</code> Dashboard: Q heal gold:HP ratio vs bot win rate section</li>
+<li>22:45 <code>4e54e57</code> v0.1.5: battlefield 2/5, units +25% speed, clearer pause/back, card names never cut</li>
 </ul>
 <h3>확인한 것</h3>
 <ul>
@@ -98,6 +110,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li>성능 측정(헤드리스, CPU 4배 감속): 프레임 간격 1106ms → 257ms</li>
 <li>Q 회복 골드 소모 확인: 골드 40 · HP 100에서 Q 2.6초 → 골드 0.5 · HP 179, 이후 회복 정지 + &#x27;골드 부족&#x27; 표시 (소모 16.4골드 → HP 33 = 1:2)</li>
 <li>v0.1.5: 4개 언어 카드 이름 잘림 0건, P/Esc 토글·R 재시작·B 지도·지도 Esc 타이틀 동작, 기능·모바일 시험 오류 0건, 봇 40스테이지 3회 22·24·24승</li>
+<li>v0.1.6: 멀티터치 시험(왼쪽 회복+공격 동시, 회복 버튼 2개 교차) 통과, 기능·모바일 시험 오류 0건</li>
 </ul>
 <h3>남은 문제</h3>
 <ul>
@@ -115,7 +128,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>그날 대시보드 스냅숏</h3>
 <ul>
-<li><code>snapshots/2026-12-16_Dashboard_방랑의 왕관_(ver 0.1.5_26.12.16).html</code></li>
+<li><code>snapshots/2026-12-16_Dashboard_방랑의 왕관_(ver 0.1.6_26.12.16).html</code></li>
 </ul></article><article id="d2026-12-15"><h2>2026-12-15 · 방랑의 왕관 일일 아카이브</h2>
 <p class="q">신규 게임 「방랑의 왕관(WANDERING CROWN)」 기획서·첫 빌드 v0.1.0 제작 후, 운영자 피드백 1차(Q 회복·적 GOAL 라인 진격) 반영 v0.1.1 + 대시보드 + 모바일 점검 + GitHub 배포 · v0.1.2 앱 설치(PWA) 연동</p>
 <h3>운영자 지시</h3>

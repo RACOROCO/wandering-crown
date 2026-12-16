@@ -1,5 +1,11 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.6 — 2026-12-16 · Second HEAL button on the left (mobile)
+- Operator report: healing and striking together meant holding both right-hand buttons with one hand. A **second HEAL button now sits just above the move stick**, so the left thumb can heal while the right thumb strikes; the right HEAL button stays for players who prefer it.
+- The prince cannot move while healing anyway, so the left thumb is free to leave the stick.
+- Either HEAL button works, and healing continues while at least one is held. Multi-touch checked: left HEAL + STRIKE together, then let go of one HEAL while the other is held.
+- The touch tutorial mentions both buttons, and the tutorial banner widens to fit longer lines.
+
 ## v0.1.5 — 2026-12-16 · Shorter battlefield, faster march, clearer pause
 - **Battlefield cut to 2/5** (3400 → 1360 px). The prince no longer reaches the enemy line long before his army. The title screen keeps its long scrolling landscape.
 - **Every unit marches 25% faster** (allies, enemies and bosses). Average mercenary 53 → 67 px/s; the prince stays at 178. An average unit now crosses the field in about 19 s (was 62 s), versus 7 s for the prince (was 18.5 s), so the army arrives about 12 s behind him instead of 43 s.

@@ -153,8 +153,9 @@ body.touch kbd{display:none}
 .tb::before{content:'';position:absolute;inset:-18px;border-radius:50%}
 .tb.dn{background:radial-gradient(circle,rgba(255,220,140,.95),rgba(200,140,50,.9));color:#2a1406;text-shadow:none;transform:scale(.94)}
 #tAtk{right:34px;bottom:140px}
-#tHeal{right:212px;bottom:128px;width:124px;height:124px;font-size:23px;border-color:#9ff0ff;background:radial-gradient(circle,rgba(40,150,170,.85),rgba(14,60,74,.85));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(127,232,255,.6)}
-#tHeal.dn{background:radial-gradient(circle,rgba(200,255,255,.95),rgba(80,200,220,.9));color:#06202a}
+#tHeal,#tHeal2{right:212px;bottom:128px;width:124px;height:124px;font-size:23px;border-color:#9ff0ff;background:radial-gradient(circle,rgba(40,150,170,.85),rgba(14,60,74,.85));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(127,232,255,.6)}
+#tHeal2{right:auto;left:97px;bottom:430px;width:112px;height:112px;font-size:21px}
+#tHeal.dn,#tHeal2.dn{background:radial-gradient(circle,rgba(200,255,255,.95),rgba(80,200,220,.9));color:#06202a}
 #rot{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0b0806;color:#e8c77a;font-family:var(--F);text-align:center;font-size:22px;gap:14px}
 #rot .ph{width:60px;height:96px;border:3px solid #e8c77a;border-radius:10px;animation:rotp 2.4s infinite}
 @keyframes rotp{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
@@ -254,7 +255,7 @@ body.touch kbd{display:none}
  <div id="bar"></div>
  <div id="tip"></div>
  <button id="pauseBtn"><span data-i="pauseBtn">❚❚ Pause</span><kbd>P</kbd></button>
- <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div></div>
+ <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal2" data-i="heal">HEAL</div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div></div>
  <div id="ver"></div>
  <pre id="simOut"></pre>
 </div>

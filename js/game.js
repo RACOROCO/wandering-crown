@@ -639,7 +639,7 @@ function drawHUD(g,dt){
   const T=L(TOUCHUI?'tutT':'tutK');
   if(G.tut===3&&G.tutT>9) G.tut=4;
   if(G.tut===4){ G.tutT+=dt; if(G.tutT>16) G.tut=5; }
-  if(G.tut<5){ hudPanel(g,VW/2-330,150,660,40); g.textAlign='center'; g.font='17px '+FONT; g.fillStyle='#ffe9a0'; g.fillText(T[G.tut],VW/2,176); }
+  if(G.tut<5){ g.font='17px '+FONT; const tw=Math.min(VW-40,Math.max(660,g.measureText(T[G.tut]).width+48)); hudPanel(g,VW/2-tw/2,150,tw,40); g.textAlign='center'; g.fillStyle='#ffe9a0'; g.fillText(T[G.tut],VW/2,176,VW-64); }
  }
 }
 function renderTitle(g,dt){
@@ -843,8 +843,10 @@ function setupTouch(){
  stick.addEventListener('pointermove',mv);
  const up=e=>{ if(e.pointerId!==sid) return; sid=null; TOUCH.mx=TOUCH.my=0; knob.style.transform=''; };
  stick.addEventListener('pointerup',up); stick.addEventListener('pointercancel',up);
- const hold=(id,k)=>{ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); audInit(); TOUCH[k]=true; b.classList.add('dn'); }); const rel=()=>{ TOUCH[k]=false; b.classList.remove('dn'); }; b.addEventListener('pointerup',rel); b.addEventListener('pointercancel',rel); b.addEventListener('pointerleave',rel); };
- hold('tAtk','atk'); hold('tHeal','heal');
+ // several buttons may drive one action (two HEAL buttons): the action stays on while any of them is held
+ const held={};
+ const hold=(id,k)=>{ const b=$(id); held[k]=held[k]||new Set(); b.addEventListener('pointerdown',e=>{ e.preventDefault(); audInit(); held[k].add(id); TOUCH[k]=true; b.classList.add('dn'); }); const rel=()=>{ held[k].delete(id); TOUCH[k]=held[k].size>0; b.classList.remove('dn'); }; b.addEventListener('pointerup',rel); b.addEventListener('pointercancel',rel); b.addEventListener('pointerleave',rel); };
+ hold('tAtk','atk'); hold('tHeal','heal'); hold('tHeal2','heal');
 }
 
 /* ================= layout ================= */
