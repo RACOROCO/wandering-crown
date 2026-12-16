@@ -31,8 +31,44 @@ if os.path.exists(sp):
     cells = ''.join('<div class="st %s" title="S%d · %ds · 왕자 다운 %d"><b>%d</b><span>%s</span></div>' % (
         'w' if o['win'] else ('t' if o.get('timeout') else 'l'), o['s'], o['t'], o['falls'], o['s'],
         ('%d:%02d' % (o['t'] // 60, o['t'] % 60)) if o['win'] else ('TIME' if o.get('timeout') else 'LOSS')) for o in sim)
-    sim_html = '<p class="mut">단순 AI 봇 · 강화 0단계 · %d스테이지 중 %d승 · 시간초과 %d건</p><div class="sgrid">%s</div>' % (
+    sim_html = '<p class="mut">현재 설정(1골드 = HP 2) · 단순 AI 봇 · 강화 0단계 · %d스테이지 중 %d승 · 시간초과 %d건</p><div class="sgrid">%s</div>' % (
         len(sim), wins, sum(1 for o in sim if o.get('timeout')), cells)
+
+# ---- Q heal economy: bot win rate per gold:HP ratio ----
+heal_html = ''
+hp_ = os.path.join(D, 'heal_balance.json')
+if os.path.exists(hp_):
+    hb = json.load(io.open(hp_, encoding='utf-8'))
+    def bar_row(r):
+        w = [x['wins'] for x in r['runs']]; mean = sum(w) / len(w)
+        val = ('평균 %.0f승<small>%s · %d회 실행</small>' % (mean, ' · '.join(map(str, w)), len(w))) if len(w) > 1 else '%d승' % w[0]
+        rng = ('<i class="hr" style="left:%.2f%%;width:%.2f%%"></i>' % (min(w) / 40 * 100, (max(w) - min(w)) / 40 * 100)) if len(w) > 1 else ''
+        tip = '<br>'.join('%s챕터 I %d · II %d · III %d · IV %d · 회복 HP %s · 회복 골드 %s · 왕자 다운 %d' % (
+            ('%d회차: ' % (i + 1)) if len(w) > 1 else '', *x['chapters'], format(x['healHP'], ','), format(x['healG'], ','), x['falls']) for i, x in enumerate(r['runs']))
+        badge = '<em class="pick">채택</em>' if r.get('chosen') else ''
+        return ('<div class="hrow%s" tabindex="0"><div class="hl">%s%s<small>회복 속도 %s/초%s</small></div>'
+                '<div class="ht"><i class="hb" style="width:%.2f%%"></i>%s</div><div class="hv">%s</div><div class="htip">%s</div></div>') % (
+            ' chosen' if r.get('chosen') else '', E(r['label']), badge, E(r['speed']), (' · ' + E(r['note'])) if r.get('note') else '',
+            mean / 40 * 100, rng, val, tip)
+    panels = ''.join('<div class="hpanel"><h3>%s</h3><p class="mut">%s</p>%s<div class="hax"><span>0</span><span>10</span><span>20</span><span>30</span><span>40승</span></div></div>' % (
+        E(g['title']), E(g['desc']), ''.join(bar_row(r) for r in g['rows'])) for g in hb['groups'])
+    trows = ''.join('<tr%s><td>%s</td><td>%s</td><td>%s</td><td>%s/초</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+        ' class="pickrow"' if r.get('chosen') else '', E(g['title']), E(r['label']) + (' (채택)' if r.get('chosen') else ''), E(r['ratio']), E(r['speed']),
+        ' · '.join(str(x['wins']) for x in r['runs']), ' / '.join('-'.join(map(str, x['chapters'])) for x in r['runs']),
+        ' · '.join(format(x['healHP'], ',') for x in r['runs']), ' · '.join(format(x['healG'], ',') for x in r['runs']))
+        for g in hb['groups'] for r in g['rows'])
+    sv = hb['survival']
+    srows = ''.join('<tr%s><td>%s</td><td>%s</td><td>%s</td><td>%s</td>%s</tr>' % (
+        ' class="pickrow"' if r.get('chosen') else '', E(r['cond']) + (' (채택)' if r.get('chosen') else ''), E(r['inc']), E(r['ratio']), E(r['speed']),
+        ''.join('<td class="%s">%s</td>' % ('warn' if v == '생존' else '', ('120초 생존' if v == '생존' else '%d초' % v)) for v in r['v'])) for r in sv['rows'])
+    heal_html = ('<div class="halo" style="margin-top:0"><b>채택: 1골드 = HP 2</b> · 회복 속도 최대 HP의 초당 4.5%% · 치유의 의식 강화 1등급마다 골드당 회복량 +15%% (5등급 1골드 = HP 3.5)'
+                 '<br>%s 막대에 마우스를 올리거나 누르면 챕터별 승수와 회복에 쓴 골드가 보입니다.</div>'
+                 '<div class="grid2">%s</div>'
+                 '<details><summary>표로 보기 — 설정별 승수 · 챕터별(I-II-III-IV) · 회복량 · 회복 골드</summary><div style="padding:0 14px 12px;overflow-x:auto"><table>'
+                 '<tr><th>봇</th><th>설정</th><th>골드 : HP</th><th>회복 속도</th><th>승 (40중)</th><th>챕터별 승</th><th>회복 HP</th><th>회복 골드</th></tr>%s</table></div></details>'
+                 '<h3 class="h3">왕자 혼자 버티기 시험 — 무적인지 확인</h3><p class="mut">%s</p><div style="overflow-x:auto"><table>'
+                 '<tr><th>조건</th><th>회복에 쓴 수입</th><th>골드 : HP</th><th>회복 속도</th>%s</tr>%s</table></div>') % (
+        E(hb['note']), panels, trows, E(sv['desc']), ''.join('<th>%s</th>' % E(x) for x in sv['stages']), srows)
 
 # ---- archive ----
 arch = sorted(glob.glob(os.path.join(D, 'archive', '*.md')), reverse=True)
@@ -63,6 +99,15 @@ details ul{padding:0 18px 12px 34px}details li{font-size:13.5px;line-height:1.6;
 .sgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.st{border-radius:6px;padding:5px 0;text-align:center;font-size:11px;border:1px solid var(--line)}.st b{display:block;font-size:14px}.st.w{background:rgba(92,242,214,.12);color:var(--aqua)}.st.l{background:rgba(255,120,100,.12);color:#ff9a88;border-color:rgba(255,120,100,.35)}.st.t{background:rgba(255,210,122,.12);color:#ffd27a}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}figure{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}figure img{width:100%%;display:block}figcaption{font-size:12px;color:var(--mut);padding:6px 10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.grid2{grid-template-columns:1fr}.sgrid{grid-template-columns:repeat(5,1fr)}}
+.hpanel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.hpanel h3,.h3{font-size:14.5px;color:var(--neon);font-weight:normal;margin-bottom:4px}.h3{margin:18px 0 4px}
+.hrow{position:relative;display:grid;grid-template-columns:190px 1fr 118px;gap:10px;align-items:center;padding:7px 4px;border-radius:6px;outline:none}.hrow:hover,.hrow:focus{background:rgba(127,227,255,.07)}
+.hl{font-size:13px;line-height:1.25}.hl small{display:block;color:var(--mut);font-size:11px}.pick{font-style:normal;font-size:11px;color:#06141c;background:var(--neon);border-radius:3px;padding:0 5px;margin-left:6px}
+.ht{position:relative;height:14px;background:linear-gradient(90deg,transparent calc(25%% - 1px),rgba(127,227,255,.12) 25%%,transparent calc(25%% + 1px),transparent calc(50%% - 1px),rgba(127,227,255,.12) 50%%,transparent calc(50%% + 1px),transparent calc(75%% - 1px),rgba(127,227,255,.12) 75%%,transparent calc(75%% + 1px))}
+.hb{position:absolute;left:0;top:0;bottom:0;background:var(--neon);border-radius:0 4px 4px 0}.hr{position:absolute;top:50%%;height:2px;margin-top:-1px;background:var(--txt);box-shadow:0 0 0 2px var(--card)}
+.hv{font-size:12.5px;color:var(--txt);white-space:nowrap}.hv small{display:block;font-size:11px;color:var(--mut);font-weight:normal}.chosen .hv{font-weight:bold}
+.htip{display:none;position:absolute;left:190px;top:100%%;z-index:5;background:#050b18;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;color:var(--txt);box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}.hrow:hover .htip,.hrow:focus .htip{display:block}
+.hax{display:grid;grid-template-columns:190px 1fr 118px;gap:10px;font-size:11px;color:var(--mut);padding:2px 4px}.hax span{grid-column:2;grid-row:1}.hax span:nth-child(1){justify-self:start}.hax span:nth-child(2){justify-self:start;margin-left:25%%;transform:translateX(-50%%)}.hax span:nth-child(3){justify-self:center}.hax span:nth-child(4){justify-self:end;margin-right:25%%;transform:translateX(50%%)}.hax span:nth-child(5){justify-self:end}
+tr.pickrow td{background:rgba(127,227,255,.07)}@media(max-width:760px){.hrow{grid-template-columns:1fr 96px;row-gap:4px}.hl{grid-column:1/-1}.hax{grid-template-columns:1fr 96px}.hax span{grid-column:1}.hax span:nth-child(2),.hax span:nth-child(3),.hax span:nth-child(4){display:none}.htip{left:0;white-space:normal}}
 ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227,255,.12);font-size:13.5px}ul.l li::before{content:"◆ ";color:var(--neon)}a{color:var(--neon)}.foot{color:var(--mut);font-size:12px;margin:24px 0;text-align:center}
 </style></head><body><div class="wrap">
 <h1>방랑의 왕관 · WANDERING CROWN<small>v%(ver)s · %(date)s</small></h1>
@@ -72,17 +117,18 @@ ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227
 <div class="kpis">
 <div class="kpi"><div class="v">40</div><div class="l">스테이지 · 4챕터</div></div><div class="kpi"><div class="v">15</div><div class="l">아군 유닛 30G→300G</div></div>
 <div class="kpi"><div class="v">45</div><div class="l">유닛 공격 모션</div></div><div class="kpi"><div class="v">5</div><div class="l">왕자 랜덤 검술</div></div>
-<div class="kpi"><div class="v">12+4</div><div class="l">적 유닛 + 보스</div></div><div class="kpi"><div class="v">Q</div><div class="l">회복 키 (공격 동시 가능)</div></div></div>
+<div class="kpi"><div class="v">12+4</div><div class="l">적 유닛 + 보스</div></div><div class="kpi"><div class="v">1 : 2</div><div class="l">Q 회복 골드 : HP</div></div></div>
 <h2>오늘 운영자 지시 현황</h2><div class="card">%(dirs)s</div>
 <h2>패치 노트 (접기 / 펼치기)</h2>%(patch)s
+<h2>Q 회복 · 골드 비율별 AI 봇 승률</h2>%(heal)s
 <h2>40스테이지 밸런스 시뮬레이션</h2><div class="card">%(sim)s</div>
 <div class="grid2"><div><h2>조작</h2><div class="card"><ul class="l">
-<li>W A S D / 방향키 — 이동</li><li>Space — 공격 (5종 랜덤 검술)</li><li>Q 누르는 동안 — 회복 (공격 가능, 이동 불가)</li><li>1 ~ 0 / 카드 클릭 — 용병 소환</li><li>P · Esc — 일시정지, M — 음악</li><li>모바일 — 왼쪽 스틱, STRIKE · MEND 버튼, 세로 화면이면 가로 전환 안내</li></ul></div></div>
+<li>W A S D / 방향키 — 이동</li><li>Space — 공격 (5종 랜덤 검술)</li><li>Q 누르는 동안 — 골드로 회복, 1골드 = HP 2 (공격 가능, 이동 불가)</li><li>1 ~ 0 / 카드 클릭 — 용병 소환</li><li>P · Esc — 일시정지, M — 음악</li><li>모바일 — 왼쪽 스틱, STRIKE · HEAL 버튼, 세로 화면이면 가로 전환 안내</li></ul></div></div>
 <div><h2>일일 아카이브</h2><div class="card"><ul class="l">%(arch)s</ul></div></div></div>
 <h2>스크린샷</h2><div class="shots">%(shots)s</div>
 <div class="foot">자동 생성: tools/build_dashboard.py · %(now)s</div></div>
 <script>const h=new Date().getHours();document.getElementById('greet').textContent='운영자님, '+(h<6?'늦은 밤까지 수고 많으십니다.':h<12?'좋은 아침입니다.':h<18?'좋은 오후입니다.':'좋은 저녁입니다.');</script>
-</body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, sim=sim_html,
+</body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, sim=sim_html, heal=heal_html or '<p class="mut">기록 없음</p>',
                           arch=arch_html, shots=shots_html, now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))
 
 name = 'Dashboard_%s_(ver %s_%s).html' % (GAME, ver, today.strftime('%y.%m.%d'))
