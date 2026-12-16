@@ -8,7 +8,7 @@ h2{font-size:18px;color:#fff;border-bottom:1px solid rgba(127,227,255,.25);paddi
 ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monospace;color:#9fe8ff;background:rgba(127,227,255,.1);padding:0 4px;border-radius:4px}
 .q{border-left:3px solid #7fe3ff;padding:4px 10px;background:rgba(127,227,255,.07);border-radius:0 8px 8px 0}
 .st{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-right:4px}.st.ok{background:#1f8f5a;color:#fff}.st.on{background:#2f8fd8;color:#fff}.st.no{background:#b3261e;color:#fff}</style></head><body><div class="wrap"><header><h1>방랑의 왕관 · 일일 개발 아카이브</h1><p>날짜별 운영자 지시 · 배포 버전 · 커밋 · 결정 필요 · 다음 할 일 (최신순 2일)</p></header><nav><a href="#d2026-12-16">2026-12-16</a><a href="#d2026-12-15">2026-12-15</a></nav><article id="d2026-12-16"><h2>2026-12-16 · 방랑의 왕관 일일 아카이브</h2>
-<p class="q">방랑의 왕관 v0.1.3 — 렉 개선·모바일 조작·네온·Units·4개 언어·유닛 데미지 / v0.1.4 — Q 회복 골드 소모(1골드 = HP 2)</p>
+<p class="q">방랑의 왕관 v0.1.3 렉 개선·4개 언어 / v0.1.4 Q 회복 골드 소모(1:2) / v0.1.5 맵 2/5 축소·이동속도 +25%·일시정지/뒤로가기 강조·유닛 이름 잘림 해결</p>
 <h3>운영자 지시</h3>
 <ul>
 <li><b>DIR-01</b> <span class="st ok">완료</span> [최우선] 오늘자 미결리스트 직접 실시 — 화면이 멈칫하는 렉 개선 (해결방안 보고 후 실시, 폰·컴퓨터 모두)
@@ -43,8 +43,29 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <ul>
 <li>보고: 대시보드에 &#x27;Q 회복 · 골드 비율별 AI 봇 승률&#x27; 섹션 추가: 봇 2종(평소 플레이 / 회복 남용)별 막대그래프(40스테이지 중 승수, 막대에 올리면 챕터별 승·회복 골드), 표로 보기, 왕자 혼자 버티기 시험표. 원자료는 dashboard/heal_balance.json에 보관.</li>
 </ul></li>
+<li><b>DIR-08</b> <span class="st ok">완료</span> [4차] 맵 가로 길이 2/5(약 40%)로 축소, 유닛 이동속도 자가진단 후 +20~30%
+<ul>
+<li>보고: 맵 3400→1360, 모든 유닛 이동속도 +25%(용병 평균 53→67px/초, 왕자 178 유지). 맵 횡단: 유닛 62초→19초, 왕자 18.5초→7초, 왕자보다 늦게 도착하는 시간 43초→12초. 짧은 맵에서 적 첫 행렬이 너무 빨리 도착해 봇 승수가 25~27→22~23으로 떨어져, 첫 행렬 출발 5초부터 2초 간격·보스 12초, 적 수입 증가율 스테이지당 1.8%→1.5%로 조정 → 3회 22·24·24승. 평균 전투 약 160초→75초, 3별 목표 시간도 맞춰 단축.</li>
+</ul></li>
+<li><b>DIR-09</b> <span class="st ok">완료</span> [4차] 라운드·일시정지에서 메뉴로 돌아가는 시인성 개선 (P/Esc 일시정지 토글 또는 뒤로가기 강조)
+<ul>
+<li>보고: P 또는 Esc로 일시정지, 다시 누르면 계속. 일시정지 중 R 재시작, B 지도로. 모든 뒤로가기 버튼을 하늘색 ◀ 버튼으로 강조하고 단축키(Esc) 표시. 지도·무기고·유닛 화면에서도 Esc로 뒤로. 전투 중 일시정지 버튼 확대+빛 테두리. 헤드리스 시험으로 키 동작 전부 확인.</li>
+</ul></li>
+<li><b>DIR-10</b> <span class="st ok">완료</span> [4차] 언어 변경 시 유닛 이름 잘림 해결 (줄바꿈 등)
+<ul>
+<li>보고: 카드 이름 2줄 줄바꿈, 한 단어가 긴 이름(Shieldbearer, グリフォン騎兵, 残り火の魔導士)은 끊지 않고 글자를 10.5px로 줄여 맞춤. 4개 언어 15개 카드 모두 잘림 0건 확인.</li>
+</ul></li>
 </ul>
 <h3>오늘 배포한 버전</h3>
+<h4>v0.1.5 — 2026-12-16 · Shorter battlefield, faster march, clearer pause</h4>
+<ul>
+<li><b>Battlefield cut to 2/5</b> (3400 → 1360 px). The prince no longer reaches the enemy line long before his army. The title screen keeps its long scrolling landscape.</li>
+<li><b>Every unit marches 25% faster</b> (allies, enemies and bosses). Average mercenary 53 → 67 px/s; the prince stays at 178. An average unit now crosses the field in about 19 s (was 62 s), versus 7 s for the prince (was 18.5 s), so the army arrives about 12 s behind him instead of 43 s.</li>
+<li><b>Balance kept close.</b> On the short map the opening column arrived before an army could form: 22–23 wins out of 40 for the bot, versus 25–27 on the old map. The opening column now leaves from 5 s, 2 s apart (was 1.2 s, 1.1 s apart), the chapter boss marches at 12 s (was 6 s), and enemy income grows 1.5% per stage (was 1.8%). Result: 22 / 24 / 24 wins in 3 runs. Battles last about 75 s on average (was about 160 s). The 3-star time limit was shortened to match (stage 1: 83 s, stage 40: 147 s).</li>
+<li><b>Pause and menus.</b> P or Esc pauses; pressing either again resumes. While paused: R restarts, B returns to the map. Every &quot;back&quot; button is now a sky-blue ◀ button with its key shown (Esc). Esc also goes back from the map, the Royal Armory and Units. The in-battle Pause button is larger and glows. Key labels are hidden on touch screens.</li>
+<li><b>Unit names on the cards are never cut off.</b> Names wrap onto two lines; a long single word (e.g. Shieldbearer, グリフォン騎兵) shrinks slightly instead of breaking. Checked in all 4 languages.</li>
+<li>The minimap&#x27;s view box stays inside the map.</li>
+</ul>
 <h4>v0.1.4 — 2026-12-16 · Q heal now costs gold</h4>
 <ul>
 <li>Operator report: holding Q made the prince practically invincible. Like the reference game, <b>healing now spends gold</b>: <b>1 gold = 2 HP</b>. With no gold the prince cannot heal; the HUD says so and the gold counter flashes.</li>
@@ -63,10 +84,11 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li><b>Language select on the title screen:</b> English · 中文 · 日本語 · 한국어. Covers menus, HUD, banners, tutorial, tooltips, unit / enemy names, roles, descriptions and motions, chapter and stage names, upgrades. The choice is saved. Fonts: Gungsuh (EN / KO), Mincho (JA), Kaiti (ZH).</li>
 <li><b>Unit damage numbers.</b> Hits between mercenaries and enemies now show small damage numbers (gold on enemies, red on allies); the prince&#x27;s own hits stay larger.</li>
 </ul>
-<h3>커밋 (2건)</h3>
+<h3>커밋 (3건)</h3>
 <ul>
 <li>22:03 <code>fe0d16a</code> v0.1.3: lag fix, bigger mobile controls, next-stage neon, Units, 4 languages, unit damage numbers</li>
 <li>22:23 <code>e2984e9</code> v0.1.4: Q heal costs gold (1 G = 2 HP), heal speed 4.5%/s</li>
+<li>22:28 <code>ed992e0</code> Dashboard: Q heal gold:HP ratio vs bot win rate section</li>
 </ul>
 <h3>확인한 것</h3>
 <ul>
@@ -75,6 +97,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li>언어 전환 zh/ja/ko 즉시 반영 + 새로고침 후 유지(한국어)</li>
 <li>성능 측정(헤드리스, CPU 4배 감속): 프레임 간격 1106ms → 257ms</li>
 <li>Q 회복 골드 소모 확인: 골드 40 · HP 100에서 Q 2.6초 → 골드 0.5 · HP 179, 이후 회복 정지 + &#x27;골드 부족&#x27; 표시 (소모 16.4골드 → HP 33 = 1:2)</li>
+<li>v0.1.5: 4개 언어 카드 이름 잘림 0건, P/Esc 토글·R 재시작·B 지도·지도 Esc 타이틀 동작, 기능·모바일 시험 오류 0건, 봇 40스테이지 3회 22·24·24승</li>
 </ul>
 <h3>남은 문제</h3>
 <ul>
@@ -82,8 +105,8 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>결정 필요</h3>
 <ul>
-<li>기본 언어: 지금은 영어 고정 — 첫 실행만 기기 언어 자동 선택을 권장</li>
-<li>회복 비율 1:2가 실제 플레이에서 너무 빡빡하면 1:2.5로 완화 가능 (시뮬상 차이는 오차 범위)</li>
+<li>난이도: 짧은 맵 기준 봇 22~24승(이전 25~27). 더 쉽게 원하시면 적 첫 행렬 수를 줄이는 방안 (권장: 실기기 플레이 후 판단)</li>
+<li>기본 언어: 첫 실행만 기기 언어 자동 선택 권장</li>
 </ul>
 <h3>다음 할 일</h3>
 <ul>
@@ -92,7 +115,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>그날 대시보드 스냅숏</h3>
 <ul>
-<li><code>snapshots/2026-12-16_Dashboard_방랑의 왕관_(ver 0.1.4_26.12.16).html</code></li>
+<li><code>snapshots/2026-12-16_Dashboard_방랑의 왕관_(ver 0.1.5_26.12.16).html</code></li>
 </ul></article><article id="d2026-12-15"><h2>2026-12-15 · 방랑의 왕관 일일 아카이브</h2>
 <p class="q">신규 게임 「방랑의 왕관(WANDERING CROWN)」 기획서·첫 빌드 v0.1.0 제작 후, 운영자 피드백 1차(Q 회복·적 GOAL 라인 진격) 반영 v0.1.1 + 대시보드 + 모바일 점검 + GitHub 배포 · v0.1.2 앱 설치(PWA) 연동</p>
 <h3>운영자 지시</h3>

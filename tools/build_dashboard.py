@@ -123,7 +123,7 @@ ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227
 <h2>Q 회복 · 골드 비율별 AI 봇 승률</h2>%(heal)s
 <h2>40스테이지 밸런스 시뮬레이션</h2><div class="card">%(sim)s</div>
 <div class="grid2"><div><h2>조작</h2><div class="card"><ul class="l">
-<li>W A S D / 방향키 — 이동</li><li>Space — 공격 (5종 랜덤 검술)</li><li>Q 누르는 동안 — 골드로 회복, 1골드 = HP 2 (공격 가능, 이동 불가)</li><li>1 ~ 0 / 카드 클릭 — 용병 소환</li><li>P · Esc — 일시정지, M — 음악</li><li>모바일 — 왼쪽 스틱, STRIKE · HEAL 버튼, 세로 화면이면 가로 전환 안내</li></ul></div></div>
+<li>W A S D / 방향키 — 이동</li><li>Space — 공격 (5종 랜덤 검술)</li><li>Q 누르는 동안 — 골드로 회복, 1골드 = HP 2 (공격 가능, 이동 불가)</li><li>1 ~ 0 / 카드 클릭 — 용병 소환</li><li>P · Esc — 일시정지, 다시 누르면 계속 (일시정지 중 R 재시작 · B 지도로), M — 음악</li><li>모바일 — 왼쪽 스틱, STRIKE · HEAL 버튼, 세로 화면이면 가로 전환 안내</li></ul></div></div>
 <div><h2>일일 아카이브</h2><div class="card"><ul class="l">%(arch)s</ul></div></div></div>
 <h2>스크린샷</h2><div class="shots">%(shots)s</div>
 <div class="foot">자동 생성: tools/build_dashboard.py · %(now)s</div></div>

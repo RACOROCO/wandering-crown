@@ -509,7 +509,8 @@ function drawProj(g,pr){
 
 /* ---------------- backgrounds ---------------- */
 function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
-function buildBackground(ch, seed){
+function buildBackground(ch, seed, W){
+ W = W || WORLD;
  const C = CHAPTERS[ch]; const R = mulberry(seed*977+13);
  const bg = {ch:C};
  // sky (static)
@@ -526,7 +527,7 @@ function buildBackground(ch, seed){
  for(let i=0;i<7;i++){ g.fillStyle=`rgba(255,240,220,${.04+R()*.06})`; const cx=R()*VW, cy=40+R()*200; for(let j=0;j<5;j++) ell(g,cx+j*40-80,cy+R()*10,90,10+R()*8); }
  bg.sky=sky;
  // far mountains (parallax .15)
- const fw = Math.ceil(VW + WORLD*.15)+40;
+ const fw = Math.ceil(VW + W*.15)+40;
  const far=document.createElement('canvas'); far.width=fw; far.height=260; g=far.getContext('2d');
  g.fillStyle=C.far; g.beginPath(); g.moveTo(0,260);
  let y=150; for(let x=0;x<=fw;x+=24){ y+= (R()-.5)*30; y=Math.max(40,Math.min(210,y)); if(ch===1&&R()<.15) y=120+R()*20; g.lineTo(x,y); }
@@ -534,7 +535,7 @@ function buildBackground(ch, seed){
  gr=g.createLinearGradient(0,60,0,260); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,rgba(C.sky[2],.35)); g.fillStyle=gr; g.fillRect(0,0,fw,260);
  bg.far=far;
  // mid mesas (parallax .4)
- const mw=Math.ceil(VW+WORLD*.4)+40;
+ const mw=Math.ceil(VW+W*.4)+40;
  const mid=document.createElement('canvas'); mid.width=mw; mid.height=200; g=mid.getContext('2d');
  g.fillStyle=C.mid; g.beginPath(); g.moveTo(0,200);
  let x=0; y=150;
@@ -549,8 +550,8 @@ function buildBackground(ch, seed){
  bg.mid=mid;
  // ground strip & props (world coordinates)
  const props=[];
- for(let i=0;i<70;i++){
-  const px=R()*WORLD, kind=R();
+ for(let i=0,np=Math.round(70*W/3400)+6;i<np;i++){
+  const px=R()*W, kind=R();
   props.push({x:px, y: R()<.5 ? LANE_TOP-6-R()*20 : LANE_BOT+18+R()*14, k: kind<.35?C.prop:(kind<.7?'rock':'grass'), s:.6+R()*.8});
  }
  bg.props=props.sort((a,b)=>a.y-b.y);

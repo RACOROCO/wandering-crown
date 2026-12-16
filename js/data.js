@@ -1,8 +1,9 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.1.4';
+const GAME_VER = '0.1.5';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
-const WORLD = 3400, LANE_TOP = 400, LANE_BOT = 582, VW = 1280, VH = 720;
+// v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
+const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, VW = 1280, VH = 720;
 
 /* Motion fields:
    n name, k anim kind, m dmg mult, hit: melee|cleave|around|proj|heal|cone,
@@ -201,12 +202,12 @@ function stageInfo(s){
  const ehi = Math.min(12, Math.max(2, Math.round(r[1]*0.8 + (s>30?1:0))));
  const elo = Math.max(1, Math.min(ehi-2, r[0]-1 - (s%10===0?2:0)));
  const inc = 7 + s*0.33;
- const ef = 1.0 + s*0.018;
+ const ef = 1.0 + s*0.015;
  const dur = 120 + s*3;
  return {s, ch, name:STAGE_NAMES[s-1], lo:r[0], hi:r[1], elo, ehi,
   start: 90 + s*7, inc, einc: inc*ef, budget: inc*ef*dur, estart: 80 + s*8, garrison: 3 + Math.floor(s*.3),
   hpM: 1 + (s-1)*0.025, dmgM: 1 + (s-1)*0.016,
-  par: Math.round(dur*1.1 + 20), boss: BOSSES[s] || null};
+  par: Math.round(dur*.55 + 15), boss: BOSSES[s] || null};
 }
 
 const UPGRADES = [

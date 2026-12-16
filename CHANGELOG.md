@@ -1,5 +1,13 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.5 — 2026-12-16 · Shorter battlefield, faster march, clearer pause
+- **Battlefield cut to 2/5** (3400 → 1360 px). The prince no longer reaches the enemy line long before his army. The title screen keeps its long scrolling landscape.
+- **Every unit marches 25% faster** (allies, enemies and bosses). Average mercenary 53 → 67 px/s; the prince stays at 178. An average unit now crosses the field in about 19 s (was 62 s), versus 7 s for the prince (was 18.5 s), so the army arrives about 12 s behind him instead of 43 s.
+- **Balance kept close.** On the short map the opening column arrived before an army could form: 22–23 wins out of 40 for the bot, versus 25–27 on the old map. The opening column now leaves from 5 s, 2 s apart (was 1.2 s, 1.1 s apart), the chapter boss marches at 12 s (was 6 s), and enemy income grows 1.5% per stage (was 1.8%). Result: 22 / 24 / 24 wins in 3 runs. Battles last about 75 s on average (was about 160 s). The 3-star time limit was shortened to match (stage 1: 83 s, stage 40: 147 s).
+- **Pause and menus.** P or Esc pauses; pressing either again resumes. While paused: R restarts, B returns to the map. Every "back" button is now a sky-blue ◀ button with its key shown (Esc). Esc also goes back from the map, the Royal Armory and Units. The in-battle Pause button is larger and glows. Key labels are hidden on touch screens.
+- **Unit names on the cards are never cut off.** Names wrap onto two lines; a long single word (e.g. Shieldbearer, グリフォン騎兵) shrinks slightly instead of breaking. Checked in all 4 languages.
+- The minimap's view box stays inside the map.
+
 ## v0.1.4 — 2026-12-16 · Q heal now costs gold
 - Operator report: holding Q made the prince practically invincible. Like the reference game, **healing now spends gold**: **1 gold = 2 HP**. With no gold the prince cannot heal; the HUD says so and the gold counter flashes.
 - Heal speed lowered from 6.5% to **4.5% of max HP per second**, so a crowd can still break a prince who only stands and heals.

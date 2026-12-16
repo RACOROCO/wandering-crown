@@ -106,11 +106,11 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 .cdx canvas{width:88px;height:70px;flex:none}
 .ci .tn{font-size:17px}.ci .tr{font-size:13px}.ci .ts{font-size:12px}.ci .ts > span:first-child{width:34px}.ci .tm{font-size:12px;margin-top:2px}
 /* bottom card bar */
-#bar{position:absolute;left:0;right:0;bottom:0;height:116px;display:none;justify-content:center;align-items:flex-end;gap:4px;padding-bottom:7px;z-index:10;background:linear-gradient(to top,rgba(10,6,4,.95),rgba(10,6,4,.65) 75%,rgba(10,6,4,0))}
-.card{position:relative;width:78px;height:102px;border:1px solid var(--edge);border-radius:6px;background:linear-gradient(#2e2218,#15100b);box-shadow:inset 0 0 0 1px rgba(232,199,122,.12),0 2px 6px rgba(0,0,0,.6);cursor:pointer;overflow:hidden;transition:transform .12s,border-color .12s}
+#bar{position:absolute;left:0;right:0;bottom:0;height:122px;display:none;justify-content:center;align-items:flex-end;gap:4px;padding-bottom:7px;z-index:10;background:linear-gradient(to top,rgba(10,6,4,.95),rgba(10,6,4,.65) 75%,rgba(10,6,4,0))}
+.card{position:relative;width:78px;height:108px;border:1px solid var(--edge);border-radius:6px;background:linear-gradient(#2e2218,#15100b);box-shadow:inset 0 0 0 1px rgba(232,199,122,.12),0 2px 6px rgba(0,0,0,.6);cursor:pointer;overflow:hidden;transition:transform .12s,border-color .12s}
 .card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 0 14px rgba(232,199,122,.35)}
-.card canvas{width:72px;height:56px;display:block;margin:3px auto 0}
-.card .nm{font-size:11.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;margin-top:1px}
+.card canvas{width:72px;height:52px;display:block;margin:3px auto 0}
+.card .nm{font-size:11px;line-height:1.1;text-align:center;height:25px;display:flex;align-items:center;justify-content:center;padding:0 2px;margin-top:1px;word-break:keep-all;overflow-wrap:normal;overflow:hidden}
 .card .cs{font-size:14px;text-align:center;color:var(--gold2)}
 .card .hk{position:absolute;left:3px;top:3px;font-size:13px;color:#fff;background:rgba(0,0,0,.65);border:1px solid var(--gold);border-radius:3px;padding:0 4px;line-height:16px}
 .card .lk{position:absolute;left:0;right:0;top:22px;text-align:center;font-size:12px;letter-spacing:2px;color:#d8c8a8}
@@ -134,8 +134,15 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 #pause .panel{width:440px;text-align:center}
 .vol{display:flex;align-items:center;gap:10px;justify-content:center;font-size:15px;margin:6px}
 .vol input{width:200px;accent-color:#e8c77a}
-#pauseBtn{position:absolute;right:14px;top:96px;z-index:12;font-size:14px;padding:3px 10px;background:rgba(16,10,6,.7);color:var(--parch);border:1px solid rgba(232,199,122,.45);border-radius:4px;cursor:pointer;display:none}
+#pauseBtn{position:absolute;right:14px;top:96px;z-index:12;font-size:17px;padding:7px 16px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 12px rgba(57,200,255,.55);cursor:pointer;display:none;font-family:var(--F)}
+#pauseBtn:hover{background:rgba(20,60,80,.9)}
 body.inbattle #pauseBtn{display:block}
+kbd{display:inline-block;margin-left:10px;padding:0 6px;font:12px/18px var(--F);color:#06141c;background:rgba(223,250,255,.85);border-radius:3px;vertical-align:2px;letter-spacing:0}
+body.touch kbd{display:none}
+.btn.back{border:2px solid #7fe3ff;background:linear-gradient(#173445,#0b1a24);color:#dffaff;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 0 14px rgba(57,200,255,.45)}
+.btn.back::before{content:'◀ '}
+.btn.back:hover{background:linear-gradient(#22506a,#10283a)}
+.keyhint{font-size:15px;color:#bfefff;margin:-4px 0 10px}
 /* touch */
 #touch{position:absolute;inset:0;z-index:11;pointer-events:none;display:none}
 #touch.on{display:block}
@@ -181,7 +188,7 @@ body.inbattle #pauseBtn{display:block}
    <div id="mapGrid"></div>
    <div class="mapfoot">
     <div class="info"><span data-i="stars">Stars</span> <b id="mapStars">0</b> &nbsp;·&nbsp; <span data-i="shards">Crown Shards</span> <b id="mapShards">0</b></div>
-    <div><button class="btn sm" id="mArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="mCodex" data-i="units">Units</button><button class="btn sm" id="mBack" data-i="title">Title</button></div>
+    <div><button class="btn sm" id="mArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="mCodex" data-i="units">Units</button><button class="btn sm back" id="mBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
    </div>
   </div>
  </div>
@@ -197,7 +204,7 @@ body.inbattle #pauseBtn{display:block}
    <div class="lbl" data-i="scouts">SCOUTS REPORT</div>
    <div class="prow" id="bfEnemies"></div>
    <div id="bfGoals"></div>
-   <button class="btn gold" id="bMarch" data-i="march">March  (Enter)</button><button class="btn" id="bBack" data-i="back">Back</button>
+   <button class="btn gold" id="bMarch" data-i="march">March  (Enter)</button><button class="btn back" id="bBack"><span data-i="back">Back</span><kbd>Esc</kbd></button>
   </div>
  </div>
 
@@ -208,7 +215,7 @@ body.inbattle #pauseBtn{display:block}
    <div id="rsStars"></div>
    <div id="rsStats"></div>
    <div id="rsShards"></div>
-   <button class="btn gold" id="rsNext" data-i="nextStage">Next Stage</button><button class="btn" id="rsRetry" data-i="retry">Fight Again</button><button class="btn" id="rsMap" data-i="road">The Road</button>
+   <button class="btn gold" id="rsNext" data-i="nextStage">Next Stage</button><button class="btn" id="rsRetry" data-i="retry">Fight Again</button><button class="btn back" id="rsMap"><span data-i="road">The Road</span><kbd>Esc</kbd></button>
   </div>
  </div>
 
@@ -217,7 +224,7 @@ body.inbattle #pauseBtn{display:block}
    <h3 data-i="armH">THE ROYAL ARMORY</h3>
    <div class="sub"><span data-i="armSub">Every star earned on the road becomes a Crown Shard. Shards: </span><b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
    <div id="armList"></div>
-   <div style="text-align:center"><button class="btn" id="aBack" data-i="road">The Road</button></div>
+   <div style="text-align:center"><button class="btn back" id="aBack"><span data-i="road">The Road</span><kbd>Esc</kbd></button></div>
   </div>
  </div>
 
@@ -226,7 +233,7 @@ body.inbattle #pauseBtn{display:block}
    <h3 data-i="unitsH">UNITS</h3>
    <div class="tabs"><button class="tab on" id="cTab0" data-i="tabAlly">The Crown's Mercenaries</button><button class="tab" id="cTab1" data-i="tabFoe">The Ashen Host</button></div>
    <div id="cdxList"></div>
-   <div style="text-align:center;margin-top:8px"><button class="btn sm" id="cBack" data-i="road">The Road</button></div>
+   <div style="text-align:center;margin-top:8px"><button class="btn sm back" id="cBack"><span data-i="road">The Road</span><kbd>Esc</kbd></button></div>
   </div>
  </div>
 
@@ -234,9 +241,10 @@ body.inbattle #pauseBtn{display:block}
   <div class="panel">
    <h3 data-i="pausedH">PAUSED</h3>
    <div class="sub" data-i="pauseSub">The wind waits for no one.</div>
-   <button class="btn gold" id="pResume" data-i="resume">Resume</button><br>
-   <button class="btn" id="pRestart" data-i="restart">Restart Stage</button><br>
-   <button class="btn" id="pMap" data-i="retreat">Retreat to the Road</button><br>
+   <div class="keyhint" data-i="pauseHint"></div>
+   <button class="btn gold" id="pResume"><span data-i="resume">Resume</span><kbd>P · Esc</kbd></button><br>
+   <button class="btn" id="pRestart"><span data-i="restart">Restart Stage</span><kbd>R</kbd></button><br>
+   <button class="btn back" id="pMap"><span data-i="retreat">Retreat to the Road</span><kbd>B</kbd></button><br>
    <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optGfx">Graphics: Auto</button>
    <div class="vol"><span data-i="music">Music</span> <input type="range" class="volM" min="0" max="100"></div>
    <div class="vol"><span data-i="sfx">Effects</span> <input type="range" class="volS" min="0" max="100"></div>
@@ -245,7 +253,7 @@ body.inbattle #pauseBtn{display:block}
 
  <div id="bar"></div>
  <div id="tip"></div>
- <button id="pauseBtn" data-i="pauseBtn">❚❚ Pause</button>
+ <button id="pauseBtn"><span data-i="pauseBtn">❚❚ Pause</span><kbd>P</kbd></button>
  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div></div>
  <div id="ver"></div>
  <pre id="simOut"></pre>
