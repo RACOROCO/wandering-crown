@@ -1,5 +1,16 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.4 — 2026-12-16 · Q heal now costs gold
+- Operator report: holding Q made the prince practically invincible. Like the reference game, **healing now spends gold**: **1 gold = 2 HP**. With no gold the prince cannot heal; the HUD says so and the gold counter flashes.
+- Heal speed lowered from 6.5% to **4.5% of max HP per second**, so a crowd can still break a prince who only stands and heals.
+- Royal Armory **Healing Rite** now raises HP per gold by +15% per rank (rank 5 = 1 G : 3.5 HP), instead of heal speed.
+- How it was chosen. Test 1: the prince alone holds Q + SPACE against one new enemy every 5 s for 120 s.
+  - Free heal: he survived in 3 of 4 stage samples, so he was effectively invincible.
+  - 1 G : 4 HP or cheaper: he still survived, because saved gold kept paying for it.
+  - 1 G : 2 HP at 4.5%/s, with half of the income spent on healing: he fell at 91–115 s in 3 of 4 samples. With no heal he falls at 34–58 s.
+- Test 2: 40-stage bot sim. Normal play wins 25–27/40 (free heal: 26–30). A bot that just stands and holds Q now wins 17/40 (free heal: 27/40), so spamming heal no longer pays. With 2 upgrade ranks: 32/40.
+- Tutorial, HUD hints and the title key list say that healing costs gold (all 4 languages).
+
 ## v0.1.3 — 2026-12-16 · Lag fix, mobile controls, 4 languages
 - **Lag fix (phone + PC).** Self-diagnosed with a new `?perf=1` profiler (headless phone 844×390 @3x, 4× CPU throttle): the canvas was drawn at up to 2080×1170 and every hit ran a canvas `filter` plus new gradients each frame.
   - Hit flash is now a light additive overdraw (no `ctx.filter`). Explosion / fire / hex / light / meteor glows use pre-drawn sprites; no `shadowBlur`, no per-frame gradients (HUD, vignette and haze gradients are cached).

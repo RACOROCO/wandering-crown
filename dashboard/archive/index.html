@@ -8,7 +8,7 @@ h2{font-size:18px;color:#fff;border-bottom:1px solid rgba(127,227,255,.25);paddi
 ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monospace;color:#9fe8ff;background:rgba(127,227,255,.1);padding:0 4px;border-radius:4px}
 .q{border-left:3px solid #7fe3ff;padding:4px 10px;background:rgba(127,227,255,.07);border-radius:0 8px 8px 0}
 .st{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-right:4px}.st.ok{background:#1f8f5a;color:#fff}.st.on{background:#2f8fd8;color:#fff}.st.no{background:#b3261e;color:#fff}</style></head><body><div class="wrap"><header><h1>방랑의 왕관 · 일일 개발 아카이브</h1><p>날짜별 운영자 지시 · 배포 버전 · 커밋 · 결정 필요 · 다음 할 일 (최신순 2일)</p></header><nav><a href="#d2026-12-16">2026-12-16</a><a href="#d2026-12-15">2026-12-15</a></nav><article id="d2026-12-16"><h2>2026-12-16 · 방랑의 왕관 일일 아카이브</h2>
-<p class="q">방랑의 왕관 v0.1.3 — 공격 시 렉 자가진단·개선(폰·PC), 모바일 스틱 1.7배·HEAL 버튼, 다음 스테이지 네온, Codex→Units, 4개 언어 선택, 유닛 간 데미지 숫자</p>
+<p class="q">방랑의 왕관 v0.1.3 — 렉 개선·모바일 조작·네온·Units·4개 언어·유닛 데미지 / v0.1.4 — Q 회복 골드 소모(1골드 = HP 2)</p>
 <h3>운영자 지시</h3>
 <ul>
 <li><b>DIR-01</b> <span class="st ok">완료</span> [최우선] 오늘자 미결리스트 직접 실시 — 화면이 멈칫하는 렉 개선 (해결방안 보고 후 실시, 폰·컴퓨터 모두)
@@ -35,8 +35,21 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <ul>
 <li>보고: 용병↔적 타격에 작은 데미지 숫자(적이 맞으면 금색, 아군이 맞으면 붉은색). 렉 방지를 위해 동시 표시 개수 제한·가벼운 글자 그리기.</li>
 </ul></li>
+<li><b>DIR-06</b> <span class="st ok">완료</span> [2차] Q 회복이 왕자를 사실상 무적으로 만듦 — 레퍼런스처럼 골드를 소모해 회복, 난이도 대비 소모량 진단 후 회복량 결정, 골드:회복량 비율 보고
+<ul>
+<li>보고: 1골드 = HP 2(1:2), 회복 속도 최대 HP의 초당 6.5%→4.5%, 왕실 무기고 &#x27;치유의 의식&#x27;은 등급당 골드당 회복량 +15%(5등급 1:3.5). 진단: 왕자 혼자 Q+공격으로 5초마다 적 1기씩 120초 버티기 — 무료 회복은 4구간 중 3구간 생존(사실상 무적), 1:4 이하로 싸면 모아 둔 골드로 계속 버팀, 1:2·4.5%는 수입 절반을 써도 91~115초에 쓰러짐(회복 없이는 34~58초). 40스테이지 봇: 정상 플레이 25~27승(무료 회복 26~30), 서서 회복만 하는 봇 17승(무료 27) → 회복 남용이 더는 이득이 아님.</li>
+</ul></li>
 </ul>
 <h3>오늘 배포한 버전</h3>
+<h4>v0.1.4 — 2026-12-16 · Q heal now costs gold</h4>
+<ul>
+<li>Operator report: holding Q made the prince practically invincible. Like the reference game, <b>healing now spends gold</b>: <b>1 gold = 2 HP</b>. With no gold the prince cannot heal; the HUD says so and the gold counter flashes.</li>
+<li>Heal speed lowered from 6.5% to <b>4.5% of max HP per second</b>, so a crowd can still break a prince who only stands and heals.</li>
+<li>Royal Armory <b>Healing Rite</b> now raises HP per gold by +15% per rank (rank 5 = 1 G : 3.5 HP), instead of heal speed.</li>
+<li>How it was chosen. Test 1: the prince alone holds Q + SPACE against one new enemy every 5 s for 120 s.</li>
+<li>Test 2: 40-stage bot sim. Normal play wins 25–27/40 (free heal: 26–30). A bot that just stands and holds Q now wins 17/40 (free heal: 27/40), so spamming heal no longer pays. With 2 upgrade ranks: 32/40.</li>
+<li>Tutorial, HUD hints and the title key list say that healing costs gold (all 4 languages).</li>
+</ul>
 <h4>v0.1.3 — 2026-12-16 · Lag fix, mobile controls, 4 languages</h4>
 <ul>
 <li><b>Lag fix (phone + PC).</b> Self-diagnosed with a new <code>?perf=1</code> profiler (headless phone 844×390 @3x, 4× CPU throttle): the canvas was drawn at up to 2080×1170 and every hit ran a canvas <code>filter</code> plus new gradients each frame.</li>
@@ -46,12 +59,17 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li><b>Language select on the title screen:</b> English · 中文 · 日本語 · 한국어. Covers menus, HUD, banners, tutorial, tooltips, unit / enemy names, roles, descriptions and motions, chapter and stage names, upgrades. The choice is saved. Fonts: Gungsuh (EN / KO), Mincho (JA), Kaiti (ZH).</li>
 <li><b>Unit damage numbers.</b> Hits between mercenaries and enemies now show small damage numbers (gold on enemies, red on allies); the prince&#x27;s own hits stay larger.</li>
 </ul>
+<h3>커밋 (1건)</h3>
+<ul>
+<li>22:03 <code>fe0d16a</code> v0.1.3: lag fix, bigger mobile controls, next-stage neon, Units, 4 languages, unit damage numbers</li>
+</ul>
 <h3>확인한 것</h3>
 <ul>
 <li>헤드리스 기능 시험: 이동·5검술·소환 범위·Q+공격 동시(HP 100→138)·일시정지·승리 저장 — 오류 0건</li>
 <li>모바일 에뮬레이션 가로 844×390 · 세로(회전 안내) — 오류 0건</li>
 <li>언어 전환 zh/ja/ko 즉시 반영 + 새로고침 후 유지(한국어)</li>
 <li>성능 측정(헤드리스, CPU 4배 감속): 프레임 간격 1106ms → 257ms</li>
+<li>Q 회복 골드 소모 확인: 골드 40 · HP 100에서 Q 2.6초 → 골드 0.5 · HP 179, 이후 회복 정지 + &#x27;골드 부족&#x27; 표시 (소모 16.4골드 → HP 33 = 1:2)</li>
 </ul>
 <h3>남은 문제</h3>
 <ul>
@@ -59,7 +77,8 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>결정 필요</h3>
 <ul>
-<li>기본 언어: 지금은 영어(궁서체) 고정 — 기기 언어 자동 선택으로 바꿀지 (권장: 현행 유지, 첫 실행 1회만 자동)</li>
+<li>기본 언어: 지금은 영어 고정 — 첫 실행만 기기 언어 자동 선택을 권장</li>
+<li>회복 비율 1:2가 실제 플레이에서 너무 빡빡하면 1:2.5로 완화 가능 (시뮬상 차이는 오차 범위)</li>
 </ul>
 <h3>다음 할 일</h3>
 <ul>
@@ -68,7 +87,7 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>그날 대시보드 스냅숏</h3>
 <ul>
-<li><code>snapshots/2026-12-16_Dashboard_방랑의 왕관_(ver 0.1.3_26.12.16).html</code></li>
+<li><code>snapshots/2026-12-16_Dashboard_방랑의 왕관_(ver 0.1.4_26.12.16).html</code></li>
 </ul></article><article id="d2026-12-15"><h2>2026-12-15 · 방랑의 왕관 일일 아카이브</h2>
 <p class="q">신규 게임 「방랑의 왕관(WANDERING CROWN)」 기획서·첫 빌드 v0.1.0 제작 후, 운영자 피드백 1차(Q 회복·적 GOAL 라인 진격) 반영 v0.1.1 + 대시보드 + 모바일 점검 + GitHub 배포 · v0.1.2 앱 설치(PWA) 연동</p>
 <h3>운영자 지시</h3>

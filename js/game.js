@@ -9,6 +9,11 @@ function persist(){ if(SIM) return; try{ localStorage.setItem(SAVE_KEY,JSON.stri
 function totalStars(){ let n=0; for(const k in SAVE.stars) n+=SAVE.stars[k]; return n; }
 function shards(){ return totalStars()-SAVE.spent; }
 
+/* ================= prince heal economy ================= */
+const HEAL_PER_G=(q=>q!=null?+q:2)(new URLSearchParams(location.search).get('hr'));   // HP restored per 1 gold (1 G : 2 HP at rank 0; ?hr= overrides for sims, 0 = free)
+const HEAL_SPEED=(q=>q!=null?+q:.045)(new URLSearchParams(location.search).get('hs'));  // share of max HP restored per second while Q is held
+const BOT_ABUSE=new URLSearchParams(location.search).get('bh')==='1';                   // sim: prince stands at the front holding Q
+
 /* ================= graphics quality ================= */
 // level 2 = full, 1 = reduced, 0 = low (no vignette/dust, half particles). Auto drops a step when frames run slow.
 const GFX={mode:SAVE.gfx||'auto',drop:0,level:2,ema:16,lastDrop:0};
@@ -47,7 +52,7 @@ function makePrince(s){
  const mhp=Math.round(480*(1+.15*up.vigor)*(1+s*.02));
  return {isPrince:1,id:0,side:0,dir:1,x:150,y:490,hp:mhp,mhp,dmg:26*(1+.12*up.blade)*(1+s*.025),ar:.2,rad:11,spd:178,
   swing:null,lastSwing:-1,healing:false,dead:false,reviveT:0,walkPh:0,moving:false,flash:0,kbv:0,stun:0,inv:0,
-  healRate:.065*(1+.25*up.mend),def:{id:0,tags:[],name:'Prince',cost:0,look:PRINCE_LOOK,body:'human',sz:1.14}};
+  healRate:HEAL_SPEED,healEff:1+.15*up.mend,def:{id:0,tags:[],name:'Prince',cost:0,look:PRINCE_LOOK,body:'human',sz:1.14}};
 }
 function newBattle(s){
  const si=stageInfo(s); const up=SAVE.up;
@@ -55,7 +60,7 @@ function newBattle(s){
   gold:si.start+up.chest*40,inc:si.inc+up.treasury*.8,eGold:si.estart,queue:genQueue(si),qi:0,
   camX:0,shake:0,hitstop:0,over:null,overT:0,kills:0,falls:0,summons:0,cds:{},cdMax:{},
   bg:SIM?null:buildBackground(si.ch,s),slow:1,banner:null,tut:s===1?0:-1,tutT:0,
-  allowed:UNITS.filter(u=>u.id>=si.lo&&u.id<=si.hi),bot:{target:null,wait:0},dust:[],paused:false,bossRef:null};
+  allowed:UNITS.filter(u=>u.id>=si.lo&&u.id<=si.hi),bot:{target:null,wait:0},healHP:0,healG:0,dust:[],paused:false,bossRef:null};
  // opening wave: marches out from the goal line in a staggered column (no unit ever holds a safe zone)
  const R=mulberry(s*131+7); const pool=ENEMIES.filter(e=>e.id>=si.elo&&e.id<=si.ehi);
  G.wave=[]; for(let i=0;i<si.garrison;i++) G.wave.push({def:pool[Math.floor(R()*pool.length)],at:1.2+i*1.1});
@@ -316,10 +321,14 @@ function updPrince(dt,inp){
  P.flash=Math.max(0,P.flash-dt*5); P.inv=Math.max(0,P.inv-dt);
  if(P.kbv){ P.x+=P.kbv*dt*.5; P.kbv*=Math.pow(.002,dt); if(Math.abs(P.kbv)<4) P.kbv=0; }
  if(P.stun>0){ P.stun-=dt; P.moving=false; return; }
- P.healing=inp.heal;
+ // Q heal is bought with gold: HEAL_PER_G HP for each gold (Mending Rite raises it). No gold, no heal.
+ P.healing=inp.heal&&(HEAL_PER_G<=0||G.gold>=.5); P.noGold=inp.heal&&!P.healing;
+ if(inp.heal&&!P.healing&&!SIM&&FRAME%40===0){ goldFlash=.5; SFX.deny(); }
  P.moving=false;
  if(P.healing){
-  P.hp=Math.min(P.mhp,P.hp+P.mhp*P.healRate*dt);
+  let want=Math.min(P.mhp-P.hp,P.mhp*P.healRate*dt);
+  if(want>0&&HEAL_PER_G>0){ const eff=HEAL_PER_G*P.healEff; let cost=want/eff; if(cost>G.gold){ cost=G.gold; want=cost*eff; } G.gold-=cost; G.healG+=cost; }
+  P.hp+=want; G.healHP+=want;
   if(!SIM&&FRAME%4===0) addPart(P.x+rnd(-16,16),P.y,rnd(0,30),0,0,rnd(40,80),.9,Math.random()<.5?'#ffe9a0':'#bff6ff',rnd(2,3.5),'heal');
   if(G.tut===3) G.tut=4;
  }
@@ -363,6 +372,7 @@ function botThink(dt){
  if(P.dead) return inp;
  let e=null,ed=1e9; for(const f of G.enemies){ const d=Math.abs(f.x-P.x)+Math.abs(f.y-P.y)*.6; if(d<ed){ ed=d; e=f; } }
  let front=150; for(const a of G.allies) if(!a.isPrince) front=Math.max(front,a.x);
+ if(BOT_ABUSE&&e&&ed<140&&P.hp<P.mhp*.95){ inp.heal=true; if(ed<80) inp.atk=true; return inp; }
  if(P.hp<P.mhp*.3||(b.healing&&P.hp<P.mhp*.9)){
   b.healing=true;
   inp.heal=true; if(e&&ed<80){ inp.atk=true; }
@@ -590,8 +600,8 @@ function drawHUD(g,dt){
  g.fillStyle='rgba(0,0,0,.6)'; g.fillRect(28,42,272,12);
  const hp=P.dead?0:P.hp/P.mhp; if(!GFX.hpG){ const a=g.createLinearGradient(28,0,300,0); a.addColorStop(0,'#a8281e'); a.addColorStop(1,'#ff6a4a'); const b=g.createLinearGradient(28,0,300,0); b.addColorStop(0,'#2a8ab8'); b.addColorStop(1,'#7fe3ff'); GFX.hpG=[a,b]; } const hg=GFX.hpG[hp<.3?0:1];
  g.fillStyle=hg; g.fillRect(28,42,272*hp,12); g.strokeStyle='rgba(232,199,122,.5)'; g.strokeRect(28.5,42.5,271,11);
- g.font='13px '+FONT; g.textAlign='left'; g.fillStyle=P.healing?'#ffe9a0':(hp<.5&&!P.dead?'#ffb0a0':'rgba(241,227,194,.6)');
- g.fillText(P.healing?L('healing'):L(TOUCHUI?'hudHintT':'hudHintK'),28,74);
+ g.font='13px '+FONT; g.textAlign='left'; g.fillStyle=P.healing?'#ffe9a0':P.noGold?'#ff8a70':(hp<.5&&!P.dead?'#ffb0a0':'rgba(241,227,194,.6)');
+ g.fillText(P.healing?L('healing',+(HEAL_PER_G*P.healEff).toFixed(1)):(P.noGold?L('noGold'):L(TOUCHUI?'hudHintT':'hudHintK')),28,74);
  // gold
  hudPanel(g,326,12,170,78);
  goldFlash=Math.max(0,goldFlash-dt);
@@ -877,7 +887,7 @@ function runSim(){
   newBattle(s); MODE='battle';
   const dt=1/30; let steps=0;
   while(!G.over&&G.t<900&&steps<30*900){ step(dt); steps++; }
-  out.push({s,win:G.over==='win',t:Math.round(G.t),falls:G.falls,kills:G.kills,host:G.hostTotal,left:G.queue.length-G.qi+G.enemies.length+G.wave.length,summons:G.summons,timeout:!G.over});
+  out.push({s,win:G.over==='win',t:Math.round(G.t),falls:G.falls,kills:G.kills,host:G.hostTotal,left:G.queue.length-G.qi+G.enemies.length+G.wave.length,summons:G.summons,timeout:!G.over,healHP:Math.round(G.healHP),healG:Math.round(G.healG),gold:Math.round(G.gold)});
   pre.textContent=out.map(o=>`S${o.s} ${o.win?'WIN ':(o.timeout?'TIME':'LOSS')} t=${o.t}s falls=${o.falls} kills=${o.kills}/${o.host} left=${o.left} sum=${o.summons}`).join('\n');
   r++; if(r>=reps){ r=0; s++; }
   if(s<=to) setTimeout(one,0); else window.SIMDONE=true;
