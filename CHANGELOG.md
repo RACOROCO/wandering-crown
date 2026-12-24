@@ -1,5 +1,11 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.8 — 2026-12-24 · Stage 10 boss eased (operator choice B′)
+- Operator report: stage 10 felt far too hard, likely because of the boss's HP. Diagnosis (stage-balance dashboard): the Bone Colossus had 5,200 HP, 12.7× the toughest stage 9 enemy, and as much effective HP as the rest of stage 10 put together (99%; other boss stages 46–56%). It also marched out at 12 s, when about 284 G had been earned.
+- **Bone Colossus: HP 5,200 → 3,700, and it now marches out at 30 s instead of 12 s** (about 469 G by then). The other bosses are unchanged (12 s). Bosses can now carry their own march time (`at` in BOSSES; default 12 s).
+- Bot check at stage 10 (no upgrades, 40 runs each): 2/40 → 34/40 wins. HP change alone 23/40, later march alone 17/40. With every upgrade at rank 1: 39/40.
+- New separate dashboard `dashboard/StageBalance_…html` (tools/build_stage_dashboard.py): enemy HP per stage, boss comparison, HP × march-time sim chart, 40-stage enemy roster map, and profiles of all 15 allied units, 12 enemies and 4 bosses. Portraits are drawn by the game's own art code, with stat bars, tier-by-tier ally vs enemy duels and cost-efficiency charts.
+
 ## v0.1.7 — 2026-12-16 · Touch button opacity, full-width phone screen
 - Operator report: the touch controls (stick, HEAL, STRIKE) were drawn so solid that they covered the battlefield. A new **Touch buttons** setting is on the title screen and in the pause menu, cycling 100 → 80 → 60 → 40 → 25%. It is saved on the device, and the button still works while faded. It is shown only on touch screens.
 - **Full-width screen on wide phones.** On a 19.5:9 phone in landscape the game no longer leaves black bars at the sides: the visible battlefield grows sideways to fill the screen, up to 1720 wide (was always 1280). Tested at 844×390: 1558 wide, no black bars. PCs (16:9) look the same as before.

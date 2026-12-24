@@ -81,6 +81,9 @@ if arch:
         dirs_html = '<table><tr><th>ID</th><th>운영자 지시</th><th>상태</th><th>엔지니어 보고</th></tr>%s</table>' % ''.join(
             '<tr><td>%s</td><td>%s</td><td class="%s">%s</td><td>%s</td></tr>' % (E(a.strip()), E(b.strip()), 'ok' if '완료' in c else 'warn', E(c.strip()), E(d.strip())) for a, b, c, d in rows)
 
+sb = sorted(glob.glob(os.path.join(D, 'StageBalance_*.html')))
+stage_link = ('<br>▶ 스테이지 · 보스 밸런스 리포트: <a href="%s">%s</a> (1~40스테이지 출몰 적 · 보스 체력 시각화)' % (
+    E(os.path.basename(sb[-1])), E(os.path.basename(sb[-1])))) if sb else ''
 shots = sorted(os.listdir(os.path.join(D, 'shots'))) if os.path.isdir(os.path.join(D, 'shots')) else []
 shots_html = ''.join('<figure><img src="shots/%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (E(s), E(os.path.splitext(s)[0].replace('_', ' '))) for s in shots)
 
@@ -113,7 +116,7 @@ ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227
 <h1>방랑의 왕관 · WANDERING CROWN<small>v%(ver)s · %(date)s</small></h1>
 <div class="sub">HALO 개발 대시보드 · The Prince's Odyssey · 폴더 게임제작_ai › 게임_방랑의 왕관</div>
 <div class="halo"><b id="greet">운영자님, 안녕하세요.</b><br>최신 빌드는 <b>v%(ver)s</b>입니다. 아래 패치 노트는 항목을 눌러 접고 펼 수 있습니다.
-<br>▶ 바로 플레이: <a href="../WanderingCrown.html">WanderingCrown.html</a> (PC 키보드 · 모바일 가로 화면)</div>
+<br>▶ 바로 플레이: <a href="../WanderingCrown.html">WanderingCrown.html</a> (PC 키보드 · 모바일 가로 화면)%(stagelink)s</div>
 <div class="kpis">
 <div class="kpi"><div class="v">40</div><div class="l">스테이지 · 4챕터</div></div><div class="kpi"><div class="v">15</div><div class="l">아군 유닛 30G→300G</div></div>
 <div class="kpi"><div class="v">45</div><div class="l">유닛 공격 모션</div></div><div class="kpi"><div class="v">5</div><div class="l">왕자 랜덤 검술</div></div>
@@ -129,7 +132,7 @@ ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227
 <div class="foot">자동 생성: tools/build_dashboard.py · %(now)s</div></div>
 <script>const h=new Date().getHours();document.getElementById('greet').textContent='운영자님, '+(h<6?'늦은 밤까지 수고 많으십니다.':h<12?'좋은 아침입니다.':h<18?'좋은 오후입니다.':'좋은 저녁입니다.');</script>
 </body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, sim=sim_html, heal=heal_html or '<p class="mut">기록 없음</p>',
-                          arch=arch_html, shots=shots_html, now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))
+                          arch=arch_html, shots=shots_html, stagelink=stage_link, now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))
 
 name = 'Dashboard_%s_(ver %s_%s).html' % (GAME, ver, today.strftime('%y.%m.%d'))
 for old in glob.glob(os.path.join(D, 'Dashboard_*.html')):

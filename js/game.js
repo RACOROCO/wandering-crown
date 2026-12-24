@@ -64,7 +64,7 @@ function newBattle(s){
  // opening wave: marches out from the goal line in a staggered column (no unit ever holds a safe zone)
  const R=mulberry(s*131+7); const pool=ENEMIES.filter(e=>e.id>=si.elo&&e.id<=si.ehi);
  G.wave=[]; for(let i=0;i<si.garrison;i++) G.wave.push({def:pool[Math.floor(R()*pool.length)],at:5+i*2});
- if(si.boss) G.wave.push({def:si.boss,at:12,boss:1});
+ if(si.boss) G.wave.push({def:si.boss,at:si.boss.at||12,boss:1});   // per-boss march time (stage 10: 30 s)
  G.wave.sort((a,b)=>a.at-b.at);
  G.hostTotal=G.queue.length+G.wave.length;
  G.prince=makePrince(s);

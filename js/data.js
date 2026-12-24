@@ -1,6 +1,6 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.1.7';
+const GAME_VER = '0.1.8';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -146,7 +146,7 @@ const ENEMIES = [
 ];
 
 const BOSSES = {
- 10:{id:101,name:'Bone Colossus',role:'Chapter I Boss',cost:0,hp:5200,ar:.35,dmg:60,as:2.3,rng:64,spd:24,body:'golem',sz:1.85,tags:['big','boss'],
+ 10:{id:101,name:'Bone Colossus',role:'Chapter I Boss',cost:0,hp:3700,at:30,ar:.35,dmg:60,as:2.3,rng:64,spd:24,body:'golem',sz:1.85,tags:['big','boss'],
   look:{stone:'#d8d0b8',dark:'#8a8270',glow:'#ff5a3a',bone:1},
   desc:'A giant of a thousand stitched skeletons.',
   mv:[{n:'Crush',k:'chop',m:1,kb:50},{n:'Grave Quake',k:'slam',m:.7,hit:'around',r:130,stun:.8},{n:'Skull Hurl',k:'lob',m:.9,hit:'proj',p:{t:'boulder',mode:'arc',spd:360,h:90,aoe:70}}]},
