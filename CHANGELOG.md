@@ -1,5 +1,37 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.3.0 — 2026-12-26 · Ending credits, Hard difficulty, treasures, new dragon breath, 3 new music tracks
+Operator cleared stage 40 and asked for 7 things.
+
+- **Ending credits after stage 40.** The first clear plays a 44-second ending: the prince walks home at dawn with his army and the golden dragon while the epilogue and credits roll (director: the operator). Then an unlock panel appears. Skip with Esc / Enter / Skip. It can be watched again from the map (Ending button) or from the stage 40 result screen.
+- **Treasures** (unlocked by clearing stage 40; switch on or off in a new Royal Armory section):
+  - **Sun King's Crown** — golden royal armour; Crown Surge fills 15% faster.
+  - **Banner of Dawn** — every battle begins with War Banner level 1.
+- **Difficulty: EASY / HARD / EXTREME.** Easy is the game so far. **Hard** unlocks after clearing stage 40 on Easy. Extreme is shown as "coming soon". Choose on the map with tabs. Each difficulty keeps its own stars and clear rate; shards are shared, so Hard stars give 120 more shards.
+  - Enemy HP +30–64%, attack +14–41% and gold +12–26%. The bonus is largest in early stages, because a player arrives with a full armory.
+  - Elites from stage 11 instead of 21.
+  - **Watchtower:** a prince inside the last 380 px of the field (marked "watchtower range") is shot every 1.4 s for 5% of his max HP. This answers the Easy-mode trick of rushing ahead to kill the Hex Shaman and Siege Catapult: you can still raid, but not camp there.
+- **Bot check:**
+
+  | Bot | Chapter I | Chapter II | Chapter III | Chapter IV |
+  |---|---|---|---|---|
+  | Hard, prince armory 5 + Barracks 5 + treasures | 30/30 | 27/30 | 28/30 | 14/30 |
+  | Hard, without Barracks | 29/30 | 27/30 | 23/30 | 5/30 |
+  | Easy, same full upgrades | — | — | — | 79/80 overall |
+
+  On Hard with full upgrades, stages 38–40 still lose most of the time.
+- **Aurelian Dragon breath** (ally #15 Solar Breath; the enemy Obsidian Wyrm's Hellbreath also uses it):
+  - a flame stream that grows out of the mouth, sweeps and flickers, with a white-hot core;
+  - a white flash at the mouth, a short screen flash and shake, and 44 fast embers;
+  - a burst where the flame lands.
+- **Ballista #12** move speed 28 → 34 (+21%).
+- **Music: 4 tracks** (title row and pause menu, "BGM"). All are procedurally generated and written for this game:
+  1. Wanderer's Steppe (the original);
+  2. **Ember Ballad** — harmonic-minor bell melody over a harp ostinato, soft frame drum;
+  3. **Iron Vanguard** — low war horns, marching bass, driving war drums;
+  4. **Moonlit Oasis** — ney-like flute in a hijaz mode, oud ostinato, tabla rhythm.
+- **Tests now live in the repo:** `tools/test/` (smoke.py: 22 checks; bgm.py; sim.py; cdp.py harness).
+
 ## v0.2.0 — 2026-12-26 · Reserve mercenaries, Crown Surge, elites, healer reach, armory icons
 Operator requests from stage 35 (8 items).
 

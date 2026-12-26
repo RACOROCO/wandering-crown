@@ -1,6 +1,6 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.2.0';
+const GAME_VER = '0.3.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -71,7 +71,7 @@ const UNITS = [
   st:[5,10,3],desc:'A guardian carved from the old castle walls, woken by the crown.',
   mv:[{n:'Stone Fist',k:'chop',m:1,kb:30},{n:'Quake Slam',k:'slam',m:.8,hit:'around',r:84,stun:.55},
       {n:'Boulder Toss',k:'lob',m:.9,hit:'proj',p:{t:'boulder',mode:'arc',spd:340,h:70,aoe:44}}]},
- {id:12,name:'Ballista',role:'Siege Engine',cost:210,hp:270,ar:.3,dmg:60,as:3.2,rng:460,spd:28,cd:8,body:'machine',sz:1,tags:['siege'],
+ {id:12,name:'Ballista',role:'Siege Engine',cost:210,hp:270,ar:.3,dmg:60,as:3.2,rng:460,spd:34,cd:8,body:'machine',sz:1,tags:['siege'],
   look:{wood:'#7a5634',metal:'#8f949a',kind:'ballista'},
   st:[9,4,1],desc:'A giant crossbow on wheels. Its bolts skewer five foes in a row (x1.5 vs large).',
   mv:[{n:'Great Bolt',k:'recoil',m:1,hit:'proj',p:{t:'spear',mode:'line',spd:1000,pierce:5}},
@@ -173,6 +173,20 @@ const PRINCE_SWINGS = [
 ];
 
 const PRINCE_LOOK = {skin:'#e2b48c',arm:'#34405e',trim:'#e8c77a',cloth:'#22293e',helm:'crown',wpn:'royal',cape:'#7a2a24',hair:'#2a1c14'};
+// v0.2.1 special item skin: the Sun King's Crown (unlocked by clearing stage 40)
+const SUN_LOOK = {skin:'#e2b48c',arm:'#c89a3a',trim:'#fff2b0',cloth:'#7a5418',helm:'crown',wpn:'royal',cape:'#e8b030',hair:'#2a1c14',glow:'#ffe27a'};
+// v0.2.1 difficulties. Easy = the original game. Hard: tougher, richer host + a watchtower that shoots a prince who rushes deep
+// into the enemy's end of the field (the Easy-mode trick of sniping casters and catapults). Extreme comes later.
+const DIFFS = {
+ // hp/dmg/inc = [at stage 0, change per stage]: Hard is hardest relative to the stage early on (a player arrives with a full armory)
+ easy:   {hp:[1,0],       dmg:[1,0],       inc:[1,0],       start:1,   elite:0,  eliteFrom:20, tower:false},
+ hard:   {hp:[1.65,-.009], dmg:[1.42,-.007], inc:[1.26,-.0035], start:1.25, elite:.008,eliteFrom:10, tower:true, towerX:380, towerGap:1.4, towerDmg:.05},
+};
+// v0.2.1 special items (unlocked by clearing stage 40 on Easy), switched on/off in the Royal Armory
+const ITEMS = [
+ {k:'sunCrown', name:"Sun King's Crown", desc:'Golden royal armour · Crown Surge fills 15% faster'},
+ {k:'dawnBanner', name:'Banner of Dawn', desc:'Every battle begins with War Banner level 1'},
+];
 
 const CHAPTERS = [
  {name:'The Ashen Steppe',num:'I',sky:['#2a1a2c','#8e4a3a','#e9a560'],sun:'#ffd9a0',sunY:250,far:'#4b2e3a',mid:'#6a3e34',ground:['#7a5a3c','#4e3826'],dust:'rgba(255,200,140,',prop:'tree',

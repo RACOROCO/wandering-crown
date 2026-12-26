@@ -1,7 +1,17 @@
 // WANDERING CROWN — procedural music & sfx (Web Audio, no external files)
 'use strict';
 const AUD = {ctx:null, ready:false, musicOn:true, sfxOn:true, mVol:.7, sVol:.75, intensity:0, mood:'title', ch:0,
- last:{}, nextNote:0, nextDrum:0, phrase:null, beat:60/56};
+ last:{}, nextNote:0, nextDrum:0, phrase:null, beat:60/56, track:0, nextOst:0, ostI:0};
+// v0.2.1 music tracks (all procedural, composed for this game). 0 = the original wandering-steppe theme.
+const TRACKS = [
+ {k:'steppe', beat:60/56, lead:'reed',  root:null,   scale:null,               drone:null,  phr:{durs:[.75,1,1,1.5,2,2,3],rest:[2,6.5],orn:.28}, ost:null, drums:'doumtek', lyre:.45},
+ {k:'ember',  beat:60/70, lead:'bell',  root:220,    scale:[0,2,3,5,7,8,11],   drone:55,    phr:{durs:[1,1,1.5,2,3],rest:[3,7],orn:0},           ost:{inst:'harp',step:.5,pat:[0,2,4,7,9,7,4,2],oct:-1,v:.04}, drums:'soft'},
+ {k:'iron',   beat:60/92, lead:'brass', root:196,    scale:[0,2,3,5,7,8,10],   drone:49,    phr:{durs:[.5,.5,1,1,1.5,2],rest:[1.5,4],orn:.1},     ost:{inst:'bass',step:.5,pat:[0,0,4,0,0,0,3,4],oct:-2,v:.085}, drums:'march'},
+ {k:'oasis',  beat:60/64, lead:'flute', root:329.63, scale:[0,1,4,5,7,8,10],   drone:82.41, phr:{durs:[.5,.75,1,1.5,2,3],rest:[2.5,6],orn:.45},   ost:{inst:'oud',step:.5,pat:[0,-1,0,2,1,0,-3,0],oct:-1,v:.055}, drums:'tabla'},
+];
+function TR(){ return TRACKS[AUD.track]||TRACKS[0]; }
+function audSetTrack(i){ AUD.track=((i%TRACKS.length)+TRACKS.length)%TRACKS.length; AUD.beat=TR().beat; AUD.phrase=null; AUD.ostI=0;
+ if(AUD.ready){ AUD.nextOst=AUD.ctx.currentTime+.4; AUD.nextNote=Math.max(AUD.nextNote,AUD.ctx.currentTime+.6); audSetMood(AUD.mood); } }
 const MODES = {
  title:[0,2,3,5,7,9,10],     // D dorian
  0:[0,2,3,5,7,9,10],         // dorian — steppe
@@ -54,29 +64,29 @@ function startWind(){
 function audSetMood(mood,ch){ AUD.mood=mood; if(ch!=null) AUD.ch=ch; AUD.phrase=null;
  if(!AUD.ready) return; const c=AUD.ctx;
  // shift drone root slightly per chapter for colour
- const roots=[73.42,73.42,69.3,65.41]; const r = mood==='title'?73.42:roots[AUD.ch]||73.42;
+ const roots=[73.42,73.42,69.3,65.41]; const r = TR().drone||(mood==='title'?73.42:roots[AUD.ch]||73.42);
  AUD.droneOsc.forEach((o,i)=>{ const f=[r,r*1.4983,r,r/2][i]; o.frequency.setTargetAtTime(f,c.currentTime,1.5); });
 }
 function audToggleMusic(on){ AUD.musicOn = on!=null?on:!AUD.musicOn; if(AUD.music) AUD.music.gain.setTargetAtTime(AUD.musicOn?AUD.mVol:0,AUD.ctx.currentTime,.3); }
 function audToggleSfx(on){ AUD.sfxOn = on!=null?on:!AUD.sfxOn; if(AUD.sfx) AUD.sfx.gain.value = AUD.sfxOn?AUD.sVol:0; }
 function audSetVol(m,s){ if(m!=null) AUD.mVol=m; if(s!=null) AUD.sVol=s; if(AUD.ready){ AUD.music.gain.setTargetAtTime(AUD.musicOn?AUD.mVol:0,AUD.ctx.currentTime,.1); AUD.sfx.gain.value=AUD.sfxOn?AUD.sVol:0; } }
 
-function freqOf(deg,oct){ const sc=MODES[AUD.mood==='title'?'title':AUD.ch]||MODES[0]; const n=sc.length;
- const o = Math.floor(deg/n), d=((deg%n)+n)%n; return 293.66*Math.pow(2,(sc[d]+12*(o+(oct||0)))/12); }
+function freqOf(deg,oct){ const T=TR(); const sc=T.scale||MODES[AUD.mood==='title'?'title':AUD.ch]||MODES[0]; const n=sc.length;
+ const o = Math.floor(deg/n), d=((deg%n)+n)%n; return (T.root||293.66)*Math.pow(2,(sc[d]+12*(o+(oct||0)))/12); }
 
 function newPhrase(){
  const len = 3+Math.floor(Math.random()*5);
- const notes=[]; let deg = [0,2,4,4,7][Math.floor(Math.random()*5)];
+ const notes=[]; const P=TR().phr; let deg = [0,2,4,4,7][Math.floor(Math.random()*5)];
  for(let i=0;i<len;i++){
   const r=Math.random();
   if(i>0){ if(r<.55) deg+= Math.random()<.5?1:-1; else if(r<.8) deg+=Math.random()<.5?2:-2; else if(r<.9) deg+=Math.random()<.5?4:-3; }
   deg=Math.max(-3,Math.min(9,deg));
-  let dur=[.75,1,1,1.5,2,2,3][Math.floor(Math.random()*7)];
+  let dur=P.durs[Math.floor(Math.random()*P.durs.length)];
   if(i===len-1){ deg = Math.random()<.6?0:(Math.random()<.5?4:-3); dur=3+Math.random()*2; }
-  notes.push({deg,dur,orn:Math.random()<.28});
+  notes.push({deg,dur,orn:Math.random()<P.orn});
  }
- const rest = 2+Math.random()*4.5;
- return {notes,i:0,rest,lyre:Math.random()<.45};
+ const rest = P.rest[0]+Math.random()*(P.rest[1]-P.rest[0]);
+ return {notes,i:0,rest,lyre:Math.random()<(TR().lyre||0)};
 }
 function playLead(t,f,dur,orn){
  const c=AUD.ctx; const end=t+dur;
@@ -94,6 +104,45 @@ function playLead(t,f,dur,orn){
  const ng=c.createGain(); ng.gain.setValueAtTime(0,t); ng.gain.linearRampToValueAtTime(.018,t+.1); ng.gain.exponentialRampToValueAtTime(.0005,end+.3);
  n.connect(nf); nf.connect(ng); ng.connect(lp); n.start(t,Math.random()); n.stop(end+.4);
 }
+function playBell(t,f,dur){   // FM bell (Ember Ballad)
+ const c=AUD.ctx, end=t+Math.max(1.6,dur*1.4);
+ const car=c.createOscillator(); car.type='sine'; car.frequency.value=f;
+ const mod=c.createOscillator(); mod.type='sine'; mod.frequency.value=f*3.5; const mg=c.createGain(); mg.gain.setValueAtTime(f*1.3,t); mg.gain.exponentialRampToValueAtTime(f*.05,t+1.2); mod.connect(mg); mg.connect(car.frequency);
+ const p2=c.createOscillator(); p2.type='sine'; p2.frequency.value=f*2.01; const p2g=c.createGain(); p2g.gain.value=.25; p2.connect(p2g);
+ const g=c.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.006); g.gain.exponentialRampToValueAtTime(.0005,end);
+ car.connect(g); p2g.connect(g); g.connect(AUD.music); g.connect(AUD.revIn);
+ [car,mod,p2].forEach(o=>{ o.start(t); o.stop(end+.05); });
+}
+function playBrass(t,f,dur){  // low war horn (Iron Vanguard)
+ const c=AUD.ctx, end=t+dur;
+ const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.Q.value=1.4; lp.frequency.setValueAtTime(280,t); lp.frequency.linearRampToValueAtTime(1700,t+.14); lp.frequency.linearRampToValueAtTime(950,t+.5);
+ const g=c.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.075,t+.09); g.gain.setValueAtTime(.07,Math.max(t+.1,end-.08)); g.gain.exponentialRampToValueAtTime(.0005,end+.35);
+ lp.connect(g); g.connect(AUD.music); g.connect(AUD.revIn);
+ [-7,7,0].forEach((dt,i)=>{ const o=c.createOscillator(); o.type=i<2?'sawtooth':'square'; o.frequency.value=f; o.detune.value=dt; const og=c.createGain(); og.gain.value=i<2?.45:.15; o.connect(og); og.connect(lp); o.start(t); o.stop(end+.4); });
+}
+function playFlute(t,f,dur,orn){  // breathy ney-like flute (Moonlit Oasis)
+ const c=AUD.ctx, end=t+dur;
+ const g=c.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.065,t+.09); g.gain.setValueAtTime(.06,Math.max(t+.1,end-.1)); g.gain.exponentialRampToValueAtTime(.0005,end+.4);
+ g.connect(AUD.music); g.connect(AUD.revIn);
+ const vib=c.createOscillator(); vib.frequency.value=5.6; const vg=c.createGain(); vg.gain.setValueAtTime(0,t); vg.gain.linearRampToValueAtTime(12,t+Math.min(dur,.6)); vib.connect(vg); vib.start(t); vib.stop(end+.5);
+ [['sine',1],['triangle',.22]].forEach(([ty,gv])=>{ const o=c.createOscillator(); o.type=ty; if(orn){ o.frequency.setValueAtTime(f*1.0595,t); o.frequency.setValueAtTime(f,t+.07); } else o.frequency.value=f; vg.connect(o.detune); const og=c.createGain(); og.gain.value=gv; o.connect(og); og.connect(g); o.start(t); o.stop(end+.5); });
+ const n=c.createBufferSource(); n.buffer=AUD.noise; const nf=c.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=f*1.5; nf.Q.value=2;
+ const ng=c.createGain(); ng.gain.setValueAtTime(0,t); ng.gain.linearRampToValueAtTime(.03,t+.06); ng.gain.exponentialRampToValueAtTime(.0005,end+.2);
+ n.connect(nf); nf.connect(ng); ng.connect(AUD.music); n.start(t,Math.random()); n.stop(end+.3);
+}
+function playOud(t,f,v){
+ const c=AUD.ctx; const o=c.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(f*1.02,t); o.frequency.exponentialRampToValueAtTime(f,t+.03);
+ const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(2200,t); lp.frequency.exponentialRampToValueAtTime(500,t+.5);
+ const g=c.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.004); g.gain.exponentialRampToValueAtTime(.0004,t+.7);
+ o.connect(lp); lp.connect(g); g.connect(AUD.music); g.connect(AUD.revIn); o.start(t); o.stop(t+.75);
+}
+function playBass(t,f,v){
+ const c=AUD.ctx; const o=c.createOscillator(); o.type='triangle'; o.frequency.value=f; const o2=c.createOscillator(); o2.type='sine'; o2.frequency.value=f/2;
+ const g=c.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0005,t+.38);
+ const g2=c.createGain(); g2.gain.value=.6; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(AUD.music); o.start(t); o2.start(t); o.stop(t+.4); o2.stop(t+.4);
+}
+function playLeadT(t,f,dur,orn){ const L=TR().lead;
+ if(L==='bell') playBell(t,f,dur); else if(L==='brass') playBrass(t,f/2,dur); else if(L==='flute') playFlute(t,f*2,dur,orn); else playLead(t,f,dur,orn); }
 function playPluck(t,f,v){
  const c=AUD.ctx;
  const o=c.createOscillator(); o.type='triangle'; o.frequency.value=f;
@@ -123,19 +172,28 @@ function musicTick(){
   const ph=AUD.phrase;
   if(ph.i<ph.notes.length){
    const n=ph.notes[ph.i];
-   playLead(AUD.nextNote,freqOf(n.deg),n.dur*B*.96,n.orn);
+   playLeadT(AUD.nextNote,freqOf(n.deg),n.dur*B*.96,n.orn);
    if(ph.lyre && ph.i===0){ const base=AUD.nextNote; [ -7,-3,0,2,4 ].forEach((d,k)=>playPluck(base+k*B*.5,freqOf(d,-1),.05)); }
    AUD.nextNote += n.dur*B; ph.i++;
   } else {
    AUD.nextNote += ph.rest*B; AUD.phrase=null;
-   if(Math.random()<.4){ const base=now+.4; for(let k=0;k<6;k++) playPluck(base+k*B*.5,freqOf([0,4,7,9,7,4][k],-1),.04); }
+   if(!TR().ost&&Math.random()<.4){ const base=now+.4; for(let k=0;k<6;k++) playPluck(base+k*B*.5,freqOf([0,4,7,9,7,4][k],-1),.04); }
   }
  }
+ // ostinato (tracks 1–3)
+ const T=TR();
+ if(T.ost){ if(AUD.nextOst<now) AUD.nextOst=now+.05;
+  while(AUD.nextOst < now+.35){ const O=T.ost, d=O.pat[AUD.ostI++%O.pat.length], f=freqOf(d,O.oct), v=O.v*(AUD.mood==='battle'?1:.75);
+   if(O.inst==='harp') playPluck(AUD.nextOst,f,v); else if(O.inst==='oud') playOud(AUD.nextOst,f,v); else playBass(AUD.nextOst,f,v);
+   AUD.nextOst += O.step*B; } }
  // battle drums
  const I = AUD.mood==='battle'?AUD.intensity:0;
  while(AUD.nextDrum < now+.35){
   const step = AUD.drumStep=(AUD.drumStep||0)+1; const s=step%8;
-  if(I>0.05){
+  if(I>0.05&&T.drums==='soft'){ const t=AUD.nextDrum; if(s===0) playDrum(t,'doum',.4+.3*I); if(s===4) playDrum(t,'tek',.25+.2*I); if(I>.6&&s===6) playDrum(t,'doum',.3); }
+  else if(I>0.05&&T.drums==='march'){ const t=AUD.nextDrum; if(s===0||s===4) playDrum(t,'doum',.6+.4*I); if(s===3) playDrum(t,'doum',.35+.3*I); if(s===2||s===6) playDrum(t,'tek',.45*I+.15); if(I>.5&&s%2===1) playDrum(t,'tek',.3*I); if(I>.8&&s===7) playDrum(t,'doum',.55); }
+  else if(I>0.05&&T.drums==='tabla'){ const t=AUD.nextDrum; if(s===0) playDrum(t,'doum',.55+.35*I); if(s===3) playDrum(t,'doum',.35+.25*I); if(s===6) playDrum(t,'doum',.3+.2*I); if(s===2||s===5||s===7) playDrum(t,'tek',.3+.3*I); if(I>.6&&(s===1||s===4)) playDrum(t,'tek',.25*I); }
+  else if(I>0.05){
    if(s===0) playDrum(AUD.nextDrum,'doum',.6+.4*I);
    if(s===3) playDrum(AUD.nextDrum,'doum',.35+.3*I);
    if(s===4||s===6) playDrum(AUD.nextDrum,'tek',.5*I);
