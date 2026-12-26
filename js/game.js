@@ -2,12 +2,12 @@
 'use strict';
 /* ================= save ================= */
 const SAVE_KEY='wcrown_save_v1';
-function defaultSave(){ return {v:1,unlocked:1,stars:{},best:{},up:{blade:0,vigor:0,mend:0,treasury:0,chest:0,drill:0},spent:0,music:true,sfx:true,mVol:.7,sVol:.75,gfx:'auto',lang:'en',ctrlA:1}; }
+function defaultSave(){ return {v:1,unlocked:1,stars:{},best:{},up:{blade:0,vigor:0,mend:0,treasury:0,chest:0,drill:0,arms:0,mail:0,march:0},spent:0,honor:0,music:true,sfx:true,mVol:.7,sVol:.75,gfx:'auto',lang:'en',ctrlA:1}; }
 function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s&&s.v===1){ const d=defaultSave(); Object.assign(d,s); d.up=Object.assign(defaultSave().up,s.up||{}); return d; } }catch(e){} return defaultSave(); }
 let SAVE=loadSave();
 function persist(){ if(SIM) return; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }catch(e){} }
 function totalStars(){ let n=0; for(const k in SAVE.stars) n+=SAVE.stars[k]; return n; }
-function shards(){ return totalStars()-SAVE.spent; }
+function shards(){ return totalStars()+(SAVE.honor||0)-SAVE.spent; }   // stars + honor shards (v0.1.9) - spent
 
 /* ================= prince heal economy ================= */
 const HEAL_PER_G=(q=>q!=null?+q:2)(new URLSearchParams(location.search).get('hr'));   // HP restored per 1 gold (1 G : 2 HP at rank 0; ?hr= overrides for sims, 0 = free)
@@ -60,10 +60,12 @@ function newBattle(s){
   gold:si.start+up.chest*40,inc:si.inc+up.treasury*.8,eGold:si.estart,queue:genQueue(si),qi:0,
   camX:0,shake:0,hitstop:0,over:null,overT:0,kills:0,falls:0,summons:0,cds:{},cdMax:{},
   bg:SIM?null:buildBackground(si.ch,s),slow:1,banner:null,tut:s===1?0:-1,tutT:0,
-  allowed:UNITS.filter(u=>u.id>=si.lo&&u.id<=si.hi),bot:{target:null,wait:0},healHP:0,healG:0,dust:[],paused:false,bossRef:null};
+  allowed:UNITS.filter(u=>u.id>=si.lo&&u.id<=si.hi),bot:{target:null,wait:0},rally:0,qNext:3,bigNext:15,healHP:0,healG:0,dust:[],paused:false,bossRef:null};
  // opening wave: marches out from the goal line in a staggered column (no unit ever holds a safe zone)
  const R=mulberry(s*131+7); const pool=ENEMIES.filter(e=>e.id>=si.elo&&e.id<=si.ehi);
- G.wave=[]; for(let i=0;i<si.garrison;i++) G.wave.push({def:pool[Math.floor(R()*pool.length)],at:5+i*2});
+ // v0.1.9: big units (troll, ogre...) never march in the opening column, and after chapter II it is spaced 2.5 s apart
+ const gp=pool.filter(e=>!tags(e).includes('big')); const gpool=gp.length?gp:pool; const gap=s>20?2.5:2;
+ G.wave=[]; for(let i=0;i<si.garrison;i++) G.wave.push({def:gpool[Math.floor(R()*gpool.length)],at:5+i*gap});
  if(si.boss) G.wave.push({def:si.boss,at:si.boss.at||12,boss:1});   // per-boss march time (stage 10: 30 s)
  G.wave.sort((a,b)=>a.at-b.at);
  G.hostTotal=G.queue.length+G.wave.length;
@@ -77,8 +79,9 @@ function newBattle(s){
 }
 function makeUnit(def,side,x,y){
  const si=G.si; const e=side===1;
- const hpM=e&&!tags(def).includes('boss')?si.hpM:1, dmM=e&&!tags(def).includes('boss')?si.dmgM:1;
- return {id:uidN++,def,side,dir:side?-1:1,x,y,hp:def.hp*hpM,mhp:def.hp*hpM,ar:def.ar,dmg:def.dmg*dmM,as:def.as,rng:def.rng,spd:def.spd*UNIT_SPD,
+ let hpM=e&&!tags(def).includes('boss')?si.hpM:1, dmM=e&&!tags(def).includes('boss')?si.dmgM:1, spM=1;
+ if(!e){ const up=SAVE.up, rl=1+RALLY_STEP*(G.rally||0); hpM=(1+.06*(up.mail||0))*rl; dmM=(1+.06*(up.arms||0))*rl; spM=1+.05*(up.march||0); }   // Barracks + War Banner
+ return {id:uidN++,def,side,dir:side?-1:1,x,y,hp:def.hp*hpM,mhp:def.hp*hpM,ar:def.ar,dmg:def.dmg*dmM,as:def.as,rng:def.rng,spd:def.spd*UNIT_SPD*spM,
   cd:rnd(0,.4),anim:null,walkPh:rnd(0,6),moving:false,stun:0,kbv:0,flash:0,dead:false,deadT:0,rad:unitRad(def),dist:0,
   boss:tags(def).includes('boss'),healer:def.mv.some(m=>m.hit==='heal'),lastMv:-1,fly:tags(def).includes('fly')};
 }
@@ -101,6 +104,25 @@ function summon(def){
  return true;
 }
 
+/* ================= war banner (in-battle army upgrade) ================= */
+function rallyCost(){ return G.rally>=RALLY_COST.length?0:Math.round(RALLY_COST[G.rally]*(1+G.s*.02)); }
+function rally(){
+ if(!G||G.over||MODE!=='battle'||G.paused) return false;
+ if(G.rally>=RALLY_COST.length){ if(!SIM) SFX.deny(); return false; }
+ const c=rallyCost(); if(G.gold<c){ if(!SIM){ SFX.deny(); flashGold(); } return false; }
+ G.gold-=c; const r=(1+RALLY_STEP*(G.rally+1))/(1+RALLY_STEP*G.rally); G.rally++;
+ for(const u of G.units) if(u.side===0&&!u.dead){ u.mhp*=r; u.hp*=r; u.dmg*=r; if(!SIM) addFx({type:'pillar',x:u.x,y:u.y,dur:.5,col:'#7fe3ff'}); }
+ if(!SIM){ setBanner(L('rallyUp',G.rally),L('rallySub',Math.round(RALLY_STEP*G.rally*100)),2.2); SFX.horn(); G.shake=6; }
+ return true;
+}
+function updateRallyBtn(){
+ const b=$('rallyBtn'); if(!b||!G) return;
+ const max=G.rally>=RALLY_COST.length, c=rallyCost(), key=G.rally+'|'+c+'|'+(G.gold>=c)+'|'+LANG;
+ if(b._k===key) return; b._k=key;
+ b.innerHTML=`<span class="rf">⚑</span> ${L('rally')} ${'◆'.repeat(G.rally)}${'◇'.repeat(RALLY_COST.length-G.rally)}<br><small>${max?L('rallyMax'):c+' G'}</small><kbd>E</kbd>`;
+ b.classList.toggle('poor',!max&&G.gold<c); b.classList.toggle('max',max);
+}
+
 /* ================= combat ================= */
 function bonusMul(src,f){
  let m=1; const st=tags(src.def||{}), ft=tags(f.def);
@@ -117,7 +139,8 @@ function damage(src,f,amt,o){
  f.hp-=d; f.flash=1;
  const big=f.boss||tags(f.def).includes('big');
  if(o.kb){ f.kbv=(src.dir||1)*o.kb*(big?(f.boss?0:2.2):6); }
- if(o.stun){ f.stun=Math.max(f.stun,o.stun*(f.boss?.25:1)); }
+ if(o.stun){ if(f.isPrince){ if(!(f.stunImm>0)) f.stun=Math.max(f.stun,o.stun*.6); }   // v0.1.9: prince stuns ×0.6, then 1.8 s steadfast (no re-stun)
+  else f.stun=Math.max(f.stun,o.stun*(f.boss?.25:1)); }
  if(!SIM){
   if(src.isPrince||o.prince) addText(f.x,f.y-hgt(f.def)-6,Math.round(d)+(o.crit?'!':''),o.crit?'#ffd34a':'#ffffff',o.crit?30:19,o.crit);
   else if(f.isPrince){ addText(f.x,f.y-70,'-'+Math.round(d),'#ff6a5a',17); SFX.princeHurt(); }
@@ -320,7 +343,8 @@ function updPrince(dt,inp){
  if(P.dead){ P.reviveT-=dt; if(P.reviveT<=0){ P.dead=false; P.hp=P.mhp; P.x=140; P.y=490; P.inv=2.5; P.swing=null; if(!SIM){ addFx({type:'pillar',x:P.x,y:P.y,dur:1,col:'#fff2b0'}); SFX.horn(); } } return; }
  P.flash=Math.max(0,P.flash-dt*5); P.inv=Math.max(0,P.inv-dt);
  if(P.kbv){ P.x+=P.kbv*dt*.5; P.kbv*=Math.pow(.002,dt); if(Math.abs(P.kbv)<4) P.kbv=0; }
- if(P.stun>0){ P.stun-=dt; P.moving=false; return; }
+ if(P.stunImm>0) P.stunImm-=dt;
+ if(P.stun>0){ P.stun-=dt; P.moving=false; if(P.stun<=0) P.stunImm=1.8; return; }
  // Q heal is bought with gold: HEAL_PER_G HP for each gold (Mending Rite raises it). No gold, no heal.
  P.healing=inp.heal&&(HEAL_PER_G<=0||G.gold>=.5); P.noGold=inp.heal&&!P.healing;
  if(inp.heal&&!P.healing&&!SIM&&FRAME%40===0){ goldFlash=.5; SFX.deny(); }
@@ -368,6 +392,7 @@ function botThink(dt){
  const P=G.prince, b=G.bot; const inp={mx:0,my:0,atk:false,heal:false};
  // summons
  if(!b.target){ const al=G.allowed; let tot=0; const ws=al.map((d,i)=>{ const w=1+i*.35; tot+=w; return w; }); let r=Math.random()*tot; for(let i=0;i<al.length;i++){ r-=ws[i]; if(r<=0){ b.target=al[i]; break; } } b.wait=0; }
+ if(G.rally<RALLY_COST.length&&G.allies.length>=5&&G.gold>=rallyCost()+(b.target?b.target.cost:0)) rally();
  if(b.target){ b.wait+=dt; if(G.gold>=b.target.cost&&!(G.cds[b.target.id]>0)){ summon(b.target); b.target=null; } else if(b.wait>14){ b.target=G.allowed[Math.floor(Math.random()*Math.min(2,G.allowed.length))]; b.wait=0; } }
  if(P.dead) return inp;
  let e=null,ed=1e9; for(const f of G.enemies){ const d=Math.abs(f.x-P.x)+Math.abs(f.y-P.y)*.6; if(d<ed){ ed=d; e=f; } }
@@ -399,7 +424,9 @@ function step(dt){
  for(const k in G.cds) if(G.cds[k]>0) G.cds[k]-=dt;
  // enemy spawns
  if(!G.over&&G.wave.length&&G.t>=G.wave[0].at){ const w=G.wave.shift(); spawnEnemy(w.def,WORLD,w.boss?(LANE_TOP+LANE_BOT)/2:null); if(w.boss&&!SIM){ setBanner(tx(w.def.name),L('guardian'),3.2); SFX.roar(); G.shake=14; } }
- if(!G.over&&G.qi<G.queue.length){ const nx=G.queue[G.qi]; const c=nx.cost||0; if(G.eGold>=c){ G.eGold-=c; spawnEnemy(nx); G.qi++; } }
+ // v0.1.9 pacing: queued enemies leave at least 0.8 s + cost/300 s apart, and big units (troll, ogre...) at least 10 s apart (none before 15 s)
+ if(!G.over&&G.qi<G.queue.length&&G.t>=G.qNext){ const nx=G.queue[G.qi]; const c=nx.cost||0, big=tags(nx).includes('big');
+  if(G.eGold>=c&&(!big||G.t>=G.bigNext)){ G.eGold-=c; spawnEnemy(nx); G.qi++; G.qNext=G.t+.8+c/300; if(big) G.bigNext=G.t+10; } }
  const inp=BOT?botThink(dt):princeInput();
  if(!G.over) updPrince(dt,inp);
  for(const u of G.units){ updUnit(u,dt); clampEnemy(u); }
@@ -419,7 +446,9 @@ function step(dt){
 function endBattle(win,u){
  G.over=win?'win':'lose'; G.overT=0;
  const t=G.t; const st=[true,G.falls===0,t<=G.si.par];
- G.result={win,t,stars:win?st.filter(Boolean).length:0,st};
+ G.result={win,t,stars:win?st.filter(Boolean).length:0,st,honor:0};
+ // honor shard (v0.1.9): hold out 45 s in a defeat, or win again one of your 5 newest stages that already has 3 stars
+ if((!win&&t>=45)||(win&&(SAVE.stars[G.s]||0)>=3&&G.s>=SAVE.unlocked-5)){ G.result.honor=1; SAVE.honor=(SAVE.honor||0)+1; persist(); }
  if(SIM) return;
  if(win){ G.slow=.25; setBanner(L('breakthrough'),L('crossed',tx(u.def.name)),3); SFX.victory();
   const s=G.s; SAVE.stars[s]=Math.max(SAVE.stars[s]||0,G.result.stars); if(!SAVE.best[s]||t<SAVE.best[s]) SAVE.best[s]=Math.round(t); SAVE.unlocked=Math.max(SAVE.unlocked,Math.min(40,s+1)); persist(); }
@@ -516,6 +545,7 @@ function drawEntity(g,u){
   const h=hgt(def)*depthScale(u.y)+(u.isPrince?14:6)+(u.fly?26:0);
   if(u.isPrince){
    const w=46; g.fillStyle='rgba(0,0,0,.6)'; g.fillRect(u.x-w/2-1,u.y-h-1,w+2,6); g.fillStyle=u.hp<u.mhp*.3?'#ff5a4a':'#7fe3ff'; g.fillRect(u.x-w/2,u.y-h,w*u.hp/u.mhp,4);
+   if(u.stunImm>0&&!(u.stun>0)){ g.save(); g.strokeStyle=`rgba(127,227,255,${(.25+.35*Math.min(1,u.stunImm)).toFixed(2)})`; g.lineWidth=2; g.setLineDash([6,5]); g.beginPath(); g.ellipse(u.x,u.y,26,8,0,0,TAU); g.stroke(); g.restore(); }   // steadfast: cannot be stunned again
    if(u.healing){ g.save(); g.globalCompositeOperation='lighter'; const r=34+Math.sin(G.t*8)*3; drawGlow(g,u.x,u.y-30,r*1.4,'#ffe696',.35); g.strokeStyle='rgba(255,230,160,.6)'; g.lineWidth=2; g.beginPath(); g.ellipse(u.x,u.y,r,r*.3,0,0,TAU); g.stroke(); g.restore(); }
   } else if(u.hp<u.mhp&&!u.boss){
    const w=Math.max(20,u.rad*1.6); g.fillStyle='rgba(0,0,0,.55)'; g.fillRect(u.x-w/2-1,u.y-h-1,w+2,4); g.fillStyle=u.side?'#e0503c':'#6fd0ff'; g.fillRect(u.x-w/2,u.y-h,w*Math.max(0,u.hp)/u.mhp,2.4);
@@ -674,7 +704,7 @@ function frame(ts){
   if(G.hitstop>0){ G.hitstop-=dt; }
   else { let sdt=dt*G.slow; if(G.over) G.slow=Math.min(1,G.slow+dt*.3);
    const n=Math.ceil(sdt/(1/60)); for(let i=0;i<n;i++) step(sdt/n); }
-  updateCards();
+  updateCards(); updateRallyBtn();
  }
  const t1=performance.now();
  render(MODE==='battle'&&G&&G.paused?0:dt);
@@ -782,18 +812,20 @@ function showResult(){
  for(let i=0;i<3;i++){ const d=document.createElement('div'); const got=r.win&&r.st[i]; d.className='rst'+(got?' got':''); d.style.animationDelay=(.3+i*.35)+'s'; d.innerHTML=`<b>★</b><span>${labels[i]}</span>`; sts.appendChild(d); }
  $('rsStats').innerHTML=L('stats',fmtTime(r.t),G.kills,G.summons,G.falls);
  $('rsNext').style.display=r.win&&G.s<40?'':'none';
- $('rsShards').textContent=r.win?L('shardsWin',shards()):L('tipLose');
+ $('rsShards').textContent=(r.honor?L('honorGain',r.honor)+'  ':'')+(r.win||r.honor?L('shardsWin',shards()):L('tipLose'));
  if(r.win&&G.s===40) $('rsSub').textContent=L('finale');
 }
 function goArmory(){ MODE='armory'; show('armory'); buildArmory(); }
 function buildArmory(){
  const box=$('armList'); box.innerHTML='';
- UPGRADES.forEach(u=>{ const lv=SAVE.up[u.k]; const cost=lv+1; const d=document.createElement('div'); d.className='arm';
+ const head=(t,sub)=>{ const h=document.createElement('div'); h.className='armH'; h.innerHTML=`${t}<span>${sub}</span>`; box.appendChild(h); };
+ [[L('armPrince'),L('armPrinceSub'),UPGRADES],[L('armBarracks'),L('armBarracksSub'),BARRACKS]].forEach(([t,sub,list])=>{ head(t,sub);
+ list.forEach(u=>{ const lv=SAVE.up[u.k]; const cost=lv+1; const d=document.createElement('div'); d.className='arm';
   d.innerHTML=`<div class="an">${tx(u.name)}</div><div class="ad">${tx(u.desc)}</div><div class="ap">${'◆'.repeat(lv)}<i>${'◇'.repeat(5-lv)}</i></div>`;
   const b=document.createElement('button'); b.className='btn sm'; b.textContent=lv>=5?L('mastered'):L('forge',cost,cost>1?'s':''); b.disabled=lv>=5||shards()<cost;
   b.onclick=()=>{ if(lv<5&&shards()>=cost){ SAVE.up[u.k]++; SAVE.spent+=cost; persist(); SFX.coin(); buildArmory(); } };
-  d.appendChild(b); box.appendChild(d); });
- $('armShards').textContent=shards();
+  d.appendChild(b); box.appendChild(d); }); });
+ $('armShards').textContent=shards(); $('armHonor').textContent=L('armHonor',SAVE.honor||0);
 }
 let codexTab=0;
 function goCodex(){ MODE='codex'; show('codex'); buildCodex(); }
@@ -838,6 +870,7 @@ addEventListener('keydown',e=>{
  if(MODE!=='battle'||!G) return;
  if(e.code==='Escape'||e.code==='KeyP'){ if(!e.repeat) togglePause(); return; }
  if(G.paused){ if(e.code==='KeyR'){ SFX.click(); togglePause(false); startBattle(G.s); } else if(e.code==='KeyB'||e.code==='Backspace'){ e.preventDefault(); SFX.click(); togglePause(false); goMap(); } return; }
+ if(e.code==='KeyE'&&!e.repeat){ rally(); return; }
  const m=e.code.match(/^(?:Digit|Numpad)(\d)$/);
  if(m&&!e.repeat){ const n=+m[1]; const idx=n===0?9:n-1; const def=G.allowed[idx]; if(def) summon(def); }
 });
@@ -882,6 +915,7 @@ function wire(){
  on('cTab0',()=>{ codexTab=0; buildCodex(); }); on('cTab1',()=>{ codexTab=1; buildCodex(); });
  on('pResume',()=>togglePause(false)); on('pRestart',()=>{ togglePause(false); startBattle(G.s); }); on('pMap',()=>{ togglePause(false); goMap(); });
  on('pauseBtn',()=>togglePause(true));
+ $('rallyBtn').addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); audInit(); rally(); });
  document.querySelectorAll('.optMusic').forEach(b=>b.addEventListener('click',()=>{ audToggleMusic(); SAVE.music=AUD.musicOn; persist(); syncSettings(); }));
  document.querySelectorAll('.langBtn').forEach(b=>b.addEventListener('click',()=>{ audInit(); SFX.click(); setLang(b.dataset.l); }));
  document.querySelectorAll('.optCtrl').forEach(b=>b.addEventListener('click',()=>{ const i=CTRL_STEPS.indexOf(SAVE.ctrlA); SAVE.ctrlA=CTRL_STEPS[(i+1)%CTRL_STEPS.length]; persist(); syncSettings(); }));
@@ -900,7 +934,7 @@ function wire(){
 /* ================= simulation harness ================= */
 function runSim(){
  const from=+(Q.get('from')||1), to=+(Q.get('to')||40), reps=+(Q.get('reps')||1), upl=+(Q.get('up')||0);
- for(const k in SAVE.up) SAVE.up[k]=upl;
+ const ubl=+(Q.get('ub')||0); for(const k in SAVE.up) SAVE.up[k]=upl; for(const b of BARRACKS) SAVE.up[b.k]=ubl;
  const out=[]; let s=from, r=0; const pre=$('simOut'); pre.style.display='block';
  window.SIMDONE=false; window.SIMRES=out;
  function one(){

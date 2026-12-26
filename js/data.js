@@ -1,6 +1,6 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.1.8';
+const GAME_VER = '0.1.9';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -207,7 +207,7 @@ function stageInfo(s){
  const ef = 1.0 + s*0.015;
  const dur = 120 + s*3;
  return {s, ch, name:STAGE_NAMES[s-1], lo:r[0], hi:r[1], elo, ehi,
-  start: 90 + s*7, inc, einc: inc*ef, budget: inc*ef*dur, estart: 80 + s*8, garrison: 3 + Math.floor(s*.3),
+  start: 90 + s*7, inc, einc: inc*ef, budget: inc*ef*dur, estart: 80 + s*8, garrison: Math.min(8, 3 + Math.floor(s*.3)),   // opening column capped at 8 (was up to 15 at stage 40)
   hpM: 1 + (s-1)*0.025, dmgM: 1 + (s-1)*0.016,
   par: Math.round(dur*.55 + 15), boss: BOSSES[s] || null};
 }
@@ -220,3 +220,11 @@ const UPGRADES = [
  {k:'chest',name:'War Chest',desc:'Starting gold +40 per rank'},
  {k:'drill',name:'Muster Drill',desc:'Summon cooldown -8% per rank'},
 ];
+// Barracks: shard upgrades for the mercenaries (v0.1.9) — a second shard sink once the prince's armory is mastered
+const BARRACKS = [
+ {k:'arms',name:'Steel Arms',desc:'Mercenary attack +6% per rank'},
+ {k:'mail',name:'Tempered Mail',desc:'Mercenary HP +6% per rank'},
+ {k:'march',name:'Forced March',desc:'Mercenary move speed +5% per rank'},
+];
+// War Banner: bought in battle with gold (E key / banner button); each level +8% HP and attack to every mercenary, present and future
+const RALLY_COST = [150, 250, 350], RALLY_STEP = .08;

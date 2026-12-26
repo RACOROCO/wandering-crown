@@ -1,5 +1,26 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.1.9 — 2026-12-26 · Calmer Chapter IV opening, shorter stuns, Barracks, War Banner, Honor shards
+Operator report from stage 33: (1) enemies poured out back to back at the start, (2) Ogre Chieftains came one after another and the stuns were hard to escape, (3) every Royal Armory upgrade was already maxed, so new shards had nowhere to go.
+
+- **Enemy pacing.**
+  - The opening column is capped at 8 units (stage 33 had 12, stage 40 had 15) and never contains big units (Cave Troll, Ogre Chieftain). After chapter II it leaves 2.5 s apart (was 2 s).
+  - Units bought from the enemy's gold now leave at least 0.8 s + cost/300 s apart, so they no longer all appear at once at the start.
+  - Big units leave at least 10 s apart, and none before 15 s.
+  - Stage 33, first 27 s: 15 enemies including 4 Ogre Chieftains and 1 Cave Troll before, 13 enemies and no big units now.
+- **Stuns on the prince.** Stuns on the prince last 60% as long (Ogre roar 1.1 s → 0.66 s). After a stun he is **steadfast for 1.8 s**: he cannot be stunned again, and a dashed sky-blue ring shows it.
+- **Mercenary Barracks** (new section in the Royal Armory). Steel Arms: mercenary attack +6% per rank. Tempered Mail: mercenary HP +6% per rank. Forced March: mercenary speed +5% per rank. Each has 5 ranks costing 1–5 shards (45 in all). The armory now shows 3 columns and fits in all 4 languages.
+- **Honor shards**, a new way to earn shards beyond the 120 stars:
+  - +1 for holding out 45 s in a defeat;
+  - +1 for winning again one of your 5 newest stages that already has 3 stars.
+  - The result screen shows the gain, and the armory shows the total earned.
+- **War Banner** (in battle; E key or the button under the gold). Spend gold to raise every mercenary's HP and attack by +8% per level, up to 3 levels. It affects units already on the field and new ones. Cost scales with the stage (stage 33: 249 / 415 / 581 G).
+- **Bot check (40-stage sim):**
+  - Stages 31–40 with every prince upgrade at rank 5 (the operator's save): 20/60 → 41/60 wins. Prince falls at stage 33: 2.5 → 0 per battle.
+  - With the Barracks also at rank 5: 55/60.
+  - No upgrades, chapters I–III: 29/28/13 → 30/27/14 wins out of 30, so the early game is unchanged.
+  - Stage 38 is still the hardest (0/6 → 4/6 with the Barracks).
+
 ## v0.1.8 — 2026-12-24 · Stage 10 boss eased (operator choice B′)
 - Operator report: stage 10 felt far too hard, likely because of the boss's HP. Diagnosis (stage-balance dashboard): the Bone Colossus had 5,200 HP, 12.7× the toughest stage 9 enemy, and as much effective HP as the rest of stage 10 put together (99%; other boss stages 46–56%). It also marched out at 12 s, when about 284 G had been earned.
 - **Bone Colossus: HP 5,200 → 3,700, and it now marches out at 30 s instead of 12 s** (about 469 G by then). The other bosses are unchanged (12 s). Bosses can now carry their own march time (`at` in BOSSES; default 12 s).

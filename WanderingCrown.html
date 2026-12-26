@@ -92,10 +92,10 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 @keyframes starIn{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
 #rsStats{font-size:17px;margin:6px 0}#rsShards{font-size:15px;color:rgba(241,227,194,.65);margin:8px 0 12px}
 /* armory / codex */
-#armory .panel{width:860px}
-#armList{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
-.arm{border:1px solid var(--edge);border-radius:5px;padding:12px 14px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
-.arm .an{font-size:22px;color:var(--gold)}.arm .ad{font-size:15px;color:rgba(241,227,194,.75);grid-column:1}.arm .ap{font-size:18px;color:var(--gold2);grid-column:1;letter-spacing:3px}.arm .ap i{font-style:normal;color:rgba(255,255,255,.25)}
+#armory .panel{width:1180px;max-height:706px;overflow-y:auto}#armory h3{margin:0 0 4px}
+#armList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+.arm{border:1px solid var(--edge);border-radius:5px;padding:8px 12px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.arm .an{font-size:19px;color:var(--gold)}.arm .ad{font-size:13px;line-height:1.3;color:rgba(241,227,194,.75);grid-column:1}.arm .ap{font-size:15px;color:var(--gold2);grid-column:1;letter-spacing:3px}.arm .ap i{font-style:normal;color:rgba(255,255,255,.25)}
 .arm button{grid-column:2;grid-row:1/4}
 #codex .panel{width:1200px;height:680px;display:flex;flex-direction:column}
 .tabs{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
@@ -137,6 +137,13 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 #pauseBtn{position:absolute;right:calc(14px + var(--sr,0px));top:96px;z-index:12;font-size:17px;padding:7px 16px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 12px rgba(57,200,255,.55);cursor:pointer;display:none;font-family:var(--F)}
 #pauseBtn:hover{background:rgba(20,60,80,.9)}
 body.inbattle #pauseBtn{display:block}
+/* war banner (v0.1.9): under the gold panel */
+#rallyBtn{position:absolute;left:calc(326px + var(--sl,0px));top:96px;width:170px;z-index:12;font-size:15px;line-height:1.15;padding:5px 8px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 10px rgba(57,200,255,.45);cursor:pointer;display:none;font-family:var(--F);text-align:center}
+#rallyBtn small{font-size:13px;color:#f6d878}#rallyBtn .rf{color:#7fe3ff}#rallyBtn kbd{position:absolute;right:6px;top:6px;margin:0}
+#rallyBtn.poor{opacity:.55}#rallyBtn.poor small{color:#ff9a80}#rallyBtn.max{border-color:#e8c77a;box-shadow:0 0 10px rgba(232,199,122,.45)}
+body.inbattle #rallyBtn{display:block}
+#armHonor{font-size:13px;color:rgba(223,250,255,.75);text-align:center;margin-top:4px}
+.armH{grid-column:1/-1;font-size:20px;color:#7fe3ff;border-bottom:1px solid rgba(127,227,255,.35);padding:2px 2px 4px;margin-top:2px}.armH span{font-size:13px;color:rgba(241,227,194,.6);margin-left:12px}
 kbd{display:inline-block;margin-left:10px;padding:0 6px;font:12px/18px var(--F);color:#06141c;background:rgba(223,250,255,.85);border-radius:3px;vertical-align:2px;letter-spacing:0}
 body.touch kbd{display:none}
 .btn.back{border:2px solid #7fe3ff;background:linear-gradient(#173445,#0b1a24);color:#dffaff;box-shadow:0 0 0 3px rgba(0,0,0,.45),0 0 14px rgba(57,200,255,.45)}
@@ -227,6 +234,7 @@ body:not(.touch) .optCtrl{display:none}
   <div class="panel">
    <h3 data-i="armH">THE ROYAL ARMORY</h3>
    <div class="sub"><span data-i="armSub">Every star earned on the road becomes a Crown Shard. Shards: </span><b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
+   <div id="armHonor"></div>
    <div id="armList"></div>
    <div style="text-align:center"><button class="btn back" id="aBack"><span data-i="road">The Road</span><kbd>Esc</kbd></button></div>
   </div>
@@ -257,6 +265,7 @@ body:not(.touch) .optCtrl{display:none}
 
  <div id="bar"></div>
  <div id="tip"></div>
+ <button id="rallyBtn"></button>
  <button id="pauseBtn"><span data-i="pauseBtn">❚❚ Pause</span><kbd>P</kbd></button>
  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal2" data-i="heal">HEAL</div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div></div>
  <div id="ver"></div>
