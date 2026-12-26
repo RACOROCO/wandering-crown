@@ -73,7 +73,8 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 .lbl{color:var(--gold);font-size:15px;letter-spacing:2px;margin-top:10px}
 .prow{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:6px 0}
 .prow canvas{width:48px;height:40px;border:1px solid rgba(232,199,122,.4);border-radius:3px;background:rgba(0,0,0,.3)}
-.prow canvas.off{opacity:.2;filter:grayscale(1)}
+.prow canvas.off{opacity:.2;filter:grayscale(1)}.prow canvas.rsv{outline:2px solid #7fe3ff;outline-offset:-2px;border-radius:4px}
+#bfReserve{font-size:14px;color:#7fe3ff;margin-top:2px}
 #bfRange{font-size:15px;color:rgba(241,227,194,.8)}
 #bfGoals{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;font-size:17px;margin:12px 0}
 #bfGoals div{color:var(--gold2)} #bfGoals .bfb{width:100%;color:rgba(241,227,194,.6);font-size:15px}
@@ -94,9 +95,10 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 /* armory / codex */
 #armory .panel{width:1180px;max-height:706px;overflow-y:auto}#armory h3{margin:0 0 4px}
 #armList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
-.arm{border:1px solid var(--edge);border-radius:5px;padding:8px 12px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
-.arm .an{font-size:19px;color:var(--gold)}.arm .ad{font-size:13px;line-height:1.3;color:rgba(241,227,194,.75);grid-column:1}.arm .ap{font-size:15px;color:var(--gold2);grid-column:1;letter-spacing:3px}.arm .ap i{font-style:normal;color:rgba(255,255,255,.25)}
-.arm button{grid-column:2;grid-row:1/4}
+.arm{border:1px solid var(--edge);border-radius:5px;padding:8px 12px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:54px 1fr auto;gap:2px 10px;align-items:center}
+.arm .ic{grid-column:1;grid-row:1/4;width:54px;height:54px;border-radius:8px;background:radial-gradient(circle at 50% 40%,rgba(127,227,255,.16),rgba(0,0,0,.45));border:1px solid rgba(232,199,122,.45);display:flex;align-items:center;justify-content:center}.arm .ic svg{width:46px;height:46px}.arm.maxed .ic{border-color:#f6d878;box-shadow:0 0 10px rgba(246,216,120,.35)}
+.arm .an{font-size:19px;color:var(--gold);grid-column:2}.arm .ad{font-size:13px;line-height:1.3;color:rgba(241,227,194,.75);grid-column:2}.arm .ap{font-size:15px;color:var(--gold2);grid-column:2;letter-spacing:3px}.arm .ap i{font-style:normal;color:rgba(255,255,255,.25)}
+.arm button{grid-column:3;grid-row:1/4}
 #codex .panel{width:1200px;height:680px;display:flex;flex-direction:column}
 .tabs{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
 .tab{font-size:18px;padding:5px 20px;border:1px solid var(--edge);background:transparent;color:var(--parch);cursor:pointer;border-radius:3px}
@@ -116,6 +118,7 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 .card .lk{position:absolute;left:0;right:0;top:22px;text-align:center;font-size:12px;letter-spacing:2px;color:#d8c8a8}
 .card .cdv{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.62);pointer-events:none}
 .card.poor canvas,.card.poor .cs{filter:grayscale(.8) brightness(.6)}.card.poor .cs{color:#c86050}
+.card.reserve{border-color:#7fe3ff}.card .rsv{position:absolute;right:3px;top:3px;font-size:11px;color:#06141c;background:#7fe3ff;border-radius:3px;padding:0 4px;line-height:15px}
 .card.locked{cursor:not-allowed;background:#0e0a07}.card.locked canvas{filter:grayscale(1) brightness(.3)}.card.locked .nm,.card.locked .cs{opacity:.35}
 /* tooltip */
 #tip{position:absolute;display:none;z-index:40;width:300px;padding:12px 14px;background:linear-gradient(#f3e6c6,#e2cfa4);color:#2a1a0c;border:1px solid #8a6a3a;border-radius:4px;box-shadow:0 0 0 3px rgba(20,12,6,.75),0 10px 30px rgba(0,0,0,.7);pointer-events:none}
@@ -137,8 +140,8 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 #pauseBtn{position:absolute;right:calc(14px + var(--sr,0px));top:96px;z-index:12;font-size:17px;padding:7px 16px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 12px rgba(57,200,255,.55);cursor:pointer;display:none;font-family:var(--F)}
 #pauseBtn:hover{background:rgba(20,60,80,.9)}
 body.inbattle #pauseBtn{display:block}
-/* war banner (v0.1.9): under the gold panel */
-#rallyBtn{position:absolute;left:calc(326px + var(--sl,0px));top:96px;width:170px;z-index:12;font-size:15px;line-height:1.15;padding:5px 8px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 10px rgba(57,200,255,.45);cursor:pointer;display:none;font-family:var(--F);text-align:center}
+/* war banner (v0.1.9; under the prince panel since v0.2.0 so it never meets the boss bar) */
+#rallyBtn{position:absolute;left:calc(14px + var(--sl,0px));top:98px;width:180px;z-index:12;font-size:15px;line-height:1.15;padding:5px 8px;background:rgba(6,20,30,.82);color:#dffaff;border:2px solid #7fe3ff;border-radius:6px;box-shadow:0 0 10px rgba(57,200,255,.45);cursor:pointer;display:none;font-family:var(--F);text-align:center}
 #rallyBtn small{font-size:13px;color:#f6d878}#rallyBtn .rf{color:#7fe3ff}#rallyBtn kbd{position:absolute;right:6px;top:6px;margin:0}
 #rallyBtn.poor{opacity:.55}#rallyBtn.poor small{color:#ff9a80}#rallyBtn.max{border-color:#e8c77a;box-shadow:0 0 10px rgba(232,199,122,.45)}
 body.inbattle #rallyBtn{display:block}
@@ -164,6 +167,9 @@ body:not(.touch) .optCtrl{display:none}
 #tAtk{right:calc(34px + var(--sr,0px));bottom:140px}
 #tHeal,#tHeal2{right:calc(212px + var(--sr,0px));bottom:128px;width:124px;height:124px;font-size:23px;border-color:#9ff0ff;background:radial-gradient(circle,rgba(40,150,170,.85),rgba(14,60,74,.85));box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 18px rgba(127,232,255,.6)}
 #tHeal2{right:auto;left:calc(97px + var(--sl,0px));bottom:430px;width:112px;height:112px;font-size:21px}
+#tUlt{right:calc(58px + var(--sr,0px));bottom:322px;width:104px;height:104px;font-size:19px;border-color:#ffe27a;background:conic-gradient(rgba(232,170,40,.9) calc(var(--p,0)*1%),rgba(30,20,8,.82) 0);opacity:.85}
+#tUlt.full{opacity:1;background:radial-gradient(circle,rgba(255,226,122,.95),rgba(200,130,20,.9));color:#2a1800;text-shadow:none;animation:ultP .8s ease-in-out infinite alternate}
+@keyframes ultP{from{box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 10px rgba(255,226,122,.5)}to{box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 30px rgba(255,226,122,1)}}
 #tHeal.dn,#tHeal2.dn{background:radial-gradient(circle,rgba(200,255,255,.95),rgba(80,200,220,.9));color:#06202a}
 #rot{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0b0806;color:#e8c77a;font-family:var(--F);text-align:center;font-size:22px;gap:14px}
 #rot .ph{width:60px;height:96px;border:3px solid #e8c77a;border-radius:10px;animation:rotp 2.4s infinite}
@@ -212,6 +218,7 @@ body:not(.touch) .optCtrl{display:none}
    <div class="lbl" data-i="yourMercs">YOUR MERCENARIES</div>
    <div class="prow" id="bfAllies"></div>
    <div id="bfRange"></div>
+   <div id="bfReserve"></div>
    <div class="lbl" data-i="scouts">SCOUTS REPORT</div>
    <div class="prow" id="bfEnemies"></div>
    <div id="bfGoals"></div>
@@ -267,7 +274,7 @@ body:not(.touch) .optCtrl{display:none}
  <div id="tip"></div>
  <button id="rallyBtn"></button>
  <button id="pauseBtn"><span data-i="pauseBtn">❚❚ Pause</span><kbd>P</kbd></button>
- <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal2" data-i="heal">HEAL</div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div></div>
+ <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal2" data-i="heal">HEAL</div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div><div class="tb" id="tUlt" data-i="ult">SURGE</div></div>
  <div id="ver"></div>
  <pre id="simOut"></pre>
 </div>

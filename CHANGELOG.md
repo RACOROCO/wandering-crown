@@ -1,5 +1,28 @@
 # WANDERING CROWN — Patch Notes
 
+## v0.2.0 — 2026-12-26 · Reserve mercenaries, Crown Surge, elites, healer reach, armory icons
+Operator requests from stage 35 (8 items).
+
+1. **Reserve mercenaries (by clear rate).** Clear rate = stars earned on the stages before this one ÷ their maximum. Every 20% lets one cheaper unit below the stage's permitted range be summoned as well, up to 5 and never more than 10 units in all (hotkeys 1–0). Reserve cards have a sky-blue RESERVE tag, and the briefing shows the clear rate.
+   - Example: stage 35 normally allows #10–#15. At a 95% clear rate it allows **#6–#15, Sun Priestess #9 included**.
+   - Hotkeys are counted from the cheapest allowed unit, so they move when reserves are added.
+2. **War Banner button moved** under the prince panel, so it no longer meets the boss health bar.
+3. **Boss HP in numbers** on the boss bar (e.g. 22,000 / 22,000).
+4. **Crown Surge** (new, F key / SURGE touch button above STRIKE). Kills fill a gauge under the prince's health bar; costlier foes, elites and bosses fill it faster, so later stages surge more often. When it is full:
+   - a shockwave (radius 230) hits for 4× the prince's attack (half on bosses), knocks enemies back and stuns them for 1 s;
+   - every mercenary gets **+30% attack and move speed for 6 s**.
+   - Bot: about 0.1–0.2 surges per battle in chapters I–II, 1.5–4.8 in chapter IV.
+5. **Elite enemies** from stage 21. (stage − 20)% of enemies come crowned (20% at stage 40), with a gold ring, ×1.6 HP and ×1.25 attack. They are worth ×3 bounty and +20 Surge.
+6. **Royal Armory icons.** All 9 upgrades have a drawn icon: sword, heart, heal + coin, coins, chest, hourglass, crossed swords, shield, boot. Maxed upgrades glow.
+7. **Sun Priestess reach.** Diagnosis (stage 25–34 sim): hurt allies stood a median 194 px in front of her (prince: 194 px), but her heal circle was 170 px, so only 19% of them were inside it.
+   - Healing Light radius 170 → **250**. Halo Ward 130 → 190. She now looks for hurt allies within the same radius.
+   - Same test after the change: 68% inside the circle. Allies left hurt −46%; prince left hurt −62%.
+8. **Stone Bastion #11** move speed 26 → 42 (speed ★2 → ★3, like the Arbalest).
+9. **Gryphon Rider #13** move speed 112 → 140, now the fastest unit (speed ★8 → ★10).
+
+- **Bot check (stages 31–40, armory rank 5):** v0.1.9 41/60 → v0.2.0 45/60. With reserves at a 93% clear rate the bot wins 39/60, because it picks units at random and the cheap ones dilute its army; a player can simply leave them unused.
+- **No upgrades:** chapters I–II unchanged (30, 27 of 30). Chapter III 14 → 20 of 30 (faster Bastion and Gryphon, Surge, healer). Stage 38 is still the hardest.
+
 ## v0.1.9 — 2026-12-26 · Calmer Chapter IV opening, shorter stuns, Barracks, War Banner, Honor shards
 Operator report from stage 33: (1) enemies poured out back to back at the start, (2) Ogre Chieftains came one after another and the stuns were hard to escape, (3) every Royal Armory upgrade was already maxed, so new shards had nowhere to go.
 

@@ -1,6 +1,6 @@
 // WANDERING CROWN — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.1.9';
+const GAME_VER = '0.2.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -57,18 +57,18 @@ const UNITS = [
  {id:9,name:'Sun Priestess',role:'Healer',cost:150,hp:140,ar:0,dmg:10,as:1.5,rng:240,spd:44,cd:5,body:'human',sz:1,tags:['heal'],
   look:{skin:'#e8c09a',arm:'#efe6cf',trim:'#e8c77a',cloth:'#d9cba8',helm:'veil',wpn:'staff',robe:1,glow:'#ffe9a0'},
   st:[2,2,5],desc:'Keepers of the old sun-rite. Her light closes wounds across the line.',
-  mv:[{n:'Healing Light',k:'cast',hit:'heal',heal:36,r:170,col:'#ffe9a0'},
+  mv:[{n:'Healing Light',k:'cast',hit:'heal',heal:36,r:250,col:'#ffe9a0'},
       {n:'Sunlance',k:'cast',m:1.4,hit:'proj',p:{t:'light',mode:'line',spd:700,pierce:1}},
-      {n:'Halo Ward',k:'cast',m:.7,hit:'heal',heal:20,r:130,nova:62,col:'#fff2b8'}]},
+      {n:'Halo Ward',k:'cast',m:.7,hit:'heal',heal:20,r:190,nova:62,col:'#fff2b8'}]},
  {id:10,name:'Ember Magus',role:'Area Magic',cost:170,hp:125,ar:0,dmg:26,as:2.1,rng:260,spd:42,cd:5,body:'human',sz:1,
   look:{skin:'#d9a780',arm:'#6a2a24',trim:'#e0803a',cloth:'#4a1c1c',helm:'hood',wpn:'staff',robe:1,glow:'#ff8a3a'},
   st:[7,1,3],desc:'A scholar of the burning books. Fire answers when he calls.',
   mv:[{n:'Fireball',k:'cast',m:1,hit:'proj',p:{t:'fire',mode:'arc',spd:480,h:40,aoe:52}},
       {n:'Flame Pillar',k:'cast',m:1.3,hit:'proj',p:{t:'fire',mode:'arc',spd:300,h:0,aoe:40,sky:1}},
       {n:'Ember Spray',k:'cast',m:.5,hit:'proj',p:{t:'fire',mode:'arc',spd:520,h:30,aoe:30,n:3,spread:46}}]},
- {id:11,name:'Stone Bastion',role:'Living Wall',cost:200,hp:980,ar:.45,dmg:28,as:2.2,rng:44,spd:26,cd:8,body:'golem',sz:1,tags:['big'],
+ {id:11,name:'Stone Bastion',role:'Living Wall',cost:200,hp:980,ar:.45,dmg:28,as:2.2,rng:44,spd:42,cd:8,body:'golem',sz:1,tags:['big'],
   look:{stone:'#8a8274',dark:'#5a5448',glow:'#7fe3ff'},
-  st:[5,10,2],desc:'A guardian carved from the old castle walls, woken by the crown.',
+  st:[5,10,3],desc:'A guardian carved from the old castle walls, woken by the crown.',
   mv:[{n:'Stone Fist',k:'chop',m:1,kb:30},{n:'Quake Slam',k:'slam',m:.8,hit:'around',r:84,stun:.55},
       {n:'Boulder Toss',k:'lob',m:.9,hit:'proj',p:{t:'boulder',mode:'arc',spd:340,h:70,aoe:44}}]},
  {id:12,name:'Ballista',role:'Siege Engine',cost:210,hp:270,ar:.3,dmg:60,as:3.2,rng:460,spd:28,cd:8,body:'machine',sz:1,tags:['siege'],
@@ -77,9 +77,9 @@ const UNITS = [
   mv:[{n:'Great Bolt',k:'recoil',m:1,hit:'proj',p:{t:'spear',mode:'line',spd:1000,pierce:5}},
       {n:'Scatter Bolts',k:'recoil',m:.45,hit:'proj',p:{t:'bolt',mode:'line',spd:900,pierce:2,n:3,spread:26}},
       {n:'Fire Bolt',k:'recoil',m:.9,hit:'proj',p:{t:'fire',mode:'arc',spd:620,h:40,aoe:62}}]},
- {id:13,name:'Gryphon Rider',role:'Mythic Skyknight',cost:240,hp:400,ar:.2,dmg:38,as:1.1,rng:46,spd:112,cd:9,body:'gryphon',sz:1,tags:['beast','fly'],
+ {id:13,name:'Gryphon Rider',role:'Mythic Skyknight',cost:240,hp:400,ar:.2,dmg:38,as:1.1,rng:46,spd:140,cd:9,body:'gryphon',sz:1,tags:['beast','fly'],
   look:{skin:'#dcae84',arm:'#c9a24a',trim:'#f0d890',cloth:'#2d3e6a',helm:'plume',wpn:'spear',fur:'#c69a5a',feather:'#f2ead8',wing:'#b8865a'},
-  st:[7,5,8],desc:'Born of lion and eagle, ridden by the sky-wardens of the eastern peaks.',
+  st:[7,5,10],desc:'Born of lion and eagle, ridden by the sky-wardens of the eastern peaks.',
   mv:[{n:'Dive Strike',k:'dive',m:1.4,col:'#fff6d8'},{n:'Talon Rake',k:'slash',m:1,hit:'cleave',r:42,col:'#ffe8b0'},
       {n:'Wind Gust',k:'flap',m:.5,hit:'around',r:72,kb:55,col:'#d8f0ff'}]},
  {id:14,name:'Minotaur',role:'Mythic Brute',cost:270,hp:1150,ar:.3,dmg:55,as:1.7,rng:52,spd:58,cd:11,body:'minotaur',sz:1,tags:['beast','big'],
