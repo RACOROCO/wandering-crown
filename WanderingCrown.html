@@ -8,10 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="W.Crown">
+<meta name="apple-mobile-web-app-title" content="W.Prince">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%230b0806%22/%3E%3Cpath d=%22M10 46V20l12 12 10-18 10 18 12-12v26z%22 fill=%22%23e8c77a%22/%3E%3C/svg%3E">
-<title>Wandering Crown — The Prince's Odyssey</title>
+<title>Wandering Prince — The Last Heir's Odyssey</title>
 <style>
 :root{--gold:#e8c77a;--gold2:#f6d878;--parch:#f1e3c2;--ink:#1a120b;--edge:#6a5434;--F:"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -93,6 +93,16 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 @keyframes starIn{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
 #rsStats{font-size:17px;margin:6px 0}#rsShards{font-size:15px;color:rgba(241,227,194,.65);margin:8px 0 12px}
 /* armory / codex */
+/* v0.4.0 how-to-play slides */
+#howto .htP{width:800px}.htHead{display:flex;justify-content:space-between;align-items:baseline;font-size:24px;color:var(--gold);margin-bottom:12px;letter-spacing:2px}.htHead #htN{font-size:15px;color:#7fe3ff}
+#htBody{display:grid;grid-template-columns:160px 1fr;gap:8px 24px;align-items:center;min-height:262px}
+.htVis{grid-row:1/4;width:160px;height:160px;border-radius:14px;background:radial-gradient(circle at 50% 40%,rgba(127,227,255,.2),rgba(0,0,0,.5));border:1px solid rgba(232,199,122,.55);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(57,200,255,.25)}
+.htVis svg{width:120px;height:120px}.htT{font-size:27px;color:var(--gold)}.htT small{font-size:14px;color:#7fe3ff;margin-right:10px;letter-spacing:1px}
+.htD{font-size:16.5px;line-height:1.55;color:#f1e3c2}.htK{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:rgba(241,227,194,.75)}
+.kc{display:inline-block;min-width:26px;padding:1px 7px;margin:0 2px;border-radius:5px;background:#dffaff;color:#06141c;font:15px/22px var(--F);text-align:center;box-shadow:0 2px 0 #6aa8ba}.htM{color:#9aff8a}
+#htDots{display:flex;justify-content:center;gap:8px;margin:16px 0 10px}#htDots i{width:10px;height:10px;border-radius:50%;background:rgba(232,199,122,.3);cursor:pointer}#htDots i.on{background:#7fe3ff;box-shadow:0 0 8px #7fe3ff}
+.htNav{display:flex;justify-content:center;gap:10px}
+.arm .ap .hp{color:#ff9a70;margin-left:7px;letter-spacing:1px}.arm .ap .hp i{color:rgba(255,154,112,.4)}.btn.hardF{border-color:#ff8a50;color:#ffd0b0}
 #armory .panel{width:1180px;max-height:712px;overflow-y:auto;padding-top:12px;padding-bottom:12px}#armory h3{margin:0 0 2px;font-size:28px}
 #armList{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:6px 0}
 .arm{border:1px solid var(--edge);border-radius:5px;padding:6px 12px;background:rgba(0,0,0,.25);display:grid;grid-template-columns:54px 1fr auto;gap:2px 10px;align-items:center}
@@ -195,18 +205,18 @@ body:not(.touch) .optCtrl{display:none}
 </style>
 </head>
 <body>
-<div id="rot"><div class="ph"></div><div data-i="h1">WANDERING CROWN</div><div style="font-size:16px;color:#f1e3c2" data-i="rot">Turn your device sideways<br>to begin the journey</div></div>
+<div id="rot"><div class="ph"></div><div data-i="h1">WANDERING PRINCE</div><div style="font-size:16px;color:#f1e3c2" data-i="rot">Turn your device sideways<br>to begin the journey</div></div>
 <div id="safeProbe"></div>
 <div id="game">
  <canvas id="cv" width="1280" height="720"></canvas>
 
  <div id="title" class="scr">
   <div class="pre" data-i="pre">~ A TALE OF THE FALLEN REALM ~</div>
-  <h1 data-i="h1">WANDERING CROWN</h1>
-  <h2 data-i="h2">The Prince's Odyssey</h2>
-  <div class="tag" data-i="tag">"Where the crown wanders, the kingdom endures."</div>
+  <h1 data-i="h1">WANDERING PRINCE</h1>
+  <h2 data-i="h2">The Last Heir's Odyssey</h2>
+  <div class="tag" data-i="tag">"Where the prince wanders, the kingdom endures."</div>
   <button class="btn gold" id="tBegin" data-i="begin">Begin the Journey</button>
-  <div class="row"><button class="btn sm" id="tArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="tCodex" data-i="units">Units</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optBgm">BGM</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button></div>
+  <div class="row"><button class="btn sm gold2" id="tHowto" data-i="howto">How to Play</button><button class="btn sm" id="tArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="tCodex" data-i="units">Units</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optBgm">BGM</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button></div>
   <button class="btn sm" id="tInstall" style="display:none" data-i="install">⤓ Install App</button>
   <div id="iosHint" style="display:none;font-size:15px;color:#f1e3c2;margin-top:6px" data-i="iosHint">To install on iPhone: Share ▸ Add to Home Screen</div>
   <div class="langRow"><span data-i="lang">Language</span><button class="langBtn" data-l="en">EN</button><button class="langBtn" data-l="zh">中文</button><button class="langBtn" data-l="ja">日本語</button><button class="langBtn" data-l="ko">한국어</button></div>
@@ -221,7 +231,7 @@ body:not(.touch) .optCtrl{display:none}
    <div id="diffTabs"></div><div id="mapDiffNote"></div>
    <div id="mapGrid"></div>
    <div class="mapfoot">
-    <div class="info"><span data-i="stars">Stars</span> <b id="mapStars">0</b> &nbsp;·&nbsp; <span data-i="shards">Crown Shards</span> <b id="mapShards">0</b></div>
+    <div class="info"><span data-i="stars">Stars</span> <b id="mapStars">0</b> &nbsp;·&nbsp; <span data-i="shards">Royal Shards</span> <b id="mapShards">0</b></div>
     <div><button class="btn sm" id="mArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="mCodex" data-i="units">Units</button><button class="btn sm gold2" id="mEnding" data-i="endBtn">Ending</button><button class="btn sm back" id="mBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
    </div>
   </div>
@@ -249,6 +259,15 @@ body:not(.touch) .optCtrl{display:none}
   <button class="btn sm back" id="endSkip"><span data-i="endSkip">Skip</span><kbd>Esc</kbd></button>
  </div>
 
+ <div id="howto" class="scr">
+  <div class="panel htP">
+   <div class="htHead"><span data-i="howto">How to Play</span><span id="htN">1 / 10</span></div>
+   <div id="htBody"></div>
+   <div id="htDots"></div>
+   <div class="htNav"><button class="btn sm" id="htPrev"><span data-i="htPrev">Prev</span><kbd>←</kbd></button><button class="btn sm gold" id="htNext"></button><button class="btn sm back" id="htClose"><span data-i="htClose">Close</span><kbd>Esc</kbd></button></div>
+  </div>
+ </div>
+
  <div id="result" class="scr">
   <div class="panel">
    <h3 id="rsTitle">VICTORY</h3>
@@ -256,14 +275,14 @@ body:not(.touch) .optCtrl{display:none}
    <div id="rsStars"></div>
    <div id="rsStats"></div>
    <div id="rsShards"></div>
-   <button class="btn gold" id="rsNext" data-i="nextStage">Next Stage</button><button class="btn" id="rsRetry" data-i="retry">Fight Again</button><button class="btn gold" id="rsEnding" data-i="endBtn">Ending</button><button class="btn back" id="rsMap"><span data-i="road">The Road</span><kbd>Esc</kbd></button>
+   <button class="btn gold" id="rsNext"><span data-i="nextStage">Next Stage</span><kbd>Tab</kbd></button><button class="btn" id="rsRetry"><span data-i="retry">Fight Again</span><kbd>R</kbd></button><button class="btn gold" id="rsEnding" data-i="endBtn">Ending</button><button class="btn back" id="rsMap"><span data-i="road">The Road</span><kbd>Esc</kbd></button>
   </div>
  </div>
 
  <div id="armory" class="scr">
   <div class="panel">
    <h3 data-i="armH">THE ROYAL ARMORY</h3>
-   <div class="sub"><span data-i="armSub">Every star earned on the road becomes a Crown Shard. Shards: </span><b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
+   <div class="sub"><span data-i="armSub">Every star earned on the road becomes a Royal Shard. Shards: </span><b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
    <div id="armHonor"></div>
    <div id="armList"></div>
    <div style="text-align:center"><button class="btn back" id="aBack"><span data-i="road">The Road</span><kbd>Esc</kbd></button></div>
@@ -273,7 +292,7 @@ body:not(.touch) .optCtrl{display:none}
  <div id="codex" class="scr">
   <div class="panel">
    <h3 data-i="unitsH">UNITS</h3>
-   <div class="tabs"><button class="tab on" id="cTab0" data-i="tabAlly">The Crown's Mercenaries</button><button class="tab" id="cTab1" data-i="tabFoe">The Ashen Host</button></div>
+   <div class="tabs"><button class="tab on" id="cTab0" data-i="tabAlly">The Prince's Mercenaries</button><button class="tab" id="cTab1" data-i="tabFoe">The Ashen Host</button></div>
    <div id="cdxList"></div>
    <div style="text-align:center;margin-top:8px"><button class="btn sm back" id="cBack"><span data-i="road">The Road</span><kbd>Esc</kbd></button></div>
   </div>

@@ -1,4 +1,4 @@
-// WANDERING CROWN — procedural art: poses, bodies, projectiles, backgrounds
+// WANDERING PRINCE — procedural art: poses, bodies, projectiles, backgrounds
 'use strict';
 const TAU = Math.PI*2;
 const _shadeCache = {};

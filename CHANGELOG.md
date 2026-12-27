@@ -1,4 +1,28 @@
-# WANDERING CROWN — Patch Notes
+# WANDERING PRINCE — Patch Notes
+
+## v0.4.0 — 2026-12-27 · Renamed to Wandering Prince, How to Play, Hard armory ranks 6–10, Lucky Caches, healing aura, boon timers
+Operator asked for 7 things (after clearing Hard up to stage ~9).
+
+- **New name: 방랑의 왕자 · WANDERING PRINCE** ("The Last Heir's Odyssey"). Every "crown" in the game text is gone, in all 4 languages:
+  - Crown Surge → **Prince Surge** (왕자 해방); Crown Shards → **Royal Shards** (왕실 조각); The Crown's Mercenaries → The Prince's Mercenaries;
+  - Sun King's Crown → **Sun King's Armour** (new golden-armour icon); stage "Hollow Crown Inn" → "Hollow Throne Inn"; story lines, ending and unit lore reworded.
+  - Kept on purpose so installed apps and saves keep working: the web address (`wandering-crown`), the file name `WanderingCrown.html` and the save key.
+- **Result screen keys:** **Tab** = next stage, **R** = fight again (Enter still works). Tab also marches from the briefing, so Tab → Tab starts the next stage.
+- **Royal Armory ranks 6–10 (Hard).** Easy still caps every upgrade at 5. After clearing stage 40, each upgrade can be forged up to rank 10 (red pips, 3 shards per rank). Ranks 6–10 count only in Hard battles. Muster Drill ranks 6–10 give −4% each (−60% at rank 10).
+- **How to Play** (title screen button, or H): 10 illustrated slides — goal, move, strike, heal, summon, gold, War Banner, Prince Surge, growth, Hard & Lucky Caches. ← / → or the buttons to page, Esc to close; PC keys and the mobile button for every action; 4 languages.
+- **Sun Priestess healing zone is visible:** a very faint golden aura with a dashed edge around every allied healer (the exact area her heal reaches), and a green **+** next to the prince's HP bar while he stands inside one.
+- **Prince Surge, checked and reported:** the gauge *accumulates* from kills during a stage (reset each stage); firing it is an instant shockwave plus a **6-second buff** (+30% attack speed and move speed for mercenaries). It did not show its time left — now it does.
+- **Boon timers** (top left, under the War Banner button): Prince Surge and every Lucky Cache boon show a chip with the name, seconds left and a shrinking bar; it blinks in the last 3 s.
+- **Lucky Caches (Hard, stage 21+):** a neon box with a light beam may appear on the field — **0, 1 or 2 per stage** (25% / 45% / 30%), never more. Walk the prince over it within 26 s. One random effect:
+  - **gold** +50–300; **Fury** all allies attack +20% (30 s); **Bulwark** allies take −20% damage (30 s); **Deadeye** every prince strike is critical (30 s); **Gale** prince moves ×2 (30 s); **Surge spark** gauge +50%.
+- **Bot check** (Hard, 4 runs per stage, with treasures):
+
+  | Armory | Chapter I | Chapter II | Chapter III | Chapter IV |
+  |---|---|---|---|---|
+  | prince 7, Barracks 5 | 40/40 | 40/40 | 39/40 | 27/40 |
+  | all ranks 10 | 40/40 | 40/40 | 40/40 | 38/40 |
+
+  Caches in Hard 21–40 runs: 0.8–1.0 per stage on average, at most 2, none below stage 21.
 
 ## v0.3.0 — 2026-12-26 · Ending credits, Hard difficulty, treasures, new dragon breath, 3 new music tracks
 Operator cleared stage 40 and asked for 7 things.

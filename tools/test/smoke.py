@@ -1,6 +1,7 @@
 """Regression smoke test: python tools/test/smoke.py [outdir-tag]
 Desktop controls, pause keys, 4-language card/armory fit, BGM cycling, Hard mode + watchtower, special items,
-ending credits, dragon breath FX, phone landscape touch UI. Screenshots go to <WC_OUT>/<tag>/. Exit code 1 on failure."""
+ending credits, dragon breath FX, phone landscape touch UI.
+v0.4.0: name (no "crown" text left), 10-slide how-to-play, result Tab/R keys, Hard armory ranks 6-10, Lucky Caches + boon timers, healing aura. Screenshots go to <WC_OUT>/<tag>/. Exit code 1 on failure."""
 import sys, json
 sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'smoke', 'none']
 exec(open(__file__.replace('smoke.py', 'cdp.py'), encoding='utf-8').read().split("if __name__ == '__main__':")[0])
@@ -59,6 +60,56 @@ try:
     got = c.ev("(()=>{for(let i=0;i<12*60;i++){ step(1/60); const dr=G.units.find(u=>u.def.id===15&&u.side===0&&!u.dead); if(dr&&dr.x>WORLD-200) dr.x=WORLD-520; if(G.fx.some(f=>f.type==='breath'&&f.t<.15)) return true; } return false; })()")
     c.wait(.12); c.shot('dragon_breath.png')
     check('dragon breath FX fires', got is True, f"flash {c.ev('G.flashS')}")
+    # ---- v0.4.0 ----
+    c.ev("goTitle()"); c.wait(.2)
+    left = c.ev("(()=>{const bad=[];for(const k in UI){const v=UI[k].join('|');if(/왕관|王冠|Crown|CROWN/.test(v))bad.push(k);}for(const k in TRC){const v=k+TRC[k].join('|');if(/왕관|王冠|Crown|CROWN/.test(v))bad.push(k.slice(0,30));}return bad})()")
+    check('rename: title 방랑의 왕자, no crown text left', c.ev("document.querySelector('#title h1').textContent") == '방랑의 왕자' and not left, f"left {left}")
+    c.shot('title_ko.png')
+    over = []
+    for lg in ['en', 'zh', 'ja', 'ko']:
+        c.ev(f"setLang('{lg}')"); c.ev("document.getElementById('tHowto').click()"); c.wait(.2)
+        for i in range(10):
+            b = c.ev("(()=>{const r=document.querySelector('#howto .panel').getBoundingClientRect();return Math.round(r.bottom)})()")
+            if b > 720: over.append(f"{lg}{i+1}:{b}")
+            if lg == 'ko' and i in (0, 7): c.shot(f'howto_ko_{i+1}.png')
+            if i < 9: tap(c, 'ArrowRight'); c.wait(.05)
+        n = c.ev("$('htN').textContent"); tap(c, 'Enter'); c.wait(.1)
+        if lg != 'ko' and c.ev("MODE") != 'title': over.append(lg + ' not closed')
+    check('how-to-play: 10 slides x 4 languages fit, Enter on last closes', not over and n == '10 / 10' and c.ev("MODE") == 'title', over)
+    # result screen keys
+    c.ev("SAVE.diff='easy'; startBattle(1); G.result={win:true,t:30,stars:3,st:[1,1,1],honor:0}; G.over='win'; showResult()"); c.wait(.2)
+    c.shot('result_keys.png')
+    tap(c, 'Tab'); c.wait(.2); m1 = c.ev("MODE"); b1 = c.ev("briefS")
+    c.ev("startBattle(1); G.result={win:true,t:30,stars:3,st:[1,1,1],honor:0}; G.over='win'; showResult()"); c.wait(.2)
+    tap(c, 'KeyR'); c.wait(.2); m2 = c.ev("MODE"); s2 = c.ev("G.s")
+    check('result: Tab -> next stage brief, R -> fight again', m1 == 'brief' and b1 == 2 and m2 == 'battle' and s2 == 1, f"{m1} {b1} / {m2} {s2}")
+    # armory ranks 6-10 (Hard)
+    c.ev("SAVE.spent=0; goArmory()"); c.wait(.2)
+    c.ev("[...document.querySelectorAll('#armList .arm')][0].querySelector('button').click()"); c.wait(.1)
+    lv = c.ev("SAVE.up.blade"); pips = c.ev("document.querySelector('#armList .arm .ap').textContent")
+    c.shot('armory_hard.png')
+    c.ev("SAVE.diff='easy'; startBattle(30)"); e_bl = c.ev("G.up.blade"); c.ev("SAVE.diff='hard'; startBattle(30)"); h_bl = c.ev("G.up.blade")
+    c.ev("SAVE.stars['40']=0"); cap0 = c.ev("armCap()"); c.ev("SAVE.stars['40']=3")
+    check('armory: rank 6 forged in Hard, Easy counts 5, locked before stage 40', lv == 6 and e_bl == 5 and h_bl == 6 and cap0 == 5 and len(pips) == 10, f"lv {lv} easy {e_bl} hard {h_bl} cap0 {cap0} pips {pips}")
+    # lucky caches
+    dist = c.ev("(()=>{const o={};G.dk='hard';G.s=25;for(let i=0;i<3000;i++){const n=boxPlan().length;o[n]=(o[n]||0)+1;}G.s=20;const a=boxPlan().length;G.dk='easy';G.s=30;return [o,a+boxPlan().length]})()")
+    ok = set(dist[0].keys()) <= {'0', '1', '2'} and len(dist[0]) == 3 and dist[1] == 0
+    check('caches: 0-2 per Hard stage 21+, none below 21 or in Easy', ok, dist)
+    c.ev("SAVE.diff='hard'; startBattle(25); G.tut=-1; G.boxAt=[G.t+.05]"); c.ev("for(let i=0;i<10;i++) step(1/60)")
+    nb = c.ev("G.boxes.length"); c.ev("G.prince.x=G.boxes[0].x-140; G.prince.y=G.boxes[0].y; G.camX=G.prince.x-VW*.38"); c.wait(.5); c.shot('cache_box.png')
+    c.ev("G.prince.x=G.boxes[0].x; G.prince.y=G.boxes[0].y; step(1/60)")
+    got = c.ev("[G.boxN, G.lastBox, G.buffs[G.lastBox]||0]")
+    c.ev("G.buffs.fury=30;G.buffs.gale=12;G.buffs.crit=2.5;G.surge=100;surge()"); c.wait(.6); c.shot('boon_timers.png')
+    check('cache opens on prince touch, boon timers shown', nb == 1 and got[0] == 1 and c.ev("G.surges") >= 1, got)
+    # boons work
+    fx = c.ev("(()=>{const P=G.prince;const e=spawnEnemy(ENEMIES[0],P.x+30,P.y);e.ar=0;G.buffs.fury=0;G.buffs.crit=0;let h=e.hp=e.mhp=1e6;const r0=[];for(let i=0;i<40;i++){damage(P,e,100,{});}const base=(h-e.hp)/40;e.hp=1e6;h=1e6;G.buffs.fury=30;for(let i=0;i<40;i++){damage(P,e,100,{});}const fu=(h-e.hp)/40;return [Math.round(base),Math.round(fu)]})()")
+    check('boons: Fury +20% damage', abs(fx[1] / fx[0] - 1.2) < .05, fx)
+    # healing aura
+    c.ev("SAVE.diff='easy'; startBattle(30); G.tut=-1; G.gold=9999; G.cds[9]=0; summon(UNITS[8]); const u=G.units[G.units.length-1]; u.x=500; G.prince.x=560; G.prince.y=u.y+20; G.camX=200")
+    c.wait(.5); c.ev("G.prince.x=560"); c.wait(.2)
+    inh = c.ev("G.inHeal"); c.shot('heal_aura.png')
+    c.ev("G.prince.x=1100"); c.wait(.2); outh = c.ev("G.inHeal")
+    check('Sun Priestess healing aura + in-zone mark', inh is True and outh is False, f"in {inh} out {outh}")
     # ending
     c.ev("goEnding(true)"); c.wait(2.5); c.shot('ending_roll.png')
     check('ending rolls', c.ev("MODE") == 'ending' and c.ev("document.getElementById('endRoll').children.length") > 8)

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""WANDERING CROWN dev dashboard builder.
+"""WANDERING PRINCE dev dashboard builder.
 Reads js/data.js (GAME_VER), CHANGELOG.md, dashboard/sim_latest.json, dashboard/archive/*.md, dashboard/shots/*
-Writes dashboard/Dashboard_방랑의 왕관_(ver X_yy.mm.dd).html and an identical dashboard/index.html
+Writes dashboard/Dashboard_방랑의 왕자_(ver X_yy.mm.dd).html and an identical dashboard/index.html
 (older Dashboard_*.html files of this game are removed; archive/ snapshots are untouched)."""
 import datetime, glob, html, io, json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = os.path.join(ROOT, 'dashboard')
-GAME = '방랑의 왕관'
+GAME = '방랑의 왕자'
 E = html.escape
 
 ver = re.search(r"GAME_VER\s*=\s*'([^']+)'", io.open(os.path.join(ROOT, 'js', 'data.js'), encoding='utf-8').read()).group(1)
@@ -88,7 +88,7 @@ shots = sorted(os.listdir(os.path.join(D, 'shots'))) if os.path.isdir(os.path.jo
 shots_html = ''.join('<figure><img src="shots/%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (E(s), E(os.path.splitext(s)[0].replace('_', ' '))) for s in shots)
 
 page = '''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HALO · 방랑의 왕관 (WANDERING CROWN) v%(ver)s</title><style>
+<title>HALO · 방랑의 왕자 (WANDERING PRINCE) v%(ver)s</title><style>
 :root{--bg:#070d1c;--card:#0d1a33;--line:rgba(127,227,255,.25);--neon:#7fe3ff;--aqua:#5cf2d6;--txt:#dcefff;--mut:#8fb2cc}
 *{box-sizing:border-box;margin:0;padding:0}body{background:radial-gradient(ellipse at 20%% 0%%,#10244a 0%%,var(--bg) 60%%);color:var(--txt);font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;padding:20px;min-height:100vh}
 .wrap{max-width:1120px;margin:0 auto}h1{font-size:24px;color:var(--neon);text-shadow:0 0 14px rgba(127,227,255,.6)}h1 small{font-size:14px;color:var(--mut);text-shadow:none;margin-left:8px}
@@ -113,8 +113,8 @@ details ul{padding:0 18px 12px 34px}details li{font-size:13.5px;line-height:1.6;
 tr.pickrow td{background:rgba(127,227,255,.07)}@media(max-width:760px){.hrow{grid-template-columns:1fr 96px;row-gap:4px}.hl{grid-column:1/-1}.hax{grid-template-columns:1fr 96px}.hax span{grid-column:1}.hax span:nth-child(2),.hax span:nth-child(3),.hax span:nth-child(4){display:none}.htip{left:0;white-space:normal}}
 ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227,255,.12);font-size:13.5px}ul.l li::before{content:"◆ ";color:var(--neon)}a{color:var(--neon)}.foot{color:var(--mut);font-size:12px;margin:24px 0;text-align:center}
 </style></head><body><div class="wrap">
-<h1>방랑의 왕관 · WANDERING CROWN<small>v%(ver)s · %(date)s</small></h1>
-<div class="sub">HALO 개발 대시보드 · The Prince's Odyssey · 폴더 게임제작_ai › 게임_방랑의 왕관</div>
+<h1>방랑의 왕자 · WANDERING PRINCE<small>v%(ver)s · %(date)s</small></h1>
+<div class="sub">HALO 개발 대시보드 · The Last Heir's Odyssey · 폴더 게임제작_ai › 게임_방랑의 왕관</div>
 <div class="halo"><b id="greet">운영자님, 안녕하세요.</b><br>최신 빌드는 <b>v%(ver)s</b>입니다. 아래 패치 노트는 항목을 눌러 접고 펼 수 있습니다.
 <br>▶ 바로 플레이: <a href="../WanderingCrown.html">WanderingCrown.html</a> (PC 키보드 · 모바일 가로 화면)%(stagelink)s</div>
 <div class="kpis">

@@ -1,4 +1,4 @@
-// WANDERING CROWN — procedural music & sfx (Web Audio, no external files)
+// WANDERING PRINCE — procedural music & sfx (Web Audio, no external files)
 'use strict';
 const AUD = {ctx:null, ready:false, musicOn:true, sfxOn:true, mVol:.7, sVol:.75, intensity:0, mood:'title', ch:0,
  last:{}, nextNote:0, nextDrum:0, phrase:null, beat:60/56, track:0, nextOst:0, ostI:0};
@@ -233,6 +233,8 @@ const SFX = {
   const notes = hi?[146.8,220,293.7]:[146.8,220];
   notes.forEach((f,i)=>{ const o=c.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(f*.97,t+i*.12); o.frequency.linearRampToValueAtTime(f,t+i*.12+.06);
    const g=c.createGain(); g.gain.setValueAtTime(0,t+i*.12); g.gain.linearRampToValueAtTime(.07,t+i*.12+.05); g.gain.exponentialRampToValueAtTime(.0005,t+i*.12+.45); o.connect(g); g.connect(lp); o.start(t+i*.12); o.stop(t+i*.12+.5); }); },
+ boxIn(){ if(!sfxOK('boxIn',.3)) return; const t=AUD.ctx.currentTime; [880,1320,1760].forEach((f,i)=>tone(t+i*.09,.22,'triangle',f,.04,null,AUD.sfxRev)); },
+ boxOpen(){ if(!sfxOK('boxOpen',.2)) return; const t=AUD.ctx.currentTime; [784,988,1175,1568,2093].forEach((f,i)=>{ tone(t+i*.055,.22,'square',f,.025); tone(t+i*.055,.4,'sine',f,.03,null,AUD.sfxRev); }); },
  coin(){ if(!sfxOK('coin',.06)) return; const t=AUD.ctx.currentTime; tone(t,.08,'square',1320,.025); tone(t+.05,.16,'square',1760,.025); },
  deny(){ if(!sfxOK('deny',.15)) return; const t=AUD.ctx.currentTime; tone(t,.14,'square',160,.05,120); },
  click(){ if(!sfxOK('click',.04)) return; const t=AUD.ctx.currentTime; tone(t,.06,'triangle',660,.06,440); },

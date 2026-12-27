@@ -1,6 +1,6 @@
-// WANDERING CROWN — data: units, motions, enemies, stages
+// WANDERING PRINCE — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.3.0';
+const GAME_VER = '0.4.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -68,7 +68,7 @@ const UNITS = [
       {n:'Ember Spray',k:'cast',m:.5,hit:'proj',p:{t:'fire',mode:'arc',spd:520,h:30,aoe:30,n:3,spread:46}}]},
  {id:11,name:'Stone Bastion',role:'Living Wall',cost:200,hp:980,ar:.45,dmg:28,as:2.2,rng:44,spd:42,cd:8,body:'golem',sz:1,tags:['big'],
   look:{stone:'#8a8274',dark:'#5a5448',glow:'#7fe3ff'},
-  st:[5,10,3],desc:'A guardian carved from the old castle walls, woken by the crown.',
+  st:[5,10,3],desc:'A guardian carved from the old castle walls, woken by the prince.',
   mv:[{n:'Stone Fist',k:'chop',m:1,kb:30},{n:'Quake Slam',k:'slam',m:.8,hit:'around',r:84,stun:.55},
       {n:'Boulder Toss',k:'lob',m:.9,hit:'proj',p:{t:'boulder',mode:'arc',spd:340,h:70,aoe:44}}]},
  {id:12,name:'Ballista',role:'Siege Engine',cost:210,hp:270,ar:.3,dmg:60,as:3.2,rng:460,spd:34,cd:8,body:'machine',sz:1,tags:['siege'],
@@ -84,7 +84,7 @@ const UNITS = [
       {n:'Wind Gust',k:'flap',m:.5,hit:'around',r:72,kb:55,col:'#d8f0ff'}]},
  {id:14,name:'Minotaur',role:'Mythic Brute',cost:270,hp:1150,ar:.3,dmg:55,as:1.7,rng:52,spd:58,cd:11,body:'minotaur',sz:1,tags:['beast','big'],
   look:{fur:'#6a4430',dark:'#3e271c',horn:'#efe2c4',metal:'#9aa0a8',wpn:'labrys'},
-  st:[8,8,5],desc:'Freed from the drowned labyrinth, it fights for the crown that broke its chains.',
+  st:[8,8,5],desc:'Freed from the drowned labyrinth, it fights for the prince who broke its chains.',
   mv:[{n:'Horn Gore',k:'charge',m:1.3,kb:52},{n:'Labrys Sweep',k:'slash',m:1,hit:'cleave',r:62,col:'#ffd8a8'},
       {n:'War Bellow',k:'roar',m:.3,hit:'around',r:110,stun:1.2,col:'#ffcf80'}]},
  {id:15,name:'Aurelian Dragon',role:'Legend',cost:300,hp:1600,ar:.35,dmg:70,as:2.4,rng:200,spd:48,cd:16,body:'dragon',sz:1,tags:['big','fly'],
@@ -141,7 +141,7 @@ const ENEMIES = [
   mv:[{n:'Reap',k:'slash',m:1.1,hit:'cleave',r:46,col:'#ff8a6a'},{n:'Swoop',k:'dive',m:1.3},{n:'Wail',k:'roar',m:.4,hit:'around',r:90,stun:.8,col:'#ff6a4a'}]},
  {id:12,name:'Ogre Chieftain',role:'Warlord',cost:270,hp:1120,ar:.3,dmg:54,as:1.7,rng:52,spd:56,body:'minotaur',sz:1,tags:['big'],
   look:{fur:'#8a7a5a',dark:'#5a4a36',horn:null,tusk:1,crown:1,metal:'#6a6460',wpn:'club'},
-  desc:'Wears a crown of stolen rings. Hits like a falling tower.',
+  desc:'Wears a circlet of stolen rings. Hits like a falling tower.',
   mv:[{n:'Belly Charge',k:'charge',m:1.3,kb:50},{n:'Club Sweep',k:'slash',m:1,hit:'cleave',r:60},{n:'Roar',k:'roar',m:.3,hit:'around',r:110,stun:1.1,col:'#ffaa60'}]},
 ];
 
@@ -160,7 +160,7 @@ const BOSSES = {
   mv:[{n:'Plague Orb',k:'cast',m:1,hit:'proj',p:{t:'hex',mode:'arc',spd:420,h:50,aoe:80}},{n:'Soul Rain',k:'cast',m:.5,hit:'proj',p:{t:'hex',mode:'arc',spd:300,h:0,aoe:50,sky:1,n:4,spread:110}},{n:'Raise Dead',k:'roar',hit:'summon',m:0}]},
  40:{id:104,name:'Obsidian Wyrm',role:'Final Boss',cost:0,hp:22000,ar:.4,dmg:95,as:2.2,rng:220,spd:34,body:'dragon',sz:1.45,tags:['big','boss','fly'],
   look:{scale:'#2a2228',belly:'#5a2a2a',wing:'#3a1a1e',glow:'#ff4a2a',eye:'#ff6a3a'},
-  desc:'The black dragon of the gate. The crown was always its prize.',
+  desc:'The black dragon of the gate. The royal line was always its prize.',
   mv:[{n:'Hellbreath',k:'breath',m:1,hit:'cone',r:230,col:'#ff4a2a'},{n:'Tail Ruin',k:'tail',m:.8,hit:'around',r:120,kb:70},{n:'Black Meteor',k:'roar',m:1.4,hit:'proj',p:{t:'meteor',mode:'arc',spd:420,h:0,aoe:96,sky:1,n:2,spread:120}}]},
 };
 
@@ -173,7 +173,7 @@ const PRINCE_SWINGS = [
 ];
 
 const PRINCE_LOOK = {skin:'#e2b48c',arm:'#34405e',trim:'#e8c77a',cloth:'#22293e',helm:'crown',wpn:'royal',cape:'#7a2a24',hair:'#2a1c14'};
-// v0.2.1 special item skin: the Sun King's Crown (unlocked by clearing stage 40)
+// v0.2.1 special item skin: the Sun King's Armour (unlocked by clearing stage 40)
 const SUN_LOOK = {skin:'#e2b48c',arm:'#c89a3a',trim:'#fff2b0',cloth:'#7a5418',helm:'crown',wpn:'royal',cape:'#e8b030',hair:'#2a1c14',glow:'#ffe27a'};
 // v0.2.1 difficulties. Easy = the original game. Hard: tougher, richer host + a watchtower that shoots a prince who rushes deep
 // into the enemy's end of the field (the Easy-mode trick of sniping casters and catapults). Extreme comes later.
@@ -184,25 +184,25 @@ const DIFFS = {
 };
 // v0.2.1 special items (unlocked by clearing stage 40 on Easy), switched on/off in the Royal Armory
 const ITEMS = [
- {k:'sunCrown', name:"Sun King's Crown", desc:'Golden royal armour · Crown Surge fills 15% faster'},
+ {k:'sunCrown', name:"Sun King's Armour", desc:'Golden royal armour · Prince Surge fills 15% faster'},
  {k:'dawnBanner', name:'Banner of Dawn', desc:'Every battle begins with War Banner level 1'},
 ];
 
 const CHAPTERS = [
  {name:'The Ashen Steppe',num:'I',sky:['#2a1a2c','#8e4a3a','#e9a560'],sun:'#ffd9a0',sunY:250,far:'#4b2e3a',mid:'#6a3e34',ground:['#7a5a3c','#4e3826'],dust:'rgba(255,200,140,',prop:'tree',
-  intro:'The kingdom burned in a single night. Only the prince walked out of the smoke, the crown in his hand and the wind at his back.'},
+  intro:'The kingdom burned in a single night. Only the prince walked out of the smoke, his father’s sword in his hand and the wind at his back.'},
  {name:'The Salt Flats of Ithar',num:'II',sky:['#1d2b40','#6d8aa8','#e8dec6'],sun:'#fffbe8',sunY:150,far:'#6a7888',mid:'#9a9890',ground:['#cfc4aa','#a2967c'],dust:'rgba(255,255,240,',prop:'bones',
   intro:'Beyond the steppe lies a white desert where caravans go to die. The prince counts his men by the shadows they cast.'},
  {name:'The Thornwood Barrens',num:'III',sky:['#0e1418','#34423f','#7d8670'],sun:'#d8e2c8',sunY:200,far:'#25302c',mid:'#363e32',ground:['#4f4a36','#34322a'],dust:'rgba(200,220,190,',prop:'thorn',
   intro:'Rain without water, trees without leaves. Somewhere in the barrens the Lich of Ash is waiting.'},
  {name:'The Obsidian Gate',num:'IV',sky:['#08050a','#3a0e14','#a23a22'],sun:'#ff8a5a',sunY:300,far:'#1c0c10',mid:'#2c1216',ground:['#3c2b26','#221816'],dust:'rgba(255,120,80,',prop:'spike',
-  intro:'The black gate stands where the world ends. Behind it, the dragon sleeps on the ashes of every crown it has taken.'},
+  intro:'The black gate stands where the world ends. Behind it, the dragon sleeps on the ashes of every kingdom it has taken.'},
 ];
 
 const STAGE_NAMES = [
  'The Last Ember','Dust Road','The Dry Well','Crows at Dusk','Broken Milestone','The Shepherd\'s Ruin','Wind of Exile','The Long Ridge','Ash Hollow','The Bone Colossus',
  'White Silence','The Salt Wells','Mirage Road','Caravan Graves','The Glass Dunes','Pilgrim\'s Rest','Bleached Banners','The Sunken Shrine','Thirst Gate','The Warg Matriarch',
- 'Thorn Path','The Weeping Oaks','Briar Fort','Hollow Crown Inn','Raven Moor','The Rotten Bridge','Lantern Marsh','Old King\'s Road','The Barrow Field','The Lich of Ash',
+ 'Thorn Path','The Weeping Oaks','Briar Fort','Hollow Throne Inn','Raven Moor','The Rotten Bridge','Lantern Marsh','Old King\'s Road','The Barrow Field','The Lich of Ash',
  'Black Glass Plain','Ember Falls','The Iron Pilgrims','Cinder Vale','Gate of Teeth','The Red Choir','Throne of Smoke','The Last March','Before the Dawn','The Obsidian Wyrm'];
 
 // Summon permission per stage: [lo, hi] (unit ids, inclusive)
@@ -232,7 +232,7 @@ const UPGRADES = [
  {k:'mend',name:'Healing Rite',desc:'Q heal: +15% HP per gold per rank'},
  {k:'treasury',name:'Treasury',desc:'Gold income +0.8 / sec per rank'},
  {k:'chest',name:'War Chest',desc:'Starting gold +40 per rank'},
- {k:'drill',name:'Muster Drill',desc:'Summon cooldown -8% per rank'},
+ {k:'drill',name:'Muster Drill',desc:'Summon cooldown -8% per rank (ranks 6–10: -4%)'},
 ];
 // Barracks: shard upgrades for the mercenaries (v0.1.9) — a second shard sink once the prince's armory is mastered
 const BARRACKS = [
