@@ -1,6 +1,6 @@
 // WANDERING PRINCE — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.4.0';
+const GAME_VER = '0.5.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -181,7 +181,13 @@ const DIFFS = {
  // hp/dmg/inc = [at stage 0, change per stage]: Hard is hardest relative to the stage early on (a player arrives with a full armory)
  easy:   {hp:[1,0],       dmg:[1,0],       inc:[1,0],       start:1,   elite:0,  eliteFrom:20, tower:false},
  hard:   {hp:[1.65,-.009], dmg:[1.42,-.007], inc:[1.26,-.0035], start:1.25, elite:.008,eliteFrom:10, tower:true, towerX:380, towerGap:1.4, towerDmg:.05},
+ // v0.5.0 Extreme: new battlefields, every mercenary unsealed, a wider enemy pool, a rival Tyrant Prince every 5th stage, Meteor Rain + Lucky Caches
+ extreme:{hp:[2.5,-.009], dmg:[1.95,-.007], inc:[1.45,-.0035], start:1.4, elite:.012,eliteFrom:5, tower:true, towerX:380, towerGap:1.25, towerDmg:.06, allUnits:true, wide:3, rival:true, omen:true},
 };
+// v0.5.0 the rival: a dark mirror of the prince (stats are set in battle relative to your own prince)
+const TYRANT_LOOK = {skin:'#d8a888',arm:'#2a1418',trim:'#d8402a',cloth:'#1a0c10',helm:'crown',wpn:'royal',cape:'#6a0a12',hair:'#0e0a0a',glow:'#ff3a2a'};
+const TYRANT = {id:99,name:'Tyrant Prince',role:'Rival Prince',cost:0,hp:500,ar:.25,dmg:26,as:1,rng:60,spd:150,body:'human',sz:1.14,tags:['rival'],look:TYRANT_LOOK,mv:[],
+ desc:'Your rival from the burned kingdom next door. He rides alone and hunts your weakest soldiers.'};
 // v0.2.1 special items (unlocked by clearing stage 40 on Easy), switched on/off in the Royal Armory
 const ITEMS = [
  {k:'sunCrown', name:"Sun King's Armour", desc:'Golden royal armour · Prince Surge fills 15% faster'},
@@ -198,6 +204,19 @@ const CHAPTERS = [
  {name:'The Obsidian Gate',num:'IV',sky:['#08050a','#3a0e14','#a23a22'],sun:'#ff8a5a',sunY:300,far:'#1c0c10',mid:'#2c1216',ground:['#3c2b26','#221816'],dust:'rgba(255,120,80,',prop:'spike',
   intro:'The black gate stands where the world ends. Behind it, the dragon sleeps on the ashes of every kingdom it has taken.'},
 ];
+
+// v0.5.0 Extreme battlefields (chapter index 4–7 for the background builder; CH(i) picks either list)
+const XCHAPTERS = [
+ {name:'The Molten Rift',num:'I',sky:['#12060a','#5a1410','#e0541e'],sun:'#ff6a2a',sunY:300,far:'#1a0a0a',mid:'#2a1210',ground:['#3a2420','#1c1210'],dust:'rgba(255,140,60,',prop:'vent',fx:'lava',
+  intro:'The rival kingdom woke the mountain. Rivers of fire cut the road, and the ash tastes of iron.'},
+ {name:'The Twilight Battlefield',num:'II',sky:['#1a1030','#7a3a5a','#f0a050'],sun:'#ffc070',sunY:330,far:'#2a1a34',mid:'#3a2232',ground:['#5a4038','#2e2220'],dust:'rgba(255,190,150,',prop:'wreck',fx:'twilight',
+  intro:'A thousand banners lie in the mud of the last great war. At dusk the field remembers every name.'},
+ {name:'The Thunder Crag',num:'III',sky:['#05101a','#1c3a4a','#5a8a96'],sun:'#c8f0ff',sunY:160,far:'#0c1a22',mid:'#142630',ground:['#3a4448','#1e2628'],dust:'rgba(180,230,255,',prop:'crystal',fx:'storm',
+  intro:'The storm never leaves these cliffs. Lightning finds steel, and the Tyrant rides through it laughing.'},
+ {name:'The Eclipse Citadel',num:'IV',sky:['#020104','#1e0610','#6a1420'],sun:'#000000',sunY:190,far:'#0c0408',mid:'#180a0e',ground:['#2e1c1c','#140c0c'],dust:'rgba(255,90,70,',prop:'brazier',fx:'eclipse',
+  intro:'The sun went black over the Tyrant\'s citadel. Here the two princes settle what the fire began.'},
+];
+function CH(i){ return i>=4?XCHAPTERS[i-4]:CHAPTERS[i]; }
 
 const STAGE_NAMES = [
  'The Last Ember','Dust Road','The Dry Well','Crows at Dusk','Broken Milestone','The Shepherd\'s Ruin','Wind of Exile','The Long Ridge','Ash Hollow','The Bone Colossus',

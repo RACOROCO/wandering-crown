@@ -93,6 +93,14 @@ body.cjk .btn,body.cjk .panel h3,body.cjk #title h1,body.cjk #rsTitle{letter-spa
 @keyframes starIn{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
 #rsStats{font-size:17px;margin:6px 0}#rsShards{font-size:15px;color:rgba(241,227,194,.65);margin:8px 0 12px}
 /* armory / codex */
+/* v0.5.0 field events panel, map selection, line breaks by meaning unit */
+#info .ixP{width:1060px}#infoBody{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.ixBox{border:1px solid var(--edge);border-radius:6px;padding:10px 16px;background:rgba(0,0,0,.25)}
+.ixBox h4{font-size:21px;color:var(--gold);font-weight:normal;margin:2px 0 4px}.ixBox h4 small{font-size:13px;color:#7fe3ff;margin-left:8px}.ixBox p{font-size:14.5px;line-height:1.5;color:#f1e3c2;margin:2px 0 8px}
+.ixT{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.ixT th{color:rgba(241,227,194,.6);font-weight:normal;text-align:left;border-bottom:1px solid var(--edge);padding:3px 6px}.ixT td{padding:3px 6px;color:#f1e3c2;border-bottom:1px solid rgba(106,84,52,.35)}.ixT .pct{text-align:right;color:#f6d878;white-space:nowrap}
+.node.sel{outline:2px solid #7fe3ff;outline-offset:2px;box-shadow:0 0 12px rgba(127,227,255,.6)}.node.rival::before{content:'VS';position:absolute;left:4px;top:2px;font-size:10px;letter-spacing:0;color:#ff7a5a}
+.dtab kbd{margin-left:8px}
+html:lang(ko) body{word-break:keep-all;overflow-wrap:anywhere}
+.panel p,.panel .sub,.htD,.ad,#bfIntro,#mapDiffNote,#rsShards,#armHonor,.ixBox p,.unl span,#endRoll p{text-wrap:pretty}
 /* v0.4.0 how-to-play slides */
 #howto .htP{width:800px}.htHead{display:flex;justify-content:space-between;align-items:baseline;font-size:24px;color:var(--gold);margin-bottom:12px;letter-spacing:2px}.htHead #htN{font-size:15px;color:#7fe3ff}
 #htBody{display:grid;grid-template-columns:160px 1fr;gap:8px 24px;align-items:center;min-height:262px}
@@ -216,7 +224,8 @@ body:not(.touch) .optCtrl{display:none}
   <h2 data-i="h2">The Last Heir's Odyssey</h2>
   <div class="tag" data-i="tag">"Where the prince wanders, the kingdom endures."</div>
   <button class="btn gold" id="tBegin" data-i="begin">Begin the Journey</button>
-  <div class="row"><button class="btn sm gold2" id="tHowto" data-i="howto">How to Play</button><button class="btn sm" id="tArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="tCodex" data-i="units">Units</button><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optBgm">BGM</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button></div>
+  <div class="row"><button class="btn sm gold2" id="tHowto"><span data-i="howto">How to Play</span><kbd>H</kbd></button><button class="btn sm" id="tInfo"><span data-i="info">Field Events</span><kbd>I</kbd></button><button class="btn sm" id="tArmory"><span data-i="armory">Royal Armory</span><kbd>Q</kbd></button><button class="btn sm" id="tCodex"><span data-i="units">Units</span><kbd>U</kbd></button></div>
+  <div class="row"><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optBgm">BGM</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button></div>
   <button class="btn sm" id="tInstall" style="display:none" data-i="install">⤓ Install App</button>
   <div id="iosHint" style="display:none;font-size:15px;color:#f1e3c2;margin-top:6px" data-i="iosHint">To install on iPhone: Share ▸ Add to Home Screen</div>
   <div class="langRow"><span data-i="lang">Language</span><button class="langBtn" data-l="en">EN</button><button class="langBtn" data-l="zh">中文</button><button class="langBtn" data-l="ja">日本語</button><button class="langBtn" data-l="ko">한국어</button></div>
@@ -232,7 +241,7 @@ body:not(.touch) .optCtrl{display:none}
    <div id="mapGrid"></div>
    <div class="mapfoot">
     <div class="info"><span data-i="stars">Stars</span> <b id="mapStars">0</b> &nbsp;·&nbsp; <span data-i="shards">Royal Shards</span> <b id="mapShards">0</b></div>
-    <div><button class="btn sm" id="mArmory" data-i="armory">Royal Armory</button><button class="btn sm" id="mCodex" data-i="units">Units</button><button class="btn sm gold2" id="mEnding" data-i="endBtn">Ending</button><button class="btn sm back" id="mBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
+    <div><button class="btn sm" id="mArmory"><span data-i="armory">Royal Armory</span><kbd>Q</kbd></button><button class="btn sm" id="mCodex"><span data-i="units">Units</span><kbd>U</kbd></button><button class="btn sm gold2" id="mEnding"><span data-i="endBtn">Ending</span><kbd>E</kbd></button><button class="btn sm back" id="mBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
    </div>
   </div>
  </div>
@@ -259,6 +268,15 @@ body:not(.touch) .optCtrl{display:none}
   <button class="btn sm back" id="endSkip"><span data-i="endSkip">Skip</span><kbd>Esc</kbd></button>
  </div>
 
+ <div id="info" class="scr">
+  <div class="panel ixP">
+   <h3 data-i="info">Field Events</h3>
+   <div class="sub" data-i="infoSub">Random events that make every battle different.</div>
+   <div id="infoBody"></div>
+   <div style="text-align:center;margin-top:10px"><button class="btn sm back" id="iBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
+  </div>
+ </div>
+
  <div id="howto" class="scr">
   <div class="panel htP">
    <div class="htHead"><span data-i="howto">How to Play</span><span id="htN">1 / 10</span></div>
@@ -275,7 +293,7 @@ body:not(.touch) .optCtrl{display:none}
    <div id="rsStars"></div>
    <div id="rsStats"></div>
    <div id="rsShards"></div>
-   <button class="btn gold" id="rsNext"><span data-i="nextStage">Next Stage</span><kbd>Tab</kbd></button><button class="btn" id="rsRetry"><span data-i="retry">Fight Again</span><kbd>R</kbd></button><button class="btn gold" id="rsEnding" data-i="endBtn">Ending</button><button class="btn back" id="rsMap"><span data-i="road">The Road</span><kbd>Esc</kbd></button>
+   <button class="btn gold" id="rsNext"><span data-i="nextStage">Next Stage</span><kbd>Tab</kbd></button><button class="btn" id="rsRetry"><span data-i="retry">Fight Again</span><kbd>R</kbd></button><button class="btn gold" id="rsEnding"><span data-i="endBtn">Ending</span><kbd>E</kbd></button><button class="btn back" id="rsMap"><span data-i="road">The Road</span><kbd>Esc</kbd></button>
   </div>
  </div>
 

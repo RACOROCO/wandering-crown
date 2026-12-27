@@ -1,5 +1,27 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.5.0 — 2026-12-27 · EXTREME difficulty (new battlefields, rival Tyrant Prince, Meteor Rain), Bastion wall, heal stacks, field-events page, thicker boss bar, keyboard everywhere
+Operator asked for 9 things.
+
+- **Prince Surge buff 6 s → 10 s** (timer chip and texts updated).
+- **Hard/Extreme stage 40: the Obsidian Wyrm is drawn 1.5× larger** (body, reach circle and hit size); its HP is unchanged.
+- **Sun Priestess zones stack visibly:** standing in 3 priestesses' zones shows **+3** next to the prince's HP bar and a "Priestess healing zone ×3" chip at the top left (each priestess really heals on her own).
+- **Stone Bastion wall:** when 3 or more Stone Bastions stand together (each within 160 px across and 80 px in depth), they lock shields — **armour ×1.3** (0.45 → 0.585, damage taken −24%). Linked bastions glow neon blue with dashed links between them, and a "Bastion wall" chip shows how many are linked.
+- **Field Events page** (title ▸ "Field Events", key I): Lucky Cache count odds (0/1/2 = 25/45/30%) and every effect with its chance (gold 25%, Fury / Bulwark / Deadeye / Gale 16.7% each, Surge spark 8.3%), Meteor Rain odds and rules, and the Tyrant Prince rules — read from the live game data.
+- **Boss bar:** shorter (460 px) and much thicker (20 px bar in a 62 px panel) with the boss portrait, a gloss and 10% ticks. When no boss is out it shows the rival Tyrant Prince.
+- **Line breaks by meaning unit:** Korean text never breaks inside a word any more (`word-break: keep-all`), all panels use balanced wrapping, and long notes (Extreme, Field Events) break at sentence/meaning boundaries.
+- **Keyboard everywhere (PC):**
+  - Title: Enter begin · H how to play · I field events · Q armory · U units · B music track.
+  - Map: arrows/WASD pick a stage (cyan outline), Enter opens it · 1/2/3 Easy/Hard/Extreme · Q armory · U units · E ending · Esc title.
+  - Result: Tab next · R retry · E ending (stage 40). Units screen: ←/→ switch tabs. Every button shows its key.
+- **EXTREME difficulty** (unlocks after clearing Hard stage 40):
+  - **4 new battlefields:** I *Molten Rift* (volcanoes, lava cracks, rising embers) · II *Twilight Battlefield* (giant low sun, fallen banners and swords) · III *Thunder Crag* (rain and lightning strikes) · IV *Eclipse Citadel* (black sun with a burning corona, the Tyrant's citadel, braziers).
+  - **Every mercenary unsealed** in every stage (Shift+1–5 summons the 11th–15th card), and the enemy draws from 3 more soldier kinds each way (vanguard column and queue).
+  - **Rival: the Tyrant Prince** rides out at 0:22 on stages 5, 10, 15 … 40. He moves freely (150 vs your 178), passes your front line and hunts archers, casters and healers first. He starts at **70%** of your prince's HP and attack and grows **+6% every 5 stages** (≈105% at stage 40). At 30% HP he retreats to heal. Defeat him: +250 gold, Surge +40%.
+  - **Meteor Rain** (Extreme's own field event): 0/1/2 per stage (30/45/25%), 8 meteors with red landing circles 1.1 s ahead; they hit both armies (soldiers 22% HP, prince 10%, bosses 3%, short stun).
+  - Lucky Caches from stage 1. Enemy HP ×2.5→2.14, attack ×1.95→1.67, gold ×1.45 (highest early), elites from stage 6, faster watchtower.
+  - Bot check (Extreme, 4 runs per stage, all armory ranks 10 + treasures): chapter I 40/40, II 31/40, III 33/40, IV 19/40; rival stages are the spikes. Hard is unchanged.
+
 ## v0.4.0 — 2026-12-27 · Renamed to Wandering Prince, How to Play, Hard armory ranks 6–10, Lucky Caches, healing aura, boon timers
 Operator asked for 7 things (after clearing Hard up to stage ~9).
 

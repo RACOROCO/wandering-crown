@@ -1,6 +1,7 @@
 """Regression smoke test: python tools/test/smoke.py [outdir-tag]
 Desktop controls, pause keys, 4-language card/armory fit, BGM cycling, Hard mode + watchtower, special items,
 ending credits, dragon breath FX, phone landscape touch UI.
+v0.5.0: surge 10 s, Hard Wyrm 1.5x, heal stacks, Bastion wall, field-events page, thick boss bar, keep-all line breaks, map keys, Extreme (all units, rival, meteors, 4 new fields).
 v0.4.0: name (no "crown" text left), 10-slide how-to-play, result Tab/R keys, Hard armory ranks 6-10, Lucky Caches + boon timers, healing aura. Screenshots go to <WC_OUT>/<tag>/. Exit code 1 on failure."""
 import sys, json
 sys.argv = [sys.argv[0], sys.argv[1] if len(sys.argv) > 1 else 'smoke', 'none']
@@ -110,6 +111,53 @@ try:
     inh = c.ev("G.inHeal"); c.shot('heal_aura.png')
     c.ev("G.prince.x=1100"); c.wait(.2); outh = c.ev("G.inHeal")
     check('Sun Priestess healing aura + in-zone mark', inh is True and outh is False, f"in {inh} out {outh}")
+    # ---- v0.5.0 ----
+    c.ev("SAVE.diff='hard'; startBattle(30); G.tut=-1; G.surge=100; surge()"); st = c.ev("G.surgeT")
+    check('surge buff lasts 10 s', 9.5 < st <= 10, st)
+    c.ev("SAVE.diff='easy'; startBattle(40)"); c.ev("for(let i=0;i<40*60&&!G.bossRef;i++) step(1/60)"); e = c.ev("[G.bossRef.def.sz,G.bossRef.mhp/G.hm]")
+    c.ev("SAVE.diff='hard'; startBattle(40)"); c.ev("for(let i=0;i<40*60&&!G.bossRef;i++) step(1/60)"); h = c.ev("[G.bossRef.def.sz,G.bossRef.mhp/G.hm,G.bossRef.baseDef.sz]")
+    c.ev("const B=G.bossRef; B.x=G.prince.x+330; G.camX=G.prince.x-VW*.38; B.hp=B.mhp*.62"); c.wait(.5); c.shot('hard_wyrm_bossbar.png')
+    check('Hard Wyrm 1.5x size, same HP', abs(h[0] / e[0] - 1.5) < .01 and abs(h[1] - e[1]) < 1 and h[2] == e[0], f"easy {e} hard {h}")
+    c.ev("SAVE.diff='easy'; startBattle(30); G.tut=-1; G.gold=99999; for(let i=0;i<3;i++){ G.cds[9]=0; summon(UNITS[8]); const u=G.units[G.units.length-1]; u.x=480+i*40; u.y=470+i*20; u.spd=0; } G.prince.x=540; G.prince.y=490; G.camX=250")
+    c.wait(.4); c.ev("G.prince.x=540"); c.wait(.15); stk = c.ev("G.healStacks"); c.shot('heal_stacks.png')
+    check('heal zone stacks x3 (prince mark + top-left chip)', stk == 3, stk)
+    c.ev("startBattle(30); G.tut=-1; G.gold=99999; for(let i=0;i<3;i++){ G.cds[11]=0; summon(UNITS[10]); const u=G.units[G.units.length-1]; u.x=520+i*70; u.y=470+i*25; u.spd=0; } G.camX=250; updateWalls()")
+    w = c.ev("[G.walls, G.units.filter(u=>u.def.id===11).every(u=>u.wall)]")
+    red = c.ev("(()=>{const u=G.units.find(u=>u.def.id===11); const src={dir:1,def:{tags:[]},side:1}; u.hp=u.mhp=1e6; let a=0;for(let i=0;i<60;i++) a+=damage(src,u,100,{}); u.wall=false; let b=0;for(let i=0;i<60;i++) b+=damage(src,u,100,{}); return [Math.round(a/60),Math.round(b/60)]})()")
+    c.ev("updateWalls()"); c.wait(.5); c.shot('bastion_wall.png')
+    c.ev("G.units.filter(u=>u.def.id===11)[2].x=1100; updateWalls()"); w2 = c.ev("G.walls")
+    check('Bastion wall: 3 together -> armour x1.3, breaks when apart', w[0] == 3 and w[1] and red[0] < red[1] and w2 == 0, f"{w} dmg wall/no {red} apart {w2}")
+    # field events page + keep-all
+    over = []
+    for lg in ['en', 'zh', 'ja', 'ko']:
+        c.ev(f"setLang('{lg}'); goTitle()"); tap(c, 'KeyI'); c.wait(.2)
+        b = c.ev("Math.round(document.querySelector('#info .panel').getBoundingClientRect().bottom)")
+        if c.ev("MODE") != 'info' or b > 720: over.append(f"{lg}:{b}")
+        if lg == 'ko': c.shot('field_events_ko.png')
+        tap(c, 'Escape'); c.wait(.1)
+    wb = c.ev("getComputedStyle(document.body).wordBreak")
+    check('field events page (I) fits in 4 languages; Korean keep-all line breaks', not over and wb == 'keep-all', f"{over} word-break {wb}")
+    # map keys
+    c.ev("SAVE.diff='easy'; goMap()"); c.wait(.2); seq = []
+    tap(c, 'KeyQ'); c.wait(.1); seq.append(c.ev("MODE")); tap(c, 'Escape'); c.wait(.1)
+    tap(c, 'KeyU'); c.wait(.1); seq.append(c.ev("MODE")); tap(c, 'Escape'); c.wait(.1)
+    tap(c, 'KeyE'); c.wait(.2); seq.append(c.ev("MODE")); c.ev("goMap()"); c.wait(.1)
+    tap(c, 'Digit2'); seq.append(c.ev("SAVE.diff")); tap(c, 'Digit1'); tap(c, 'ArrowLeft'); tap(c, 'ArrowUp'); sel = c.ev("mapSel"); tap(c, 'Enter'); c.wait(.1); seq.append(c.ev("MODE")); seq.append(c.ev("briefS"))
+    check('map keys: Q armory, U units, E ending, 2 Hard, arrows + Enter', seq[:5] == ['armory', 'codex', 'ending', 'hard', 'brief'] and seq[5] == sel == 29, f"{seq} sel {sel}")
+    # Extreme
+    c.ev("SAVE.hard.stars['40']=3; goMap()"); tap(c, 'Digit3'); c.wait(.2); c.shot('map_extreme.png')
+    xd = c.ev("SAVE.diff")
+    c.ev("startBattle(5); G.tut=-1"); ex = c.ev("[G.allowed.length, G.bgCh, G.lo, G.si.elo+'-'+G.si.ehi, stageInfo(5).elo+'-'+stageInfo(5).ehi]")
+    c.ev("G.gold=99999; for(const k in G.cds) G.cds[k]=0"); key(c, 'ShiftLeft'); c.call('Input.dispatchKeyEvent', type='keyDown', code='Digit1', key='!', modifiers=8); c.call('Input.dispatchKeyEvent', type='keyUp', code='Digit1', key='!', modifiers=8); key(c, 'ShiftLeft', False); c.wait(.1)
+    sh = c.ev("G.units.filter(u=>u.side===0).map(u=>u.def.id)")
+    c.ev("for(let i=0;i<23*60;i++) step(1/60)"); rv = c.ev("G.rival?[G.rival.mhp/G.prince.mhp, G.rival.dmg/G.prince.dmg, G.rival.x<WORLD]:null")
+    c.ev("const r=G.rival; r.x=G.prince.x+200; G.camX=G.prince.x-VW*.38; G.omenAt=[G.t]; step(1/60); for(let i=0;i<100;i++) step(1/60)"); c.wait(.3); c.shot('extreme_rival_meteor.png')
+    check('Extreme: 15 units, new field, wider enemy pool, Shift+1 = 11th card', xd == 'extreme' and ex[0] == 15 and ex[1] == 4 and ex[2] == 1 and ex[3] != ex[4] and 11 in sh, f"{ex} summoned {sh}")
+    check('Extreme rival at stage 5: ~70% of prince HP/ATK, on the field', rv and abs(rv[0] - .7) < .02 and abs(rv[1] - .7) < .02 and rv[2], rv)
+    om = c.ev("G.omenN"); check('Meteor Rain fires in Extreme', om >= 1, om)
+    for st in (15, 25, 35):
+        c.ev(f"startBattle({st}); G.tut=-1; G.banner=null"); c.wait(.4); c.shot(f'extreme_field_{st}.png')
+    c.ev("SAVE.diff='easy'")
     # ending
     c.ev("goEnding(true)"); c.wait(2.5); c.shot('ending_roll.png')
     check('ending rolls', c.ev("MODE") == 'ending' and c.ev("document.getElementById('endRoll').children.length") > 8)
