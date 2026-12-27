@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """WANDERING PRINCE dev dashboard builder.
-Reads js/data.js (GAME_VER), CHANGELOG.md, dashboard/strategy.html, dashboard/sim_latest.json, dashboard/archive/*.md, dashboard/shots/*
+Reads js/data.js (GAME_VER), CHANGELOG.md, tools/dashboard/{benchmarks.json,strategy.html} (menus 2-3), dashboard/sim_latest.json, dashboard/archive/*.md, dashboard/shots/*
 Writes dashboard/Dashboard_방랑의 왕자_(ver X_yy.mm.dd).html and an identical dashboard/index.html
 (older Dashboard_*.html files of this game are removed; archive/ snapshots are untouched)."""
 import datetime, glob, html, io, json, os, re
@@ -22,9 +22,39 @@ for i, blk in enumerate(re.split(r'\n## ', '\n' + cl)[1:]):
     blocks.append('<details%s><summary>%s</summary><ul>%s</ul></details>' % (' open' if i == 0 else '', E(head), li))
 patch_html = '\n'.join(blocks)
 
-# ---- business strategy (hand-written fragment, v0.6.0) ----
-stp = os.path.join(D, 'strategy.html')
+# ---- menus 2 · 3: benchmark + business strategy (sources in tools/dashboard/, rendered only inside this one dashboard) ----
+SRC = os.path.join(ROOT, 'tools', 'dashboard')
+stp = os.path.join(SRC, 'strategy.html')
 strategy_html = re.sub(r'^<!--.*?-->\s*', '', io.open(stp, encoding='utf-8').read(), flags=re.S) if os.path.exists(stp) else '<p class="mut">없음</p>'
+bench_html = '<p class="mut">없음</p>'
+bp = os.path.join(SRC, 'benchmarks.json')
+if os.path.exists(bp):
+    bm = json.load(io.open(bp, encoding='utf-8'))
+    crit = bm['criteria']; tw = sum(c['w'] for c in crit)
+    for g in bm['games']: g['score'] = round(sum(g['s'][c['k']] * c['w'] for c in crit) * 100 / (5 * tw))
+    games = sorted(bm['games'], key=lambda g: -g['score'])
+    crit_rows = ''.join('<tr><td>%s</td><td>%d%%</td><td>%s</td></tr>' % (E(c['name']), c['w'], E(c['desc'])) for c in crit)
+    head = ''.join('<th class="c">%s</th>' % E(c['name']) for c in crit)
+    rank_rows = ''
+    for i, g in enumerate(games):
+        cells = ''.join('<td class="c"><span class="sc s%d" title="%s">%d</span></td>' % (g['s'][c['k']], E(g['why'][c['k']]), g['s'][c['k']]) for c in crit)
+        rank_rows += '<tr%s><td>%d. <b>%s</b><br><small class="mut">%s · %s</small></td><td class="barc"><div class="bbar"><i style="width:%d%%"></i></div><span class="bv">%d</span></td>%s<td class="mut">%s</td></tr>' % (
+            ' class="pickrow"' if i == 0 else '', i + 1, E(g['name']), E(g['dev']), E(g['since']), g['score'], g['score'], cells, E(g['checked']))
+    det = ''
+    for i, g in enumerate(games):
+        why = ''.join('<tr><td>%s</td><td class="c"><span class="sc s%d">%d</span></td><td>%s</td></tr>' % (E(c['name']), g['s'][c['k']], g['s'][c['k']], E(g['why'][c['k']])) for c in crit)
+        src = ' · '.join('<a href="%s">%s</a>' % (E(u), E(t)) for t, u in g['src'])
+        det += ('<details><summary>%d. %s — 유사도 %d점</summary><div class="dpad"><table>%s</table>'
+                '<ul class="l"><li>유통 · 유료화: %s</li><li>규모: %s</li><li>가져올 점: %s</li><li>피할 점: %s</li><li>출처: %s · 확인 %s</li></ul></div></details>') % (
+            i + 1, E(g['name']), g['score'], why, E(g['bm']), E(g['scale']), E(g['take']), E(g['avoid']), src, E(g['checked']))
+    log = ''.join('<li><b>%s</b> — %s</li>' % (E(d), E(t)) for d, t in reversed(bm['log']))
+    bench_html = ('<p class="mut">방랑의 왕자와 얼마나 닮았는지를 엔지니어가 정한 준거 5개로 점수화했습니다 (각 1~5점 × 가중치 → 100점 만점). 점수 칸에 마우스를 올리면 판정 근거가 보입니다. '
+                  '다음 점검 예정: <b>%s</b> · 최종 갱신: <b>%s</b></p>'
+                  '<div class="h3">판정 준거</div><table class="crit"><tr><th>준거</th><th>가중치</th><th>무엇을 보나</th></tr>%s</table>'
+                  '<div class="h3">유사도 순위</div><div style="overflow-x:auto"><table class="rank"><tr><th>게임</th><th>유사도 (100점)</th>%s<th>확인일</th></tr>%s</table></div>'
+                  '<div class="h3">게임별 판정 근거 · 사업 사례</div>%s'
+                  '<div class="h3">최신화 기록</div><ul class="l">%s</ul>') % (
+        E(bm.get('next_check', '')), E(bm['log'][-1][0] if bm['log'] else ''), crit_rows, head, rank_rows, det, log)
 
 # ---- sim grid ----
 sim_html = '<p class="mut">시뮬레이션 결과 없음</p>'
@@ -115,28 +145,39 @@ details ul{padding:0 18px 12px 34px}details li{font-size:13.5px;line-height:1.6;
 .htip{display:none;position:absolute;left:190px;top:100%%;z-index:5;background:#050b18;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;color:var(--txt);box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap}.hrow:hover .htip,.hrow:focus .htip{display:block}
 .hax{display:grid;grid-template-columns:190px 1fr 118px;gap:10px;font-size:11px;color:var(--mut);padding:2px 4px}.hax span{grid-column:2;grid-row:1}.hax span:nth-child(1){justify-self:start}.hax span:nth-child(2){justify-self:start;margin-left:25%%;transform:translateX(-50%%)}.hax span:nth-child(3){justify-self:center}.hax span:nth-child(4){justify-self:end;margin-right:25%%;transform:translateX(50%%)}.hax span:nth-child(5){justify-self:end}
 tr.pickrow td{background:rgba(127,227,255,.07)}@media(max-width:760px){.hrow{grid-template-columns:1fr 96px;row-gap:4px}.hl{grid-column:1/-1}.hax{grid-template-columns:1fr 96px}.hax span{grid-column:1}.hax span:nth-child(2),.hax span:nth-child(3),.hax span:nth-child(4){display:none}.htip{left:0;white-space:normal}}
-ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227,255,.12);font-size:13.5px}ul.l li::before{content:"◆ ";color:var(--neon)}a{color:var(--neon)}.foot{color:var(--mut);font-size:12px;margin:24px 0;text-align:center}
+ul.l{list-style:none}
+.menu{display:flex;gap:6px;margin:16px 0 4px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg,#050b18);z-index:9;padding-top:6px;overflow-x:auto}.menu a{padding:9px 16px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}@media(max-width:760px){.menu a{padding:8px 10px;font-size:13px}}.menu a.on{color:var(--neon);background:var(--card);box-shadow:0 -4px 14px rgba(127,227,255,.12)}
+body.js .tab{display:none}body.js .tab.on{display:block}
+td.c,th.c{text-align:center;white-space:nowrap}.sc{display:inline-block;min-width:24px;padding:2px 0;border-radius:4px;font-size:12px;border:1px solid var(--line);cursor:help}.sc.s5{color:#06141c;background:var(--neon)}.sc.s4{color:var(--neon);background:rgba(127,227,255,.22)}.sc.s3{color:var(--txt);background:rgba(127,227,255,.1)}.sc.s2,.sc.s1{color:var(--mut)}
+td.barc{min-width:170px;white-space:nowrap}.bbar{display:inline-block;width:120px;height:8px;background:rgba(127,227,255,.1);border-radius:0 4px 4px 0;vertical-align:middle}.bbar i{display:block;height:100%%;background:var(--neon);border-radius:0 4px 4px 0}.bv{margin-left:8px;color:var(--txt);font-size:13px}
+.dpad{padding:0 14px 12px}table.crit td:first-child{color:var(--neon)}ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227,255,.12);font-size:13.5px}ul.l li::before{content:"◆ ";color:var(--neon)}a{color:var(--neon)}.foot{color:var(--mut);font-size:12px;margin:24px 0;text-align:center}
 </style></head><body><div class="wrap">
 <h1>방랑의 왕자 · WANDERING PRINCE<small>v%(ver)s · %(date)s</small></h1>
 <div class="sub">HALO 개발 대시보드 · The Last Heir's Odyssey · 폴더 게임제작_ai › 게임_방랑의 왕관</div>
-<div class="halo"><b id="greet">운영자님, 안녕하세요.</b><br>최신 빌드는 <b>v%(ver)s</b>입니다. 아래 패치 노트는 항목을 눌러 접고 펼 수 있습니다.
+<div class="halo"><b id="greet">운영자님, 안녕하세요.</b><br>최신 빌드는 <b>v%(ver)s</b>입니다. 위 메뉴에서 <b>개발 현황 · 유사 게임 벤치마크 · 사업 전략</b>을 고를 수 있고, 패치 노트는 항목을 눌러 접고 펼 수 있습니다.
 <br>▶ 바로 플레이: <a href="../WanderingCrown.html">WanderingCrown.html</a> (PC 키보드 · 모바일 가로 화면)%(stagelink)s</div>
+<nav class="menu" id="menu"><a href="#dev" data-t="dev">개발 현황</a><a href="#bench" data-t="bench">유사 게임 벤치마크</a><a href="#biz" data-t="biz">사업 전략</a></nav>
+<section class="tab" id="tab-dev">
 <div class="kpis">
 <div class="kpi"><div class="v">40</div><div class="l">스테이지 · 4챕터</div></div><div class="kpi"><div class="v">15</div><div class="l">아군 유닛 30G→300G</div></div>
 <div class="kpi"><div class="v">45</div><div class="l">유닛 공격 모션</div></div><div class="kpi"><div class="v">5</div><div class="l">왕자 랜덤 검술</div></div>
 <div class="kpi"><div class="v">12+4</div><div class="l">적 유닛 + 보스</div></div><div class="kpi"><div class="v">1 : 2</div><div class="l">Q 회복 골드 : HP</div></div></div>
 <h2>오늘 운영자 지시 현황</h2><div class="card">%(dirs)s</div>
 <h2>패치 노트 (접기 / 펼치기)</h2>%(patch)s
-<h2>사업 전략 · 유입 퍼널 · 유료화 (자체 분석)</h2><div class="card">%(strategy)s</div>
 <h2>Q 회복 · 골드 비율별 AI 봇 승률</h2>%(heal)s
 <h2>40스테이지 밸런스 시뮬레이션</h2><div class="card">%(sim)s</div>
 <div class="grid2"><div><h2>조작</h2><div class="card"><ul class="l">
 <li>W A S D / 방향키 — 이동</li><li>Space — 공격 (5종 랜덤 검술)</li><li>Q 누르는 동안 — 골드로 회복, 1골드 = HP 2 (공격 가능, 이동 불가)</li><li>1 ~ 0 / 카드 클릭 — 용병 소환</li><li>P · Esc — 일시정지, 다시 누르면 계속 (일시정지 중 R 재시작 · B 지도로), M — 음악</li><li>모바일 — 왼쪽 스틱, STRIKE · HEAL 버튼 (HEAL은 스틱 위에도 하나 더), 세로 화면이면 가로 전환 안내</li></ul></div></div>
 <div><h2>일일 아카이브</h2><div class="card"><ul class="l">%(arch)s</ul></div></div></div>
 <h2>스크린샷</h2><div class="shots">%(shots)s</div>
+</section>
+<section class="tab" id="tab-bench"><h2>유사 선행 게임 벤치마크</h2><div class="card">%(bench)s</div></section>
+<section class="tab" id="tab-biz"><h2>사업 전략 · 유입 퍼널 · 유료화 (자체 분석)</h2><div class="card">%(strategy)s</div></section>
 <div class="foot">자동 생성: tools/build_dashboard.py · %(now)s</div></div>
 <script>const h=new Date().getHours();document.getElementById('greet').textContent='운영자님, '+(h<6?'늦은 밤까지 수고 많으십니다.':h<12?'좋은 아침입니다.':h<18?'좋은 오후입니다.':'좋은 저녁입니다.');</script>
-</body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, strategy=strategy_html, sim=sim_html, heal=heal_html or '<p class="mut">기록 없음</p>',
+<script>document.body.classList.add('js');function tab(t){if(!document.getElementById('tab-'+t))t='dev';document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+t));document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));}
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=e=>{e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);tab(a.dataset.t);scrollTo(0,0);});tab(location.hash.slice(1));addEventListener('hashchange',()=>tab(location.hash.slice(1)));</script>
+</body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, strategy=strategy_html, bench=bench_html, sim=sim_html, heal=heal_html or '<p class="mut">기록 없음</p>',
                           arch=arch_html, shots=shots_html, stagelink=stage_link, now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))
 
 name = 'Dashboard_%s_(ver %s_%s).html' % (GAME, ver, today.strftime('%y.%m.%d'))

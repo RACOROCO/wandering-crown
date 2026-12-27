@@ -1,22 +1,13 @@
-<!-- 사업 전략 섹션 (tools/build_dashboard.py가 대시보드에 끼워 넣음). 2026-12-27 자체 분석 · 운영자 지시 4번 -->
+<!-- 대시보드 「사업 전략」 메뉴 원본. tools/build_dashboard.py가 Dashboard_*.html 안에 넣는다 (별도 페이지로 배포하지 않음). 2026-12-27 작성 -->
 <p class="mut">작성 2026-12-27 · 엔지니어 자체 분석 · 매출 · 다운로드 숫자는 공식 발표가 아니면 외부 추정치(출처 표기)입니다. 실행 전 운영자 승인이 필요한 제안입니다.</p>
 
 <details open><summary>① 결론 한 줄</summary><ul>
 <li><b>방랑의 왕자 = 「Stick War: Legacy」의 직접 조종 손맛 + 「냥코 대전쟁」의 소환 · 스테이지 지도 구조 + 「Kingdom Rush」의 공정한 품질형 BM.</b></li>
-<li>가장 가까운 사업 벤치마크는 <b>Stick War: Legacy</b>입니다. 무료 + 보상형 광고 + 소액 결제를 섞는 하이브리드 구조입니다.</li>
+<li>가장 가까운 사업 벤치마크는 <b>Stick War: Legacy</b>입니다 (유사도 84점, 근거는 「유사 게임 벤치마크」 메뉴). 무료 + 보상형 광고 + 소액 결제를 섞는 하이브리드 구조입니다.</li>
 <li>권장 순서: <b>웹 포털로 무료 유입 → 지표 검증 → PWA 그대로 스토어 등록 → 코스메틱 · 패스로 수익화</b>. 가챠와 조각 판매(능력치 판매)는 하지 않습니다.</li>
 </ul></details>
 
-<details open><summary>② 유사 출시 게임 비교</summary><div style="padding:0 14px 12px;overflow-x:auto"><table>
-<tr><th>게임</th><th>우리와 닮은 점</th><th>유입 · 유료화</th><th>규모 (출처)</th><th>가져올 점 / 피할 점</th></tr>
-<tr><td>Stick War: Legacy<br><small class="mut">Max Games</small></td><td>직접 조종 유닛 + 실시간 소환 라인 전투, 웹(Flash)에서 모바일로 이동</td><td>무료 · 광고 시청 젬 · 젬 / 스킨 / 상자 판매 · 광고 제거 $2.99</td><td>Google Play 1억+ 다운로드, 추정 월 매출 IAP 69% / 광고 31% (AppGoblin 추정)</td><td>✔ 광고 제거 1회 결제, 스킨<br>✘ 리뷰의 "P2W 느낌 · 비싼 스킨 · 광고" 불만</td></tr>
-<tr><td>냥코 대전쟁<br><small class="mut">PONOS</small></td><td>비용 바로 유닛 소환, 스테이지 지도 · 챕터 진행, 귀여운 실루엣 미술</td><td>무료 · 프리미엄 재화(고양이 캔) 가챠 · 기념일 대량 무료 지급 · 콜라보</td><td>누적 1.1억 다운로드 (2025.12 공식), 누적 매출 7억 달러+ · 일본 비중 68% (Sensor Tower 추정)</td><td>✔ 기념일 이벤트 · 무료 재화 이벤트로 복귀 유도<br>✘ 가챠는 우리 구조(유닛 15종 고정)와 맞지 않음</td></tr>
-<tr><td>Grow Castle<br><small class="mut">RAON GAMES (한국)</small></td><td>성 방어 + 끝없는 반복 성장</td><td>무료 · 광고 58% / IAP 42% 추정</td><td>설치 4천만+ (AppGoblin 추정)</td><td>✔ 반복 성장(=왕가의 유산)과 광고 2배 보상의 궁합<br>✘ 광고 비중이 높으면 객단가가 낮음</td></tr>
-<tr><td>Kingdom Rush<br><small class="mut">Ironhide</small></td><td>챕터형 디펜스, 고품질 단품 감성, 영웅 중심</td><td>유료 출시 → 2015년 무료 + 영웅 판매($0.99~6.99)로 전환</td><td>시리즈 장기 흥행 (공식 누적 수치 미확인)</td><td>✔ PC · 콘솔은 유료 단품 + 챕터 DLC가 자연스러움<br>✘ 전부 사려면 비싸다는 리뷰 불만</td></tr>
-<tr><td>Flash 시절 라인 전투 웹게임<br><small class="mut">본 게임의 영감</small></td><td>원작 계열의 장르 감성 (이름 · 그림 · 음악은 자체 제작)</td><td>포털 광고 수익</td><td>—</td><td>✔ 오늘날의 Poki · CrazyGames 웹 포털과 같은 유입 구조<br>✘ 홍보에서 원작 제목을 쓰지 않음 (IP 위험)</td></tr>
-</table></div></details>
-
-<details open><summary>③ 유입 구조 (단계별)</summary><div style="padding:0 14px 12px;overflow-x:auto"><table>
+<details open><summary>② 유입 구조 (단계별)</summary><div style="padding:0 14px 12px;overflow-x:auto"><table>
 <tr><th>단계</th><th>채널</th><th>이유</th><th>우리 준비 상태</th></tr>
 <tr><td>1. 무료 유입</td><td>웹 포털 (Poki · CrazyGames 등)</td><td>설치 없이 바로 플레이 · 광고비 0 · 포털이 트래픽을 줌. 수익은 광고 수익 쉐어(비율은 계약별, Poki는 독점 계약이 기본).</td><td class="ok">HTML5 단일 파일 그대로 가능 · 4개 언어 ✓<br><span class="warn">포털 SDK(광고 훅) 미연동</span></td></tr>
 <tr><td>2. 앱 전환</td><td>PWA → Google Play (웹 앱 포장) · 이후 iOS</td><td>포털에서 검증된 판을 스토어로. 스토어 검색 · 추천 유입.</td><td class="ok">PWA · 오프라인 실행 ✓<br><span class="warn">세이브 코드 / 클라우드 저장 없음 → 포털에서 앱으로 진행도를 옮길 수 없음</span></td></tr>
@@ -24,33 +15,33 @@
 <tr><td>4. 지역</td><td>일본 · 중화권 · 한국 동시 → 영어권</td><td>라인 디펜스 매출은 일본이 큼 (냥코 매출의 68%가 일본).</td><td class="ok">일 · 중 · 한 · 영 번역 ✓</td></tr>
 </table></div></details>
 
-<details open><summary>④ 사업 퍼널 — 단계별 장치와 빈칸</summary><div style="padding:0 14px 12px;overflow-x:auto"><table>
+<details open><summary>③ 사업 퍼널 — 단계별 장치와 빈칸</summary><div style="padding:0 14px 12px;overflow-x:auto"><table>
 <tr><th>퍼널 단계</th><th>지금 있는 장치</th><th>빈칸 (출시 전 필요)</th><th>측정 지표 (목표는 가설)</th></tr>
 <tr><td>노출 → 첫 플레이</td><td>타이틀 화면, 즉시 시작</td><td>포털 썸네일 · 15초 트레일러</td><td>클릭률</td></tr>
 <tr><td>첫 5분 (1~3스테이지)</td><td>튜토리얼, 조작법 10장</td><td>첫 실행 때 조작법 자동 안내 (미결 자가검진 항목)</td><td>3스테이지 도달률 70%+</td></tr>
 <tr><td>첫 보스 (10스테이지)</td><td>보스 체력바 · 썸네일, 별 3개 목표</td><td>—</td><td>D1 재방문 35%+</td></tr>
 <tr><td>엔딩 (이지 40)</td><td>엔딩 크레딧 · 보물 2종 · 하드 해금</td><td>—</td><td>이지 완주율</td></tr>
-<tr><td>장기 (하드 · 익스트림)</td><td>무기고 10단계, 왕가의 유산, 행운 상자, 운석우, 폭군의 왕자</td><td><b>매일 돌아올 이유가 없음</b> → ⑥ 데일리 장치</td><td>D7 12%+ · D30 4%+</td></tr>
-<tr><td>수익 전환</td><td>없음</td><td>보상형 광고 · 광고 제거 팩 · 코스메틱 · 패스 (⑤)</td><td>광고 시청률 · 결제 전환 2%+</td></tr>
+<tr><td>장기 (하드 · 익스트림)</td><td>무기고 10단계, 왕가의 유산, 행운 상자, 운석우, 폭군의 왕자</td><td><b>매일 돌아올 이유가 없음</b> → ⑤ 데일리 장치</td><td>D7 12%+ · D30 4%+</td></tr>
+<tr><td>수익 전환</td><td>없음</td><td>보상형 광고 · 광고 제거 팩 · 코스메틱 · 패스 (④)</td><td>광고 시청률 · 결제 전환 2%+</td></tr>
 </table></div></details>
 
-<details open><summary>⑤ 유료화 전략 (권장안 · 능력치는 팔지 않음)</summary><ul>
+<details open><summary>④ 유료화 전략 (권장안 · 능력치는 팔지 않음)</summary><ul>
 <li><b>보상형 광고 (본인이 고를 때만)</b>: 결과 화면 「조각 ×2」, 패배 직후 「왕자 즉시 부활 1회」, 데일리 상자 2배. 강제 전면 광고는 두지 않습니다 (Stick War 리뷰 불만의 교훈).</li>
 <li><b>광고 제거 · 후원자 팩 1회 결제 ($2.99~4.99)</b>: 광고 없이 보상형 효과 자동 적용 + 전용 왕자 스킨 1종. 벤치마크: Stick War 광고 제거 $2.99.</li>
 <li><b>코스메틱</b>: 왕자 갑주 · 망토 색, 해방 충격파 색, 용병 깃발 문장. 능력치 0 (태양왕의 갑주처럼 외형 중심).</li>
-<li><b>시즌 패스 (월 단위, 무료 트랙 + 유료 트랙)</b>: ⑥의 데일리 · 주간 미션과 연동. 보상은 코스메틱 위주.</li>
+<li><b>시즌 패스 (월 단위, 무료 트랙 + 유료 트랙)</b>: ⑤의 데일리 · 주간 미션과 연동. 보상은 코스메틱 위주.</li>
 <li><b>PC · 콘솔 (Steam 등)</b>: Kingdom Rush식 유료 단품 + 새 챕터 DLC.</li>
 <li><b>하지 않을 것</b>: 유닛 가챠, 왕실 조각 판매(무기고를 돈으로 올리는 P2W), 에너지 제한.</li>
 </ul></details>
 
-<details open><summary>⑥ 데일리 보상 · 재방문 장치 (설계안, 승인 대기)</summary><ul>
+<details open><summary>⑤ 데일리 보상 · 재방문 장치 (설계안, 승인 대기)</summary><ul>
 <li><b>오늘의 전장 (일일 도전)</b>: 날짜 시드로 모두에게 같은 스테이지 + 변이 1개 (예: 운석우 2배, 용병만, 왕자만, 행운 상자 3개). 하루 1회 클리어 시 명예 조각 +1 · 기록 비교. ← <b>가장 추천</b>: 조각 경제를 크게 흔들지 않고 매일 새 판을 줍니다.</li>
 <li><b>7일 출석 순환</b>: 1~6일째 다음 전투용 소모 축복 (시작 골드 +100, 첫 30초 공격 +10% 등), 7일째 코스메틱 조각. 조각 자체는 주지 않아 무기고 밸런스를 지킵니다.</li>
 <li><b>주간 변이 · 무한 모드</b>: 앞서 올린 재미 제안 5안 중 2안과 합쳐 운영.</li>
 <li><b>기념일 · 시즌 이벤트</b>: 냥코식 「기념일 무료 지급」 — 출시 100일 · 1주년 코스메틱.</li>
 </ul></details>
 
-<details open><summary>⑦ 출시 매력 포인트 (고객 유도 문구 후보)</summary><ul>
+<details open><summary>⑥ 출시 매력 포인트 (고객 유도 문구 후보)</summary><ul>
 <li><b>"왕자를 직접 몰고, 용병을 부르고, 전선을 밀어라"</b> — 조종 + 소환의 이중 조작은 라인 디펜스 중 드뭅니다.</li>
 <li><b>"매 판이 다르다"</b> — 행운 상자, 운석우, 폭군의 왕자 습격.</li>
 <li><b>"돈 없이 끝까지"</b> — 120별 × 3난이도, 능력치 판매 없음.</li>
@@ -58,7 +49,7 @@
 <li><b>"Flash 세대의 손맛"</b> — 30대 향수 타깃. 단, 원작 제목은 홍보에 쓰지 않습니다.</li>
 </ul></details>
 
-<details><summary>⑧ 출시 전 해야 할 일 (우선순위)</summary><ul>
+<details><summary>⑦ 출시 전 해야 할 일 (우선순위)</summary><ul>
 <li>1. 세이브 코드 내보내기 / 가져오기 (포털 → 앱 이동의 전제) — 미결리스트 기존 항목</li>
 <li>2. 첫 실행 조작법 자동 안내 — 미결리스트 자가검진 항목</li>
 <li>3. 오늘의 전장 (데일리) — 승인 후</li>
@@ -66,4 +57,3 @@
 <li>5. 스토어 아트 · 15초 트레일러 · 4개 언어 스토어 문구</li>
 </ul></details>
 
-<p class="mut" style="margin-top:8px">출처: <a href="https://appgoblin.info/apps/com.maxgames.stickwarlegacy">AppGoblin · Stick War: Legacy</a> · <a href="https://m-s-y.com/en/app/review/stick-war/">Stick War 리뷰</a> · <a href="https://www.animenewsnetwork.com/press-release/2025-12-26/the-battle-cats-celebrates-110-million-downloads-worldwide/.232521">냥코 1.1억 다운로드 (ANN)</a> · <a href="https://wnhub.io/news/finance/item-44495">냥코 매출 7억 달러 (WN Hub · Sensor Tower)</a> · <a href="https://appgoblin.info/apps/com.raongames.growcastle">AppGoblin · Grow Castle</a> · <a href="https://www.gamerefinery.com/episode-27-what-makes-a-successful-game-franchise-with-ironhide-games/">Ironhide 인터뷰 (GameRefinery)</a> · <a href="https://sdk.poki.com/deals">Poki 계약 형태</a> · <a href="https://docs.crazygames.com">CrazyGames 개발자 문서</a></p>

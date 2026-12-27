@@ -8,6 +8,7 @@ Operator asked for 4 things.
 - **Armory ranks 6–10 now sit on their own second row** under ranks 1–5 (red for Hard ranks, violet for Legacy), instead of trailing on the same line.
 - **Bot sims (Extreme, all upgrades 10, 4 runs per stage):** chapter IV wins 22/40 with no Legacy, 34/40 with Legacy 5, 37/40 with Legacy 10; rival and boss stages stay the hardest (stage 40: 2/4).
 - **Dashboard: new "business strategy" section** — comparison with released games (Stick War: Legacy, The Battle Cats, Grow Castle, Kingdom Rush), acquisition stages, funnel gaps, a no-pay-to-win monetization plan, daily-reward designs (awaiting approval) and launch selling points.
+- **One dashboard, three menus** (follow-up order): Development · Benchmark of similar games · Business strategy. The strategy page is no longer a separate file in `dashboard/`; its sources live in `tools/dashboard/` (`strategy.html`, `benchmarks.json`). The benchmark scores 6 released games against 5 weighted criteria (direct control 25, summon lane 25, progression 20, web→mobile route 15, fair BM 15): Stick War: Legacy 84, Kingdom Rush 72, The Battle Cats 64, Age of War 62, Royal Revolt 2 61, Grow Castle 39 — with an update log and a next-check date.
 - Sim flag `&lg=N` sets every Legacy rank; regression test grows to 41 checks.
 
 ## v0.5.0 — 2026-12-27 · EXTREME difficulty (new battlefields, rival Tyrant Prince, Meteor Rain), Bastion wall, heal stacks, field-events page, thicker boss bar, keyboard everywhere
