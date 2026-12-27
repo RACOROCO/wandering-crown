@@ -1,5 +1,15 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.6.0 — 2026-12-27 · Royal Legacy (4 new Extreme armory stats), two-row armory ranks, business strategy on the dashboard
+Operator asked for 4 things.
+
+- **Royal Legacy** — a new armory group for players who maxed every upgrade around Extreme stage 14. It opens with Extreme (clear Hard 40), has 10 ranks per stat at 3 shards each (120 shards in all), and counts **only in Extreme**:
+  Royal Strike (prince crit chance +2% per rank, 12% → 32%), Surge Might (Surge gauge fills 3% faster and its shockwave hits 8% harder per rank), Spoils of War (enemy gold +5% per rank), Battle Rhythm (mercenary attack speed +2.5% per rank). Violet pips and icons set it apart.
+- **Armory ranks 6–10 now sit on their own second row** under ranks 1–5 (red for Hard ranks, violet for Legacy), instead of trailing on the same line.
+- **Bot sims (Extreme, all upgrades 10, 4 runs per stage):** chapter IV wins 22/40 with no Legacy, 34/40 with Legacy 5, 37/40 with Legacy 10; rival and boss stages stay the hardest (stage 40: 2/4).
+- **Dashboard: new "business strategy" section** — comparison with released games (Stick War: Legacy, The Battle Cats, Grow Castle, Kingdom Rush), acquisition stages, funnel gaps, a no-pay-to-win monetization plan, daily-reward designs (awaiting approval) and launch selling points.
+- Sim flag `&lg=N` sets every Legacy rank; regression test grows to 41 checks.
+
 ## v0.5.0 — 2026-12-27 · EXTREME difficulty (new battlefields, rival Tyrant Prince, Meteor Rain), Bastion wall, heal stacks, field-events page, thicker boss bar, keyboard everywhere
 Operator asked for 9 things.
 

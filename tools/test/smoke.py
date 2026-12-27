@@ -1,6 +1,7 @@
 """Regression smoke test: python tools/test/smoke.py [outdir-tag]
 Desktop controls, pause keys, 4-language card/armory fit, BGM cycling, Hard mode + watchtower, special items,
 ending credits, dragon breath FX, phone landscape touch UI.
+v0.6.0: Royal Legacy (4 Extreme-only armory stats), armory ranks 6-10 on a second row.
 v0.5.0: surge 10 s, Hard Wyrm 1.5x, heal stacks, Bastion wall, field-events page, thick boss bar, keep-all line breaks, map keys, Extreme (all units, rival, meteors, 4 new fields).
 v0.4.0: name (no "crown" text left), 10-slide how-to-play, result Tab/R keys, Hard armory ranks 6-10, Lucky Caches + boon timers, healing aura. Screenshots go to <WC_OUT>/<tag>/. Exit code 1 on failure."""
 import sys, json
@@ -158,6 +159,17 @@ try:
     for st in (15, 25, 35):
         c.ev(f"startBattle({st}); G.tut=-1; G.banner=null"); c.wait(.4); c.shot(f'extreme_field_{st}.png')
     c.ev("SAVE.diff='easy'")
+    # ---- v0.6.0 ----
+    c.ev("SAVE.diff='extreme'; for(const k of ['fang','might','spoils','rhythm']) SAVE.up[k]=10; startBattle(6); G.tut=-1")
+    lx = c.ev("[G.up.fang,G.up.might,G.up.spoils,G.up.rhythm]")
+    c.ev("G.gold=99999; G.cds[1]=0; summon(UNITS[0])"); asx = c.ev("G.units.filter(u=>u.side===0).pop().as/UNITS[0].as")
+    c.ev("SAVE.diff='hard'; startBattle(6); G.tut=-1"); lh = c.ev("[G.up.fang,G.up.might,G.up.spoils,G.up.rhythm]")
+    check('Legacy ranks count only in Extreme (rhythm: attack interval /1.25)', lx == [10, 10, 10, 10] and lh == [0, 0, 0, 0] and abs(asx - 1 / 1.25) < .01, f"x {lx} h {lh} as {asx:.3f}")
+    c.ev("SAVE.diff='easy'; SAVE.up.blade=7; SAVE.up.fang=3; goArmory()"); c.wait(.3)
+    rows = c.ev("(()=>{const a=[...document.querySelectorAll('#armList .arm')]; const blade=a[0].querySelectorAll('.ap b'); const leg=document.querySelectorAll('#armList .arm.leg'); const r=b=>b.getBoundingClientRect(); return [blade.length, Math.round(r(blade[1]).top-r(blade[0]).top), Math.round(r(blade[1]).left-r(blade[0]).left), leg.length, leg[0]?leg[0].querySelector('button').disabled===false:false]})()")
+    c.shot('armory_legacy.png'); c.ev("document.querySelector('#armList').scrollTop=9999"); c.wait(.2); c.shot('armory_legacy_bottom.png')
+    check('armory: ranks 6-10 on a second row; 4 Legacy stats forgeable', rows[0] == 2 and rows[1] > 8 and rows[2] == 0 and rows[3] == 4 and rows[4], rows)
+    c.ev("for(const k of ['fang','might','spoils','rhythm']) SAVE.up[k]=0; SAVE.up.blade=5; SAVE.diff='easy'")
     # ending
     c.ev("goEnding(true)"); c.wait(2.5); c.shot('ending_roll.png')
     check('ending rolls', c.ev("MODE") == 'ending' and c.ev("document.getElementById('endRoll').children.length") > 8)

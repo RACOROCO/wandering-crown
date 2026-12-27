@@ -2,7 +2,7 @@
 'use strict';
 /* ================= save ================= */
 const SAVE_KEY='wcrown_save_v1';
-function defaultSave(){ return {v:1,unlocked:1,stars:{},best:{},up:{blade:0,vigor:0,mend:0,treasury:0,chest:0,drill:0,arms:0,mail:0,march:0},spent:0,honor:0,diff:'easy',hard:{unlocked:1,stars:{},best:{}},extreme:{unlocked:1,stars:{},best:{}},items:{},equip:{sunCrown:true,dawnBanner:true},bgm:0,music:true,sfx:true,mVol:.7,sVol:.75,gfx:'auto',lang:'en',ctrlA:1}; }
+function defaultSave(){ return {v:1,unlocked:1,stars:{},best:{},up:{blade:0,vigor:0,mend:0,treasury:0,chest:0,drill:0,arms:0,mail:0,march:0,fang:0,might:0,spoils:0,rhythm:0},spent:0,honor:0,diff:'easy',hard:{unlocked:1,stars:{},best:{}},extreme:{unlocked:1,stars:{},best:{}},items:{},equip:{sunCrown:true,dawnBanner:true},bgm:0,music:true,sfx:true,mVol:.7,sVol:.75,gfx:'auto',lang:'en',ctrlA:1}; }
 function loadSave(){ try{ const s=JSON.parse(localStorage.getItem(SAVE_KEY)); if(s&&s.v===1){ const d=defaultSave(); Object.assign(d,s); d.up=Object.assign(defaultSave().up,s.up||{}); d.hard=Object.assign({unlocked:1,stars:{},best:{}},s.hard||{}); d.extreme=Object.assign({unlocked:1,stars:{},best:{}},s.extreme||{}); d.equip=Object.assign(defaultSave().equip,s.equip||{}); if(!DIFFS[d.diff]) d.diff='easy'; return d; } }catch(e){} return defaultSave(); }
 let SAVE=loadSave();
 function persist(){ if(SIM) return; try{ localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE)); }catch(e){} }
@@ -18,7 +18,7 @@ function stageTitle(s,dk){ if(dk==='extreme'){ const b=BOSSES[s]; return b?tx(b.
 const ARM_E=5, ARM_H=10;
 function armCap(){ return hardOpen()?ARM_H:ARM_E; }
 function armCost(lv){ return lv<ARM_E?lv+1:3; }
-function upEff(dk){ const o={}; for(const k in SAVE.up){ const v=SAVE.up[k]||0; o[k]=dk!=='easy'?v:Math.min(ARM_E,v); } return o; }
+function upEff(dk){ const o={}; for(const k in SAVE.up){ const v=SAVE.up[k]||0; o[k]=LEG_K.has(k)?(dk==='extreme'?v:0):(dk!=='easy'?v:Math.min(ARM_E,v)); } return o; }   // v0.6.0 Legacy counts only in Extreme
 function drillMul(lv){ return 1-.08*Math.min(lv,ARM_E)-.04*Math.max(0,lv-ARM_E); }   // ranks 6–10: −4% each (−60% at 10)
 function itemOn(k){ return SIM?Q.get('items')==='1':!!(SAVE.items[k]&&SAVE.equip[k]); }
 function shards(){ return totalStars()+(SAVE.honor||0)-SAVE.spent; }   // stars + honor shards (v0.1.9) - spent
@@ -111,7 +111,8 @@ function makeUnit(def,side,x,y){
  let hpM=e&&!tags(def).includes('boss')?si.hpM:1, dmM=e&&!tags(def).includes('boss')?si.dmgM:1, spM=1;
  if(e){ hpM*=G.hm; dmM*=G.dm; }
  if(!e){ const up=G.up, rl=1+RALLY_STEP*(G.rally||0); hpM=(1+.06*(up.mail||0))*rl; dmM=(1+.06*(up.arms||0))*rl; spM=1+.05*(up.march||0); }   // Barracks + War Banner
- return {id:uidN++,def,side,dir:side?-1:1,x,y,hp:def.hp*hpM,mhp:def.hp*hpM,ar:def.ar,dmg:def.dmg*dmM,as:def.as,rng:def.rng,spd:def.spd*UNIT_SPD*spM,
+ const asM=e?1:1/(1+.025*(G.up.rhythm||0));   // v0.6.0 Legacy: Battle Rhythm
+ return {id:uidN++,def,side,dir:side?-1:1,x,y,hp:def.hp*hpM,mhp:def.hp*hpM,ar:def.ar,dmg:def.dmg*dmM,as:def.as*asM,rng:def.rng,spd:def.spd*UNIT_SPD*spM,
   cd:rnd(0,.4),anim:null,walkPh:rnd(0,6),moving:false,stun:0,kbv:0,flash:0,dead:false,deadT:0,rad:unitRad(def),dist:0,
   boss:tags(def).includes('boss'),healer:def.mv.some(m=>m.hit==='heal'),healR:Math.max(0,...def.mv.filter(m=>m.hit==='heal').map(m=>m.r*.96)),lastMv:-1,fly:tags(def).includes('fly')};
 }
@@ -344,7 +345,7 @@ function surge(){
  if(!G||G.over||MODE!=='battle'||G.paused) return false; const P=G.prince;
  if(P.dead||G.surge<100){ if(!SIM) SFX.deny(); return false; }
  G.surge=0; G.surgeT=SURGE_T; G.surges++; P.inv=Math.max(P.inv,1); P.stun=0;
- for(const f of foesInEllipse(P,P.x,P.y,230,false)){ const src={dir:Math.sign(f.x-P.x)||1,def:P.def,isPrince:1}; damage(src,f,P.dmg*4*(f.boss?.5:1),{kb:60,stun:1,col:'#ffe27a'}); }
+ for(const f of foesInEllipse(P,P.x,P.y,230,false)){ const src={dir:Math.sign(f.x-P.x)||1,def:P.def,isPrince:1}; damage(src,f,P.dmg*4*(f.boss?.5:1)*(1+.08*(G.up.might||0)),{kb:60,stun:1,col:'#ffe27a'}); }
  if(!SIM){ addFx({type:'ring',x:P.x,y:P.y,r:230,col:'#ffe27a',dur:.7}); addFx({type:'ring',x:P.x,y:P.y,r:160,col:'#fff6c8',dur:.5}); addFx({type:'pillar',x:P.x,y:P.y,dur:1,col:'#ffe27a'});
   for(let i=0;i<50;i++) addPart(P.x+rnd(-30,30),P.y,rnd(10,90),rnd(-260,260),rnd(-80,80),rnd(60,260),1,i%2?'#ffe27a':'#fff6c8',3,'ember');
   for(const u of G.units) if(u.side===0&&!u.dead) addFx({type:'pillar',x:u.x,y:u.y,dur:.45,col:'#ffe27a'});
@@ -390,9 +391,9 @@ function kill(f,src){
  if(f.isPrince){ f.dead=true; f.reviveT=8; G.falls++; if(!SIM){ setBanner(L('princeFalls'),L('riseAgain'),2.5); G.shake=10; } return; }
  f.dead=true; f.deadT=0; f.anim=null;
  if(f.side===1){
-  const bounty=f.boss?300:(f.rival?250:Math.round(f.def.cost*.35*(f.elite?3:1)));
+  const bounty=Math.round((f.boss?300:(f.rival?250:f.def.cost*.35*(f.elite?3:1)))*(1+.05*(G.up.spoils||0)));   // v0.6.0 Legacy: Spoils of War
   if(f.rival&&!SIM){ setBanner(L('rivalDown'),L('rivalDownSub'),2.6); G.shake=16; SFX.horn(); }
-  G.surge=Math.min(100,G.surge+(f.boss?50:f.rival?40:(2+f.def.cost/30)*(src&&src.isPrince?1.5:1)+(f.elite?20:0))*(itemOn('sunCrown')?1.15:1));
+  G.surge=Math.min(100,G.surge+(f.boss?50:f.rival?40:(2+f.def.cost/30)*(src&&src.isPrince?1.5:1)+(f.elite?20:0))*(itemOn('sunCrown')?1.15:1)*(1+.03*(G.up.might||0)));
   G.gold+=bounty; G.kills++;
   if(!SIM){ addText(f.x,f.y-hgt(f.def)-20,'+'+bounty,'#f0c860',14); if(src&&src.isPrince) SFX.coin(); }
   if(f.boss&&!SIM){ G.shake=22; setBanner(L('victoryOver',tx(f.def.name)),L('hostWavers'),3); for(let i=0;i<60;i++) addPart(f.x+rnd(-40,40),f.y,rnd(10,120),rnd(-200,200),rnd(-60,60),rnd(50,260),1.4,'#ffcf80',3,'ember'); }
@@ -619,7 +620,7 @@ function swingHit(d){
   const inX = d.both ? Math.abs(e.x-P.x)<=d.reach+e.rad : (dx>=-12&&dx<=d.reach+e.rad);
   if(!inX) continue;
   if(Math.abs(e.y-P.y)>d.depth+e.rad*.35+(e.fly?14:0)) continue;
-  const crit=G.buffs.crit>0||Math.random()<.12;
+  const crit=G.buffs.crit>0||Math.random()<.12+.02*(G.up.fang||0);   // v0.6.0 Legacy: Royal Strike
   damage(P,e,P.dmg*d.m,{kb:d.kb,stun:d.stun,crit,col:d.col}); n++;
  }
  if(!SIM){
@@ -1155,6 +1156,10 @@ const ARM_ICONS={
  mail:'<path d="M24 4l17 6v13c0 10-7 16.5-17 21C14 39.5 7 33 7 23V10z" fill="#3e5c72" stroke="#dfeef6" stroke-width="1.8"/><path d="M24 9l12 4.5v9.5c0 7.5-5 12.5-12 16-7-3.5-12-8.5-12-16v-9.5z" fill="#557a92"/><path d="M15 18l9 5 9-5M15 25l9 5 9-5" stroke="#f6d878" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="24" cy="34" r="2" fill="#f6d878"/>',
  sunCrown:'<circle cx="24" cy="26" r="18" fill="#ffe27a" opacity=".2"/><path d="M24 3v4M8 11l3 3M40 11l-3 3" stroke="#ffe27a" stroke-width="2.2" stroke-linecap="round"/><path d="M12 18l6-3h12l6 3 4 8-5 2-1 14H14l-1-14-5-2z" fill="#f6d878" stroke="#b88820" stroke-width="1.6" stroke-linejoin="round"/><path d="M18 15q6 6 12 0" fill="none" stroke="#b88820" stroke-width="1.6"/><path d="M24 21v19M17 27h14M17 34h14" stroke="#c89a3a" stroke-width="1.5"/><circle cx="24" cy="25" r="2.6" fill="#d8402a"/>',
  dawnBanner:'<path d="M12 44V5" stroke="#8a5a2a" stroke-width="3" stroke-linecap="round"/><path d="M13 7h24l-5 8 5 8H13z" fill="#7fe3ff" stroke="#dfeef6" stroke-width="1.4" stroke-linejoin="round"/><circle cx="24" cy="15" r="4.5" fill="#ffe27a"/><path d="M24 7.5v2M24 20.5v2M17 15h2M29 15h2" stroke="#ffe27a" stroke-width="1.6"/><path d="M4 44h40" stroke="#e8c77a" stroke-width="2"/><path d="M30 38c3-6 9-6 12 0" stroke="#ffb840" stroke-width="2" fill="none"/>',
+ fang:'<circle cx="24" cy="24" r="19" fill="#ffd34a" opacity=".14"/><path d="M38 6l4 4-21 23-5-5z" fill="#e6eef4" stroke="#b9a0ff" stroke-width="1.3"/><path d="M14 26l8 8-3 3-8-8z" fill="#c9a0ff"/><path d="M12 36l-5 5" stroke="#e8c77a" stroke-width="3.4" stroke-linecap="round"/><path d="M30 30l3 8 3-6 6 1-5-5 4-6-7 2-3-6-1 7z" fill="#ffd34a" stroke="#fff6c8" stroke-width=".8"/>',
+ might:'<circle cx="24" cy="24" r="19" fill="none" stroke="#ffe27a" stroke-width="1.6" opacity=".55"/><circle cx="24" cy="24" r="13" fill="none" stroke="#c9a0ff" stroke-width="2" stroke-dasharray="4 3"/><path d="M27 6L15 26h8l-4 16 14-22h-8z" fill="#ffe27a" stroke="#fff6c8" stroke-width="1.1" stroke-linejoin="round"/>',
+ spoils:'<path d="M14 18c-6 4-8 10-8 15 0 7 7 11 18 11s18-4 18-11c0-5-2-11-8-15z" fill="#7a4a8a" stroke="#c9a0ff" stroke-width="1.6"/><path d="M15 18h18l-4-7H19z" fill="#5a3466" stroke="#c9a0ff" stroke-width="1.4"/><path d="M17 11c3-3 11-3 14 0" stroke="#e8c77a" stroke-width="2" fill="none"/><circle cx="24" cy="31" r="7" fill="#f6d878" stroke="#b88820" stroke-width="1.4"/><path d="M24 27v8M21.5 29.5h5" stroke="#8a5a10" stroke-width="1.6"/><circle cx="38" cy="10" r="4" fill="#f6d878" stroke="#b88820"/><circle cx="9" cy="12" r="3" fill="#f6d878" stroke="#b88820"/>',
+ rhythm:'<path d="M10 40L32 12" stroke="#e6eef4" stroke-width="3.4" stroke-linecap="round"/><path d="M30 10l6-2-2 6z" fill="#e6eef4"/><path d="M8 34l8 8" stroke="#e8c77a" stroke-width="3" stroke-linecap="round"/><path d="M28 30c4 0 6 3 6 6M30 24c7 0 11 5 11 12M32 18c10 0 15 8 15 18" stroke="#c9a0ff" stroke-width="2" fill="none" stroke-linecap="round"/>',
  march:'<path d="M19 7h11v20l10 4c3.5 1.4 4 6.5 1 8.5H17z" fill="#8a5a2a" stroke="#e8c77a" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 40h25" stroke="#e8c77a" stroke-width="3" stroke-linecap="round"/><path d="M19 13h11" stroke="#e8c77a" stroke-width="1.6"/><path d="M3 17h11M1 25h13M5 33h9" stroke="#7fe3ff" stroke-width="2.4" stroke-linecap="round"/><path d="M31 9c5-2 9 0 11 4-4-1-7 0-11 3z" fill="#fff6c8" opacity=".85"/>'
 };
 /* ================= v0.4.0 how to play: 10 slides ================= */
@@ -1205,18 +1210,27 @@ function buildArmory(){
  list.forEach(u=>{ const lv=SAVE.up[u.k], cap=armCap(), cost=armCost(lv); const d=document.createElement('div'); d.className='arm';
   if(lv>=cap) d.classList.add('maxed');
   const e5=Math.min(lv,ARM_E), h5=Math.max(0,lv-ARM_E);
-  const pips=`${'◆'.repeat(e5)}<i>${'◇'.repeat(ARM_E-e5)}</i>`+(hardOpen()?`<b class="hp">${'◆'.repeat(h5)}<i>${'◇'.repeat(ARM_H-ARM_E-h5)}</i></b>`:'');
+  const pips=`<b class="p1">${'◆'.repeat(e5)}<i>${'◇'.repeat(ARM_E-e5)}</i></b>`+(hardOpen()?`<b class="hp">${'◆'.repeat(h5)}<i>${'◇'.repeat(ARM_H-ARM_E-h5)}</i></b>`:'');   // v0.6.0: ranks 6–10 on a second row
   d.innerHTML=`<div class="ic"><svg viewBox="0 0 48 48">${ARM_ICONS[u.k]||''}</svg></div><div class="an">${tx(u.name)}</div><div class="ad">${tx(u.desc)}</div><div class="ap">${pips}</div>`;
   const b=document.createElement('button'); b.className='btn sm'+(lv>=ARM_E?' hardF':''); b.textContent=lv>=cap?L(cap<ARM_H?'masteredE':'mastered'):L('forge',cost,cost>1?'s':''); b.disabled=lv>=cap||shards()<cost;
   if(lv>=ARM_E&&lv<cap) b.title=L('armHardRank');
   b.onclick=()=>{ if(lv<armCap()&&shards()>=cost){ SAVE.up[u.k]++; SAVE.spent+=cost; persist(); SFX.coin(); buildArmory(); } };
   d.appendChild(b); box.appendChild(d); }); });
+ // v0.6.0 Royal Legacy (opens with Extreme, counts only in Extreme): 10 ranks shown as two rows of 5
+ head(L('armLegacy'),L(extremeOpen()?'armLegacySub':'armLegacyLock'));
+ LEGACY.forEach(u=>{ const lv=SAVE.up[u.k]||0, open=extremeOpen(), cost=3; const d=document.createElement('div'); d.className='arm leg'+(lv>=ARM_H?' maxed':'');
+  const a=Math.min(lv,5), c=Math.max(0,lv-5);
+  const pips=`<b class="lp">${'◆'.repeat(a)}<i>${'◇'.repeat(5-a)}</i></b><b class="lp">${'◆'.repeat(c)}<i>${'◇'.repeat(5-c)}</i></b>`;
+  d.innerHTML=`<div class="ic"><svg viewBox="0 0 48 48">${ARM_ICONS[u.k]||''}</svg></div><div class="an">${tx(u.name)}</div><div class="ad">${tx(u.desc)}</div><div class="ap">${pips}</div>`;
+  const b=document.createElement('button'); b.className='btn sm legF'; b.textContent=!open?'🔒':lv>=ARM_H?L('mastered'):L('forge',cost,'s'); b.disabled=!open||lv>=ARM_H||shards()<cost;
+  b.onclick=()=>{ if(extremeOpen()&&(SAVE.up[u.k]||0)<ARM_H&&shards()>=cost){ SAVE.up[u.k]=(SAVE.up[u.k]||0)+1; SAVE.spent+=cost; persist(); SFX.coin(); buildArmory(); } };
+  d.appendChild(b); box.appendChild(d); });
  head(L('armItems'),L('armItemsSub'));
  ITEMS.forEach(it=>{ const own=!!SAVE.items[it.k], on=own&&SAVE.equip[it.k]; const d=document.createElement('div'); d.className='arm item'+(on?' maxed':'');
   d.innerHTML=`<div class="ic"><svg viewBox="0 0 48 48">${ARM_ICONS[it.k]}</svg></div><div class="an">${tx(it.name)}</div><div class="ad">${tx(it.desc)}</div><div class="ap" style="letter-spacing:0;font-size:13px">${own?'':L('itemLocked')}</div>`;
   const b=document.createElement('button'); b.className='btn sm'; b.textContent=own?L(on?'equipOn':'equipOff'):'🔒'; b.disabled=!own;
   b.onclick=()=>{ SAVE.equip[it.k]=!SAVE.equip[it.k]; persist(); SFX.click(); buildArmory(); }; d.appendChild(b); box.appendChild(d); });
- $('armShards').textContent=shards(); $('armHonor').textContent=L('armHonor',SAVE.honor||0)+'  ·  '+L(hardOpen()?'armCapH':'armCapE');
+ $('armShards').textContent=shards(); $('armHonor').textContent=L('armHonor',SAVE.honor||0)+'  ·  '+L(hardOpen()?'armCapH':'armCapE')+(extremeOpen()?'  ·  '+L('armCapX'):'');
 }
 /* ================= ending credits (v0.2.1) ================= */
 let endTimer=null;
@@ -1370,7 +1384,7 @@ function wire(){
 /* ================= simulation harness ================= */
 function runSim(){
  const from=+(Q.get('from')||1), to=+(Q.get('to')||40), reps=+(Q.get('reps')||1), upl=+(Q.get('up')||0);
- const ubl=+(Q.get('ub')||0); for(const k in SAVE.up) SAVE.up[k]=upl; for(const b of BARRACKS) SAVE.up[b.k]=ubl;
+ const ubl=+(Q.get('ub')||0); for(const k in SAVE.up) SAVE.up[k]=upl; for(const b of BARRACKS) SAVE.up[b.k]=ubl; const lgl=+(Q.get('lg')||0); for(const l of LEGACY) SAVE.up[l.k]=lgl;   // v0.6.0 ?lg= Legacy rank
  const out=[]; let s=from, r=0; const pre=$('simOut'); pre.style.display='block';
  window.SIMDONE=false; window.SIMRES=out;
  function one(){

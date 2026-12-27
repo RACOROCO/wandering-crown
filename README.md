@@ -26,7 +26,7 @@
 - **엔딩 · 보물**: 40스테이지 클리어 시 엔딩 크레딧과 보물 2종(태양왕의 갑주 · 여명의 군기) 해금
 - **배경음**: 4곡 중 선택 (방랑자의 황야 · 잿불의 발라드 · 강철 선봉 · 달빛 오아시스, 모두 자체 제작 절차 생성 음악)
 - **예비 병력**: 클리어율 20%마다 스테이지 허용 범위보다 저렴한 유닛 1칸 추가 (최대 5칸)
-- **성장**: 별 3개 평가 + 명예 조각 → 왕실 조각 → 왕실 무기고에서 왕자 강화 6종 · 용병 막사 3종 (이지 5단계, 하드 10단계), 유닛 정보(Units)
+- **성장**: 별 3개 평가 + 명예 조각 → 왕실 조각 → 왕실 무기고에서 왕자 강화 6종 · 용병 막사 3종 (이지 5단계, 하드 10단계) · 왕가의 유산 4종 (익스트림 전용 10단계), 유닛 정보(Units)
 - **언어**: 타이틀 화면에서 English · 中文 · 日本語 · 한국어 선택 (기본은 궁서체 영어)
 - **분위기**: 고독한 황야 풍 BGM (실시간 합성 — 외부 음원 없음)
 
@@ -57,6 +57,6 @@
 - 패치 이력: [CHANGELOG.md](CHANGELOG.md)
 - 개발 대시보드: https://racoroco.github.io/wandering-crown/dashboard/ (갱신: `python tools/build_dashboard.py`)
 - 순수 HTML5 + Canvas + Web Audio, 외부 라이브러리 없음
-- 시험: `tools/test/smoke.py`(회귀 39항목) · `tools/test/bgm.py` · `tools/test/sim.py` (Chrome + Python `websocket-client`)
+- 시험: `tools/test/smoke.py`(회귀 41항목) · `tools/test/bgm.py` · `tools/test/sim.py` (Chrome + Python `websocket-client`)
 
 > 「전쟁의 왕자 2」(플래시)의 장르·조작 감각에서 영감을 받은 오리지널 게임입니다. 이름·유닛·그림·음악·스테이지는 모두 새로 만들었습니다.

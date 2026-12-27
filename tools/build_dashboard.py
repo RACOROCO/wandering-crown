@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """WANDERING PRINCE dev dashboard builder.
-Reads js/data.js (GAME_VER), CHANGELOG.md, dashboard/sim_latest.json, dashboard/archive/*.md, dashboard/shots/*
+Reads js/data.js (GAME_VER), CHANGELOG.md, dashboard/strategy.html, dashboard/sim_latest.json, dashboard/archive/*.md, dashboard/shots/*
 Writes dashboard/Dashboard_방랑의 왕자_(ver X_yy.mm.dd).html and an identical dashboard/index.html
 (older Dashboard_*.html files of this game are removed; archive/ snapshots are untouched)."""
 import datetime, glob, html, io, json, os, re
@@ -21,6 +21,10 @@ for i, blk in enumerate(re.split(r'\n## ', '\n' + cl)[1:]):
     li = ''.join('<li>%s</li>' % re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', re.sub(r'`(.+?)`', r'<code>\1</code>', E(x))) for x in items)
     blocks.append('<details%s><summary>%s</summary><ul>%s</ul></details>' % (' open' if i == 0 else '', E(head), li))
 patch_html = '\n'.join(blocks)
+
+# ---- business strategy (hand-written fragment, v0.6.0) ----
+stp = os.path.join(D, 'strategy.html')
+strategy_html = re.sub(r'^<!--.*?-->\s*', '', io.open(stp, encoding='utf-8').read(), flags=re.S) if os.path.exists(stp) else '<p class="mut">없음</p>'
 
 # ---- sim grid ----
 sim_html = '<p class="mut">시뮬레이션 결과 없음</p>'
@@ -123,6 +127,7 @@ ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227
 <div class="kpi"><div class="v">12+4</div><div class="l">적 유닛 + 보스</div></div><div class="kpi"><div class="v">1 : 2</div><div class="l">Q 회복 골드 : HP</div></div></div>
 <h2>오늘 운영자 지시 현황</h2><div class="card">%(dirs)s</div>
 <h2>패치 노트 (접기 / 펼치기)</h2>%(patch)s
+<h2>사업 전략 · 유입 퍼널 · 유료화 (자체 분석)</h2><div class="card">%(strategy)s</div>
 <h2>Q 회복 · 골드 비율별 AI 봇 승률</h2>%(heal)s
 <h2>40스테이지 밸런스 시뮬레이션</h2><div class="card">%(sim)s</div>
 <div class="grid2"><div><h2>조작</h2><div class="card"><ul class="l">
@@ -131,7 +136,7 @@ ul.l{list-style:none}ul.l li{padding:5px 0;border-bottom:1px dashed rgba(127,227
 <h2>스크린샷</h2><div class="shots">%(shots)s</div>
 <div class="foot">자동 생성: tools/build_dashboard.py · %(now)s</div></div>
 <script>const h=new Date().getHours();document.getElementById('greet').textContent='운영자님, '+(h<6?'늦은 밤까지 수고 많으십니다.':h<12?'좋은 아침입니다.':h<18?'좋은 오후입니다.':'좋은 저녁입니다.');</script>
-</body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, sim=sim_html, heal=heal_html or '<p class="mut">기록 없음</p>',
+</body></html>''' % dict(ver=E(ver), date=today.isoformat(), dirs=dirs_html or '<p class="mut">아카이브 없음</p>', patch=patch_html, strategy=strategy_html, sim=sim_html, heal=heal_html or '<p class="mut">기록 없음</p>',
                           arch=arch_html, shots=shots_html, stagelink=stage_link, now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M'))
 
 name = 'Dashboard_%s_(ver %s_%s).html' % (GAME, ver, today.strftime('%y.%m.%d'))

@@ -151,6 +151,10 @@ const UI = {
  rallyMax:['MAX','已满','最大','최대'],
  armPrince:['The Prince','王子','王子','왕자'],
  armPrinceSub:['sword, life and treasury','剑、生命与国库','剣・命・宝物庫','검 · 체력 · 국고'],
+ armLegacy:['Royal Legacy','王室遗产','王家の遺産','왕가의 유산'],
+ armLegacySub:['opened by Extreme · counts only in Extreme · 10 ranks, 3 shards each','极限模式开放 · 仅在极限模式生效 · 10 级，每级 3 碎片','エクストリームで開放 · エクストリームでのみ有効 · 10段階・各欠片3','익스트림 개방 · 익스트림에서만 적용 · 10단계, 단계당 조각 3개'],
+ armLegacyLock:['clear Hard stage 40 to open','通关困难第 40 关后开放','ハードのステージ40クリアで開放','하드 40스테이지 클리어 시 개방'],
+ armCapX:['Violet Legacy ranks count only in Extreme','紫色遗产等级仅在极限模式生效','紫の遺産段階はエクストリームでのみ有効','보라색 유산 단계는 익스트림에서만 적용'],
  armBarracks:['Mercenary Barracks','佣兵营房','傭兵の兵舎','용병 막사'],
  armBarracksSub:['every mercenary you summon','对所有召唤的佣兵生效','召喚する全傭兵に効果','소환하는 모든 용병에게 적용'],
  armHonor:['Honor shards earned: {0}  ·  +1 for holding out 45 s in a defeat, or for winning again one of your 5 newest stages that already has 3 stars','已获荣誉碎片：{0}  ·  失败时坚持 45 秒，或再次通关最新 5 关中已获 3 星的关卡，各 +1','名誉の欠片：{0}  ·  敗北でも45秒耐える、または最新5ステージの★3済みステージに再び勝つと +1','명예 조각 획득: {0}  ·  패배해도 45초 버티거나, 최근 5개 스테이지 중 별 3개인 곳을 다시 이기면 +1'],
@@ -377,6 +381,10 @@ const TRC = {
  'Steel Arms':['精钢兵器','鋼の武具','강철 무기'],'Mercenary attack +6% per rank':['每级佣兵攻击 +6%','ランクごとに傭兵の攻撃 +6%','등급마다 용병 공격력 +6%'],
  'Tempered Mail':['淬火铠甲','鍛えた鎧','담금질 갑옷'],'Mercenary HP +6% per rank':['每级佣兵生命 +6%','ランクごとに傭兵のHP +6%','등급마다 용병 체력 +6%'],
  'Forced March':['强行军','強行軍','강행군'],'Mercenary move speed +5% per rank':['每级佣兵移速 +5%','ランクごとに傭兵の移動速度 +5%','등급마다 용병 이동 속도 +5%'],
+ 'Royal Strike':['王者一击','王の一撃','왕자의 일격'],'Prince critical chance +2% per rank':['每级王子暴击率 +2%','ランクごとに王子の会心率 +2%','등급마다 왕자 치명타 확률 +2%'],
+ 'Surge Might':['解放之威','解放の威光','해방의 위엄'],'Prince Surge fills 3% faster and strikes 8% harder per rank':['每级王子解放充能 +3%，冲击波伤害 +8%','ランクごとに王子解放のチャージ +3%・衝撃波 +8%','등급마다 왕자 해방 충전 +3%, 충격파 피해 +8%'],
+ 'Spoils of War':['战利品','戦利品','전리품'],'Gold from defeated enemies +5% per rank':['每级击败敌人获得金币 +5%','ランクごとに撃破ゴールド +5%','등급마다 적 처치 골드 +5%'],
+ 'Battle Rhythm':['战斗节奏','戦いのリズム','전투의 박자'],'Mercenary attack speed +2.5% per rank':['每级佣兵攻速 +2.5%','ランクごとに傭兵の攻撃速度 +2.5%','등급마다 용병 공격 속도 +2.5%'],
  'Muster Drill':['集结操练','招集訓練','소집 훈련'],'Summon cooldown -8% per rank (ranks 6–10: -4%)':['每级召唤冷却 -8%（6–10 级：-4%）','ランクごとに召喚クールダウン -8%（6〜10段階：-4%）','등급마다 소환 대기시간 -8% (6~10단계: -4%)'],
 };
 
