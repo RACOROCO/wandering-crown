@@ -216,7 +216,7 @@ body:not(.touch) .optCtrl{display:none}
 #armory .armTop .sub{font-size:17px}#armShards{font-size:24px;text-shadow:0 0 10px rgba(246,216,120,.6)}
 #armHonor div{line-height:1.35}.mu{display:inline-block}
 /* v0.7.0 skill bar (Extreme) */
-#skBar{position:absolute;right:calc(14px + var(--sr,0px));bottom:124px;z-index:12;display:none;gap:8px;pointer-events:auto}
+#skBar{position:absolute;right:calc(14px + var(--sr,0px));top:146px;z-index:12;display:none;gap:8px;pointer-events:auto}
 #skBar .sk{position:relative;width:66px;height:66px;border-radius:12px;cursor:pointer;touch-action:none;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 12px var(--c);transition:transform .08s}
 #skBar .sk img{width:100%;height:100%;display:block;border-radius:12px}
 #skBar .sk .cdv{position:absolute;inset:0;border-radius:12px;background:conic-gradient(rgba(0,0,0,.72) calc(var(--p,0)*1%),transparent 0);pointer-events:none}
@@ -227,7 +227,7 @@ body:not(.touch) .optCtrl{display:none}
 #skBar .sk.ready{animation:skR 1.6s ease-in-out infinite alternate}
 #skBar .sk.fl{transform:scale(1.14);box-shadow:0 0 0 2px #fff,0 0 26px var(--c)}
 @keyframes skR{from{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 8px var(--c)}to{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 22px var(--c)}}
-body.touch #skBar{right:calc(186px + var(--sr,0px));bottom:300px;gap:10px}body.touch #skBar .sk{width:86px;height:86px}body.touch #skBar .sk kbd{display:none}
+body.touch #skBar{right:calc(14px + var(--sr,0px));top:146px;gap:10px}body.touch #skBar .sk{width:92px;height:92px}body.touch #skBar .sk kbd{display:none}
 /* v0.7.0 "new skill learned" */
 #skLearn{position:absolute;left:50%;top:150px;z-index:40;transform:translate(-50%,-20px) scale(.9);opacity:0;pointer-events:none;width:520px;padding:14px 20px 16px;text-align:center;font-family:var(--F);background:linear-gradient(#f4e6c4,#e2cc98);color:#3a2410;border:3px solid #b8892e;border-radius:10px;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 40px rgba(255,214,120,.6);transition:all .35s cubic-bezier(.2,1.4,.4,1)}
 #skLearn.on{opacity:1;transform:translate(-50%,0) scale(1)}
@@ -387,6 +387,7 @@ body.touch #skBar{right:calc(186px + var(--sr,0px));bottom:300px;gap:10px}body.t
 <script src="js/i18n.js"></script>
 <script src="js/art.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/skart.js"></script>
 <script src="js/skills.js"></script>
 <script src="js/game.js"></script>
 </body>

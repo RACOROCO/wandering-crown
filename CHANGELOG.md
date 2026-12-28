@@ -1,5 +1,18 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.7.1 — 2026-12-28 · Art-book skill icons, stronger skill effects, skill bar moved to the top right
+Operator asked for 2 things after comparing the in-game skills with the GPT art book.
+
+- **Skill icons are now the art-book icons.** The four icons (Z · X · C · V) are cut straight from the operator's skill art book and used on the skill bar, the "new skill" popup and the stats panel. The key letter is shown by the game, so the art book's letter badge was painted out.
+- **Stronger skill effects (drawn once, reused every frame).** 14 big effect pictures are drawn when an Extreme battle starts, with real glow (blur bloom), and reused every frame, so the effects can be larger without slowing the game:
+  - **Z** — thick golden crescent blades (about 1.5× bigger) with a white-hot edge, energy streaks and trailing sparks; slower flight (960 px/s) so they stay on screen longer; a golden star burst on every hit.
+  - **X** — a long blue lance of light from start to end, blue energy wrapped around the prince while dashing, afterimages, and a crystal shard burst at the end.
+  - **C** — a large royal magic circle on the ground (two layers turning in opposite directions, runes, a hexagram and a crown emblem), a tall pillar of violet light and a big floating crown with back-light rays.
+  - **V** — large flame wings with separate feathers, a fire explosion on landing, a burning ring of fire, and a phoenix rising from the blast.
+  - When a skill is cast, the battlefield behind the units dims for a moment (longer for C and V) so the skill stands out; C and V also flash the screen and V adds a short hit-stop on landing.
+- **Skill bar moved to the top right**, under the Pause button, so it never covers the battlefield or the units. It stays clear of the boss bar on every screen width. Phone slots are a little bigger (50 px).
+- Regression test grows to 49 checks (art-book icons, bar position, effect pictures).
+
 ## v0.7.0 — 2026-12-28 · Prince skills Z X C V (Extreme), Today's Boon, prince stats (S), reinforcement caches, heal while moving
 Operator asked for 7 things.
 

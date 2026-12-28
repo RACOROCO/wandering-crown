@@ -43,7 +43,7 @@
 | E — 군기(골드로 모든 용병 체력·공격 +8%, 최대 3단계) | 왕자 체력 아래 군기 버튼 |
 | F — 왕자 해방(처치로 게이지 충전 → 충격파 + 아군 10초간 공격·이동 속도 +30%, 남은 시간 왼쪽 위 표시) | 공격 버튼 위 해방 버튼 |
 | Shift+1~5 — 11~15번째 카드 소환 (익스트림) | 카드 탭 |
-| Z X C V — 왕자 스킬 (익스트림 · 장마다 1개씩 열림: 왕자의 일격 · 돌진 · 왕실의 축복 · 불사조의 날개) | 오른쪽 아래 스킬 버튼 |
+| Z X C V — 왕자 스킬 (익스트림 · 장마다 1개씩 열림: 왕자의 일격 · 돌진 · 왕실의 축복 · 불사조의 날개) | 오른쪽 위(일시정지 아래) 스킬 버튼 |
 | S — 왕자 능력치 (전투 중에는 P → S) · 타이틀 D — 오늘의 특전 (오늘 날짜 YYMMDD 입력 → 20분 버프) | 버튼 터치 |
 | 지도: 방향키 스테이지 선택 · Enter 출전 · 1/2/3 난이도 · Q 무기고 · U 유닛 · E 엔딩 | 버튼 터치 |
 | 타이틀: H 조작법 · I 전장 이벤트(행운 상자 · 운석우 확률과 효과) · Q 무기고 · U 유닛 · B 배경음 | 버튼 터치 |
@@ -59,6 +59,6 @@
 - 패치 이력: [CHANGELOG.md](CHANGELOG.md)
 - 개발 대시보드: https://racoroco.github.io/wandering-crown/dashboard/ (갱신: `python tools/build_dashboard.py`)
 - 순수 HTML5 + Canvas + Web Audio, 외부 라이브러리 없음
-- 시험: `tools/test/smoke.py`(회귀 48항목) · `tools/test/bgm.py` · `tools/test/sim.py` (Chrome + Python `websocket-client`)
+- 시험: `tools/test/smoke.py`(회귀 49항목) · `tools/test/bgm.py` · `tools/test/sim.py` (Chrome + Python `websocket-client`)
 
 > 「전쟁의 왕자 2」(플래시)의 장르·조작 감각에서 영감을 받은 오리지널 게임입니다. 이름·유닛·그림·음악·스테이지는 모두 새로 만들었습니다.

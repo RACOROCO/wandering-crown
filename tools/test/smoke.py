@@ -1,6 +1,7 @@
 """Regression smoke test: python tools/test/smoke.py [outdir-tag]
 Desktop controls, pause keys, 4-language card/armory fit, BGM cycling, Hard mode + watchtower, special items,
 ending credits, dragon breath FX, phone landscape touch UI.
+v0.7.1: art-book skill icons, skill bar top-right, baked skill FX.
 v0.7.0: Extreme skills Z/X/C/V, heal while walking, daily boon, reinforcement caches, prince stats (S), sticky armory header, rain.
 v0.6.0: Royal Legacy (4 Extreme-only armory stats), armory ranks 6-10 on a second row.
 v0.5.0: surge 10 s, Hard Wyrm 1.5x, heal stacks, Bastion wall, field-events page, thick boss bar, keep-all line breaks, map keys, Extreme (all units, rival, meteors, 4 new fields).
@@ -185,6 +186,10 @@ try:
     check('skills: none in Hard; Extreme 5 = Z only (notice once), 35 = all four', hk[0] is False and hk[2] == 'none' and u5 == [True, False, 1], f"hard {hk} s5 {u5}")
     check('skills Z/X/C/V: crescents hit, dash moves untouchable, blessing stuns, phoenix leaps', z[0] >= 6 and z[1] > 4 and xb[0] and xb[1] == 0 and x2 > x1 + 200 and cc[0] and cc[1] >= 3 and lift > 40 and vv[1] == 0 and vv[2], f"Z {z} X {xb} {x1:.0f}->{x2:.0f} C {cc} V lift {lift:.0f} {vv}")
     c.ev("G.paused=false"); c.wait(.1); c.shot('skills_bar.png')
+    # ---- v0.7.1: art-book icons, top-right skill bar, baked effect sprites ----
+    hb = c.ev("(()=>{const b=$('skBar').getBoundingClientRect(), p=$('pauseBtn').getBoundingClientRect(), k=innerWidth/VW; return [b.left,b.top,b.right,b.bottom,p.bottom,p.right,k,[...$('skBar').querySelectorAll('img')].filter(i=>i.src.startsWith('data:image/webp')).length,Object.keys(SKB).filter(x=>x!=='ms').length]})()")
+    bossR = (c.ev("(VW-BASE_VW)/2") + 870) * hb[6]
+    check('v0.7.1 skill bar: art-book icons, top-right under Pause, clear of the boss bar; 14 baked FX sprites', hb[7] == 4 and hb[1] >= hb[4] and abs(hb[2] - hb[5]) < 4 and hb[3] < 260 * hb[6] and hb[0] > bossR and hb[8] >= 14, [round(v) for v in hb[:7]] + hb[7:] + [round(bossR)])
     # reinforcement cache
     c.ev("const P=G.prince; P.x=500; const n0=G.units.filter(u=>u.side===0&&u.def.id===15).length; window._n0=n0; window.BOXFX_FORCE='a15'; G.boxes.push({x:P.x,y:P.y,t:0,life:26})")
     c.wait(.2); al = c.ev("[G.units.filter(u=>u.side===0&&u.def.id===15).map(u=>Math.round(u.x)), G.prince.x|0]"); c.ev("window.BOXFX_FORCE=null")

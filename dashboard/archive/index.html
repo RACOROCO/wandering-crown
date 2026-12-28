@@ -8,7 +8,7 @@ h2{font-size:18px;color:#fff;border-bottom:1px solid rgba(127,227,255,.25);paddi
 ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monospace;color:#9fe8ff;background:rgba(127,227,255,.1);padding:0 4px;border-radius:4px}
 .q{border-left:3px solid #7fe3ff;padding:4px 10px;background:rgba(127,227,255,.07);border-radius:0 8px 8px 0}
 .st{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-right:4px}.st.ok{background:#1f8f5a;color:#fff}.st.on{background:#2f8fd8;color:#fff}.st.no{background:#b3261e;color:#fff}</style></head><body><div class="wrap"><header><h1>방랑의 왕관 · 일일 개발 아카이브</h1><p>날짜별 운영자 지시 · 배포 버전 · 커밋 · 결정 필요 · 다음 할 일 (최신순 4일)</p></header><nav><a href="#d2026-12-28">2026-12-28</a><a href="#d2026-12-26">2026-12-26</a><a href="#d2026-12-16">2026-12-16</a><a href="#d2026-12-15">2026-12-15</a></nav><article id="d2026-12-28"><h2>2026-12-28 · 방랑의 왕관 일일 아카이브</h2>
-<p class="q">v0.7.0 — 익스트림 왕자 스킬 Z·X·C·V, 오늘의 특전(YYMMDD 20분 버프), 능력치 창(S), 원군 상자, 회복 중 이동, 천둥 절벽 비, 무기고 틀고정</p>
+<p class="q">v0.7.0 — 익스트림 왕자 스킬 Z·X·C·V, 오늘의 특전, 능력치 창(S), 원군 상자, 회복 중 이동, 천둥 절벽 비, 무기고 틀고정 · v0.7.1 — 아트북 스킬 아이콘, 스킬 이펙트 강화, 스킬 바 우상단</p>
 <h3>운영자 지시</h3>
 <ul>
 <li><b>DIR-01</b> <span class="st ok">완료</span> 익스트림 천둥절벽 비 — 빗줄기 방향과 내리는 방향 불일치 수정
@@ -39,8 +39,27 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <ul>
 <li>보고: 일격 150%×3(관통 5) 8초 · 돌진 120%+120% 무적 8초 · 축복 기절 1.5초+공격 +50% 18초 · 불사조 200%×3 24초. 첫 개방 시 팝업</li>
 </ul></li>
+<li><b>DIR-08</b> <span class="st ok">완료</span> [2차] GPT 아트북 대비 게임 스킬 디자인이 열위한 사유 분석
+<ul>
+<li>보고: 원인: 실시간 도형 그리기의 한계(빛 번짐·크기·지속 시간) + 시각 검수 소홀, 대시보드 Z·X·C 스크린샷이 이펙트 종료 후 촬영됨. 개선 순서 4단계 제안</li>
+</ul></li>
+<li><b>DIR-09</b> <span class="st ok">완료</span> [2차] GPT 이미지 요청 프롬프트 상세 작성
+<ul>
+<li>보고: 왕자 스킬 디자인/GPT_이펙트_요청_프롬프트.md — 공통 규칙 + 17장(A 14 · B 3), 파일명·크기·투명 배경 규칙 포함 (로컬·드라이브 전용)</li>
+</ul></li>
+<li><b>DIR-10</b> <span class="st ok">완료</span> [2차] 아트북 아이콘 적용 + 코드 이펙트 강화, 스킬 아이콘 우상단 배치
+<ul>
+<li>보고: 아트북에서 아이콘 4개 추출(키 배지 제거) 적용, 이펙트 그림 14종을 빛 번짐과 함께 미리 그려 재사용, 발동 시 배경 어둡게·화면 번쩍임, 스킬 바를 일시정지 아래 우상단으로 이동 (v0.7.1)</li>
+</ul></li>
 </ul>
 <h3>오늘 배포한 버전</h3>
+<h4>v0.7.1 — 2026-12-28 · Art-book skill icons, stronger skill effects, skill bar moved to the top right</h4>
+<ul>
+<li><b>Skill icons are now the art-book icons.</b> The four icons (Z · X · C · V) are cut straight from the operator&#x27;s skill art book and used on the skill bar, the &quot;new skill&quot; popup and the stats panel. The key letter is shown by the game, so the art book&#x27;s letter badge was painted out.</li>
+<li><b>Stronger skill effects (drawn once, reused every frame).</b> 14 big effect pictures are drawn when an Extreme battle starts, with real glow (blur bloom), and reused every frame, so the effects can be larger without slowing the game:</li>
+<li><b>Skill bar moved to the top right</b>, under the Pause button, so it never covers the battlefield or the units. It stays clear of the boss bar on every screen width. Phone slots are a little bigger (50 px).</li>
+<li>Regression test grows to 49 checks (art-book icons, bar position, effect pictures).</li>
+</ul>
 <h4>v0.7.0 — 2026-12-28 · Prince skills Z X C V (Extreme), Today&#x27;s Boon, prince stats (S), reinforcement caches, heal while moving</h4>
 <ul>
 <li><b>Prince skills (Extreme only).</b> One more skill opens with each chapter: stages 1–10 Z · 11–20 Z X · 21–30 Z X C · 31–40 all four. A gold popup &quot;A new skill learned!&quot; shows the first time each one opens. Effects follow the skill design folder (MD spec + art book); the numbers are tuned to this game, where the prince&#x27;s basic hit is 100%:</li>
@@ -53,12 +72,19 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li>The Legacy stat &quot;Royal Strike&quot; is renamed <b>Keen Eye</b> so it doesn&#x27;t share a name with skill Z.</li>
 <li>Sim flags <code>&amp;sk=0</code> (no skills) and <code>&amp;daily=atk|def</code>; regression test grows to 48 checks.</li>
 </ul>
+<h3>커밋 (1건)</h3>
+<ul>
+<li>12:39 <code>2ac0140</code> v0.7.0: prince skills Z X C V (Extreme), Today&#x27;s Boon, prince stats (S), reinforcement caches, heal while moving</li>
+</ul>
 <h3>확인한 것</h3>
 <ul>
 <li>회귀 smoke 48/48 통과</li>
 <li>익스트림 봇 시뮬: 스킬 끔 61/80 · 다운 186 · 114초 → 켬 75/80 · 다운 22 · 84초</li>
 <li>폰 가로 844×390 스킬 버튼 배치 확인</li>
 <li>로드 오류 0건</li>
+<li>v0.7.1 회귀 49/49 통과 (아이콘 4개 · 우상단 위치 · 보스 체력바 비간섭 · 이펙트 그림 14종)</li>
+<li>이펙트 렌더 부담 평소 대비 약 3%</li>
+<li>PC 1280·1920, 폰 844×390에서 스킬 바 배치 확인</li>
 </ul>
 <h3>남은 문제</h3>
 <ul>
@@ -71,12 +97,13 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 </ul>
 <h3>다음 할 일</h3>
 <ul>
-<li>폰 스킬 버튼 부채꼴 배치</li>
+<li>GPT 이미지(A 14장)를 받으면 assets/skills/로 교체</li>
+<li>폰 스킬 버튼 배치 피드백 반영</li>
 <li>2027-01-03 벤치마크 재점검</li>
 </ul>
 <h3>그날 대시보드 스냅숏</h3>
 <ul>
-<li><code>snapshots/2026-12-28_Dashboard_방랑의 왕자_(ver 0.7.0_26.12.28).html</code></li>
+<li><code>snapshots/2026-12-28_Dashboard_방랑의 왕자_(ver 0.7.1_26.12.28).html</code></li>
 </ul></article><article id="d2026-12-26"><h2>2026-12-26 · 방랑의 왕관 일일 아카이브</h2>
 <p class="q">33~40스테이지 실플레이 피드백 3차를 v0.1.9 → v0.2.0 → v0.3.0으로 반영 (후반 완화·막사·군기, 예비 용병·해방·정예, 엔딩·하드·보물·신규 BGM 3곡)</p>
 <h3>운영자 지시</h3>
