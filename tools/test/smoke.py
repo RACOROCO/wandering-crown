@@ -1,6 +1,7 @@
 """Regression smoke test: python tools/test/smoke.py [outdir-tag]
 Desktop controls, pause keys, 4-language card/armory fit, BGM cycling, Hard mode + watchtower, special items,
 ending credits, dragon breath FX, phone landscape touch UI.
+v0.7.0: Extreme skills Z/X/C/V, heal while walking, daily boon, reinforcement caches, prince stats (S), sticky armory header, rain.
 v0.6.0: Royal Legacy (4 Extreme-only armory stats), armory ranks 6-10 on a second row.
 v0.5.0: surge 10 s, Hard Wyrm 1.5x, heal stacks, Bastion wall, field-events page, thick boss bar, keep-all line breaks, map keys, Extreme (all units, rival, meteors, 4 new fields).
 v0.4.0: name (no "crown" text left), 10-slide how-to-play, result Tab/R keys, Hard armory ranks 6-10, Lucky Caches + boon timers, healing aura. Screenshots go to <WC_OUT>/<tag>/. Exit code 1 on failure."""
@@ -170,6 +171,40 @@ try:
     c.shot('armory_legacy.png'); c.ev("document.querySelector('#armList').scrollTop=9999"); c.wait(.2); c.shot('armory_legacy_bottom.png')
     check('armory: ranks 6-10 on a second row; 4 Legacy stats forgeable', rows[0] == 2 and rows[1] > 8 and rows[2] == 0 and rows[3] == 4 and rows[4], rows)
     c.ev("for(const k of ['fang','might','spoils','rhythm']) SAVE.up[k]=0; SAVE.up.blade=5; SAVE.diff='easy'")
+    # ---- v0.7.0 ----
+    c.ev("SAVE.diff='easy'; startBattle(8); G.tut=-1; G.gold=999"); x0 = c.ev("G.prince.x"); key(c, 'KeyQ'); key(c, 'KeyD'); c.wait(.6); key(c, 'KeyD', False); key(c, 'KeyQ', False)
+    hm = c.ev("[G.prince.x, G.healG>0||G.prince.hp>=G.prince.mhp]")
+    check('heal (Q) and walk at the same time', hm[0] > x0 + 50, f"{x0:.0f} -> {hm[0]:.0f}")
+    c.ev("SAVE.hard.stars['40']=3; SAVE.diff='hard'; startBattle(35); G.tut=-1"); hk = c.ev("[skOn(), skCount(35), getComputedStyle($('skBar')).display]")
+    c.ev("SAVE.diff='extreme'; SAVE.skSeen=0; startBattle(5); G.tut=-1"); u5 = c.ev("[skUnlocked(0),skUnlocked(1),SAVE.skSeen]"); c.wait(.4); c.shot('skill_learn.png')
+    c.ev("startBattle(35); G.tut=-1; G.banner=null; G.rivalAt=-1; G.omenAt=[]; G.boxAt=[]; G.prince.x=420; G.prince.y=490; for(let i=0;i<6;i++){ const u=spawnEnemy(ENEMIES[3+i%4],560+i*40,450+(i*37)%100); u.spd=0; u.hp=u.mhp=1e6; }")
+    tap(c, 'KeyZ'); c.wait(.7); z = c.ev("[G.sk.hits, G.sk.cd[0]]")
+    x1 = c.ev("G.prince.x"); tap(c, 'KeyX'); c.wait(.06); xb = c.ev("[skBusy(), damage({dir:-1,def:{tags:[]},side:1},G.prince,100,{})]"); c.wait(.4); x2 = c.ev("G.prince.x")
+    c.ev("G.prince.x=600; G.prince.y=490; G.enemies.forEach((e,i)=>{ e.x=640+i*25; e.y=470+(i%3)*20; e.kbv=0; e.stun=0; })"); tap(c, 'KeyC'); c.wait(.15); cc = c.ev("[G.sk.bless>7, G.enemies.filter(e=>e.stun>1).length]")
+    tap(c, 'KeyV'); c.wait(.45); lift = c.ev("G.prince.lift"); c.wait(.9); vv = c.ev("[G.sk.hits, G.prince.lift||0, G.sk.cd[3]>15]")
+    check('skills: none in Hard; Extreme 5 = Z only (notice once), 35 = all four', hk[0] is False and hk[2] == 'none' and u5 == [True, False, 1], f"hard {hk} s5 {u5}")
+    check('skills Z/X/C/V: crescents hit, dash moves untouchable, blessing stuns, phoenix leaps', z[0] >= 6 and z[1] > 4 and xb[0] and xb[1] == 0 and x2 > x1 + 200 and cc[0] and cc[1] >= 3 and lift > 40 and vv[1] == 0 and vv[2], f"Z {z} X {xb} {x1:.0f}->{x2:.0f} C {cc} V lift {lift:.0f} {vv}")
+    c.ev("G.paused=false"); c.wait(.1); c.shot('skills_bar.png')
+    # reinforcement cache
+    c.ev("const P=G.prince; P.x=500; const n0=G.units.filter(u=>u.side===0&&u.def.id===15).length; window._n0=n0; window.BOXFX_FORCE='a15'; G.boxes.push({x:P.x,y:P.y,t:0,life:26})")
+    c.wait(.2); al = c.ev("[G.units.filter(u=>u.side===0&&u.def.id===15).map(u=>Math.round(u.x)), G.prince.x|0]"); c.ev("window.BOXFX_FORCE=null")
+    check('reinforcement cache: 2 Aurelian Dragons appear at the prince', len(al[0]) == 2 and all(abs(x - al[1]) < 120 for x in al[0]), al)
+    # daily boon
+    c.ev("SAVE.daily=null; goTitle()"); tap(c, 'KeyD'); c.wait(.2)
+    d1 = c.ev("JSON.stringify(dailyClaim('000000','atk'))"); d2 = c.ev("dailyClaim(ymd(),'def').ok"); d3 = c.ev("dailyClaim(ymd(),'def').ok"); c.ev("buildDaily()"); c.wait(.2); c.shot('daily.png')
+    c.ev("closeDaily(); SAVE.diff='easy'; startBattle(3); G.tut=-1"); dm = c.ev("(()=>{const e=G.prince; e.hp=e.mhp=1e6; let a=0; for(let i=0;i<80;i++) a+=damage({dir:-1,def:{tags:[]},side:1},e,100,{}); return Math.round(a/80)})()")
+    check('daily boon: wrong date refused, today accepted once, allies take -15% for 20 min', 'false' in d1 and d2 and not d3 and 60 < dm < 72 and c.ev("SAVE.daily.until-Date.now()>19*60e3"), f"{d1} {d2} {d3} dmg {dm}")
+    c.ev("SAVE.daily=null")
+    # stats panel (S)
+    c.ev("goTitle()"); tap(c, 'KeyS'); c.wait(.2); st1 = c.ev("STATS_OPEN&&$('statsBody').querySelectorAll('.stT tr').length"); c.shot('stats_title.png'); tap(c, 'KeyS'); st2 = c.ev("STATS_OPEN")
+    c.ev("SAVE.diff='extreme'; startBattle(25); G.tut=-1"); tap(c, 'KeyS'); st3 = c.ev("STATS_OPEN"); tap(c, 'KeyP'); tap(c, 'KeyS'); c.wait(.2); st4 = c.ev("[STATS_OPEN, $('statsBody').querySelectorAll('.stSk .off').length]"); c.shot('stats_battle.png'); tap(c, 'Escape'); c.ev("togglePause(false)")
+    check('prince stats: S on title (7 rows), not while fighting, opens when paused', st1 == 7 and st2 is False and st3 is False and st4 == [True, 1], f"{st1} {st2} {st3} {st4}")
+    # armory: sticky header + meaning units
+    c.ev("SAVE.diff='easy'; goArmory()"); c.wait(.2); c.ev("document.querySelector('#armory .panel').scrollTop=9999"); c.wait(.2)
+    ar = c.ev("(()=>{const p=document.querySelector('#armory .panel').getBoundingClientRect(), s=$('armShards').getBoundingClientRect(); return [s.top>=p.top-1&&s.bottom<=p.bottom, document.querySelectorAll('#armList .ad .mu').length, $('armHonor').children.length]})()"); c.shot('armory_sticky.png')
+    check('armory: shard count stays visible when scrolled; text breaks by meaning unit', ar[0] and ar[1] > 20 and ar[2] >= 2, ar)
+    # Thunder Crag rain
+    c.ev("SAVE.diff='extreme'; startBattle(24); G.tut=-1; G.banner=null"); c.wait(.5); c.shot('rain_thunder.png'); c.ev("SAVE.diff='easy'")
     # ending
     c.ev("goEnding(true)"); c.wait(2.5); c.shot('ending_roll.png')
     check('ending rolls', c.ev("MODE") == 'ending' and c.ev("document.getElementById('endRoll').children.length") > 8)

@@ -210,6 +210,44 @@ body:not(.touch) .optCtrl{display:none}
 @keyframes rotp{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:flex}}
 #simOut{position:absolute;left:10px;top:10px;right:10px;bottom:10px;overflow:auto;background:rgba(0,0,0,.85);color:#bfe;font:13px monospace;white-space:pre;display:none;z-index:99;padding:10px}
+
+/* v0.7.0 armory: header stays on screen while the list scrolls; descriptions break by meaning unit */
+#armory .armTop{position:sticky;top:-12px;z-index:3;margin:-12px -30px 4px;padding:12px 30px 8px;background:linear-gradient(#2a1f15,#22180f 85%,rgba(34,24,15,.0));border-bottom:1px solid rgba(232,199,122,.25)}
+#armory .armTop .sub{font-size:17px}#armShards{font-size:24px;text-shadow:0 0 10px rgba(246,216,120,.6)}
+#armHonor div{line-height:1.35}.mu{display:inline-block}
+/* v0.7.0 skill bar (Extreme) */
+#skBar{position:absolute;right:calc(14px + var(--sr,0px));bottom:124px;z-index:12;display:none;gap:8px;pointer-events:auto}
+#skBar .sk{position:relative;width:66px;height:66px;border-radius:12px;cursor:pointer;touch-action:none;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 12px var(--c);transition:transform .08s}
+#skBar .sk img{width:100%;height:100%;display:block;border-radius:12px}
+#skBar .sk .cdv{position:absolute;inset:0;border-radius:12px;background:conic-gradient(rgba(0,0,0,.72) calc(var(--p,0)*1%),transparent 0);pointer-events:none}
+#skBar .sk .cdn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 24px var(--F);color:#fff;text-shadow:0 2px 3px #000;pointer-events:none}
+#skBar .sk kbd{position:absolute;left:-6px;top:-8px;margin:0;font-size:13px;padding:1px 6px;background:#120a06;border:1px solid var(--c);color:#fff}
+#skBar .sk .lk{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:12px;color:#d8c8a8;pointer-events:none}
+#skBar .sk.lock{filter:grayscale(1) brightness(.45);box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+#skBar .sk.ready{animation:skR 1.6s ease-in-out infinite alternate}
+#skBar .sk.fl{transform:scale(1.14);box-shadow:0 0 0 2px #fff,0 0 26px var(--c)}
+@keyframes skR{from{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 8px var(--c)}to{box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 22px var(--c)}}
+body.touch #skBar{right:calc(186px + var(--sr,0px));bottom:300px;gap:10px}body.touch #skBar .sk{width:86px;height:86px}body.touch #skBar .sk kbd{display:none}
+/* v0.7.0 "new skill learned" */
+#skLearn{position:absolute;left:50%;top:150px;z-index:40;transform:translate(-50%,-20px) scale(.9);opacity:0;pointer-events:none;width:520px;padding:14px 20px 16px;text-align:center;font-family:var(--F);background:linear-gradient(#f4e6c4,#e2cc98);color:#3a2410;border:3px solid #b8892e;border-radius:10px;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 40px rgba(255,214,120,.6);transition:all .35s cubic-bezier(.2,1.4,.4,1)}
+#skLearn.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#skLearn .crownT{position:absolute;left:50%;top:-30px;transform:translateX(-50%);font-size:34px;color:#f6c84a;text-shadow:0 0 10px #fff3}
+#skLearn h4{margin:0 0 8px;font-size:24px}#skLearn .row1{display:flex;gap:14px;align-items:center;text-align:left}#skLearn img{width:78px;height:78px;border-radius:12px;box-shadow:0 0 14px rgba(0,0,0,.4)}
+#skLearn b{font-size:24px;display:block;text-shadow:0 1px 0 #0006}#skLearn small{font-size:15px;display:block}#skLearn em{font-style:normal;font-size:14px;color:#7a5018}
+/* v0.7.0 overlays: prince stats (S), daily boon (D) */
+.ov{position:absolute;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}.ov.on{display:flex}
+#statsOv .panel{width:720px;max-height:700px;overflow-y:auto}#statsOv h3{margin:0 0 4px;text-align:center}
+.ctx{text-align:center;color:#cbb88f;font-size:15px;margin-bottom:6px}
+.stT{width:100%;border-collapse:collapse;font-size:17px}.stT th{text-align:left;color:#e8c77a;font-weight:normal;padding:4px 6px;width:150px}.stT td{color:#fff3d8;padding:4px 6px;white-space:nowrap}.stT td.n{color:#b8a888;font-size:13.5px;white-space:normal}.stT tr+tr{border-top:1px solid rgba(232,199,122,.15)}.stT .up{color:#9aff8a}
+#statsOv h5{margin:10px 0 4px;color:#7fe3ff;font-size:16px;font-weight:normal}#statsOv p{margin:0;font-size:15px;color:#f1e3c2}
+.stSk{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stSk>div{display:grid;grid-template-columns:52px 1fr;gap:0 8px;align-items:center;background:rgba(0,0,0,.25);border:1px solid rgba(232,199,122,.2);border-radius:6px;padding:5px}.stSk img{grid-row:1/4;width:52px;height:52px}.stSk b{font-size:15px;font-weight:normal}.stSk small{font-size:12px;color:#d8c8a8;line-height:1.25}.stSk em{font-style:normal;font-size:12px;color:#9fd8ff}.stSk .off{opacity:.45;filter:grayscale(.8)}
+#dailyOv .panel{width:560px;text-align:center}#dailyOv h3{margin:0 0 6px}#dailyBody p{font-size:16px;color:#f1e3c2;margin:4px 0}#dailyBody .ex{color:#cbb88f;font-size:14px}#dailyBody .note{font-size:13.5px;color:#b8a888;margin-top:8px}
+#dailyBody .pick{margin:10px 0}#dailyBody .pick .btn.on{border-color:#7fe3ff;color:#dffaff;box-shadow:0 0 12px rgba(127,227,255,.5)}
+#dailyBody .inRow{display:flex;gap:8px;justify-content:center;align-items:center}#dailyIn{width:170px;font:26px var(--F);text-align:center;letter-spacing:4px;padding:6px;background:#120a06;color:#f6d878;border:2px solid #b8892e;border-radius:6px}
+#dailyMsg{min-height:22px;margin-top:6px;font-size:15px;color:#ffd27a}#dailyState{font-size:15px;color:#9aff8a;min-height:20px}
+#tDaily.glow{border-color:#7fe3ff;color:#dffaff;animation:dGlow 1.4s ease-in-out infinite alternate}@keyframes dGlow{from{box-shadow:0 0 4px rgba(127,227,255,.3)}to{box-shadow:0 0 16px rgba(127,227,255,.8)}}
+.ixAlly{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:14px}.ixAlly div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(232,199,122,.15);padding:2px 0}.ixAlly b{color:#ffd36a;font-weight:normal}.ixAlly span{color:#f6d878}
+.ixC td{color:#f1e3c2}.ixC td b{color:#f6d878;font-weight:normal}.ixC th{width:34%}
 </style>
 </head>
 <body>
@@ -224,7 +262,7 @@ body:not(.touch) .optCtrl{display:none}
   <h2 data-i="h2">The Last Heir's Odyssey</h2>
   <div class="tag" data-i="tag">"Where the prince wanders, the kingdom endures."</div>
   <button class="btn gold" id="tBegin" data-i="begin">Begin the Journey</button>
-  <div class="row"><button class="btn sm gold2" id="tHowto"><span data-i="howto">How to Play</span><kbd>H</kbd></button><button class="btn sm" id="tInfo"><span data-i="info">Field Events</span><kbd>I</kbd></button><button class="btn sm" id="tArmory"><span data-i="armory">Royal Armory</span><kbd>Q</kbd></button><button class="btn sm" id="tCodex"><span data-i="units">Units</span><kbd>U</kbd></button></div>
+  <div class="row"><button class="btn sm gold2" id="tHowto"><span data-i="howto">How to Play</span><kbd>H</kbd></button><button class="btn sm" id="tInfo"><span data-i="info">Field Events</span><kbd>I</kbd></button><button class="btn sm" id="tArmory"><span data-i="armory">Royal Armory</span><kbd>Q</kbd></button><button class="btn sm" id="tCodex"><span data-i="units">Units</span><kbd>U</kbd></button><button class="btn sm" id="tStats"><span data-i="stats">Prince Stats</span><kbd>S</kbd></button><button class="btn sm daily" id="tDaily"><span data-i="daily">Daily Boon</span><kbd>D</kbd></button></div>
   <div class="row"><button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optBgm">BGM</button><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button></div>
   <button class="btn sm" id="tInstall" style="display:none" data-i="install">⤓ Install App</button>
   <div id="iosHint" style="display:none;font-size:15px;color:#f1e3c2;margin-top:6px" data-i="iosHint">To install on iPhone: Share ▸ Add to Home Screen</div>
@@ -241,7 +279,7 @@ body:not(.touch) .optCtrl{display:none}
    <div id="mapGrid"></div>
    <div class="mapfoot">
     <div class="info"><span data-i="stars">Stars</span> <b id="mapStars">0</b> &nbsp;·&nbsp; <span data-i="shards">Royal Shards</span> <b id="mapShards">0</b></div>
-    <div><button class="btn sm" id="mArmory"><span data-i="armory">Royal Armory</span><kbd>Q</kbd></button><button class="btn sm" id="mCodex"><span data-i="units">Units</span><kbd>U</kbd></button><button class="btn sm gold2" id="mEnding"><span data-i="endBtn">Ending</span><kbd>E</kbd></button><button class="btn sm back" id="mBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
+    <div><button class="btn sm" id="mArmory"><span data-i="armory">Royal Armory</span><kbd>Q</kbd></button><button class="btn sm" id="mCodex"><span data-i="units">Units</span><kbd>U</kbd></button><button class="btn sm" id="mStats"><span data-i="stats">Prince Stats</span><kbd>S</kbd></button><button class="btn sm gold2" id="mEnding"><span data-i="endBtn">Ending</span><kbd>E</kbd></button><button class="btn sm back" id="mBack"><span data-i="title">Title</span><kbd>Esc</kbd></button></div>
    </div>
   </div>
  </div>
@@ -299,9 +337,11 @@ body:not(.touch) .optCtrl{display:none}
 
  <div id="armory" class="scr">
   <div class="panel">
+   <div class="armTop">
    <h3 data-i="armH">THE ROYAL ARMORY</h3>
    <div class="sub"><span data-i="armSub">Every star earned on the road becomes a Royal Shard. Shards: </span><b id="armShards" style="color:#f6d878;font-weight:normal">0</b></div>
    <div id="armHonor"></div>
+   </div>
    <div id="armList"></div>
    <div style="text-align:center"><button class="btn back" id="aBack"><span data-i="road">The Road</span><kbd>Esc</kbd></button></div>
   </div>
@@ -324,6 +364,7 @@ body:not(.touch) .optCtrl{display:none}
    <button class="btn gold" id="pResume"><span data-i="resume">Resume</span><kbd>P · Esc</kbd></button><br>
    <button class="btn" id="pRestart"><span data-i="restart">Restart Stage</span><kbd>R</kbd></button><br>
    <button class="btn back" id="pMap"><span data-i="retreat">Retreat to the Road</span><kbd>B</kbd></button><br>
+   <button class="btn sm" id="pStats"><span data-i="stats">Prince Stats</span><kbd>S</kbd></button><br>
    <button class="btn sm optMusic">Music: ON</button><button class="btn sm optSfx">Effects: ON</button><button class="btn sm optBgm">BGM</button><br><button class="btn sm optGfx">Graphics: Auto</button><button class="btn sm optCtrl">Touch buttons: 100%</button>
    <div class="vol"><span data-i="music">Music</span> <input type="range" class="volM" min="0" max="100"></div>
    <div class="vol"><span data-i="sfx">Effects</span> <input type="range" class="volS" min="0" max="100"></div>
@@ -333,6 +374,10 @@ body:not(.touch) .optCtrl{display:none}
  <div id="bar"></div>
  <div id="tip"></div>
  <button id="rallyBtn"></button>
+ <div id="skBar"></div>
+ <div id="skLearn"></div>
+ <div id="statsOv" class="ov"><div class="panel"><h3 data-i="statsH">THE PRINCE</h3><div id="statsBody"></div><div style="text-align:center"><button class="btn sm back" id="stClose"><span data-i="stClose">Close</span><kbd>S · Esc</kbd></button></div></div></div>
+ <div id="dailyOv" class="ov"><div class="panel"><h3 data-i="dailyH">TODAY'S BOON</h3><div id="dailyBody"></div><div style="text-align:center"><button class="btn sm back" id="dlClose"><span data-i="stClose">Close</span><kbd>Esc</kbd></button></div></div></div>
  <button id="pauseBtn"><span data-i="pauseBtn">❚❚ Pause</span><kbd>P</kbd></button>
  <div id="touch"><div id="stick"><div id="knob"></div></div><div class="tb" id="tHeal2" data-i="heal">HEAL</div><div class="tb" id="tHeal" data-i="heal">HEAL</div><div class="tb" id="tAtk" data-i="strike">STRIKE</div><div class="tb" id="tUlt" data-i="ult">SURGE</div></div>
  <div id="ver"></div>
@@ -342,6 +387,7 @@ body:not(.touch) .optCtrl{display:none}
 <script src="js/i18n.js"></script>
 <script src="js/art.js"></script>
 <script src="js/audio.js"></script>
+<script src="js/skills.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

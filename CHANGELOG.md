@@ -1,5 +1,24 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.7.0 — 2026-12-28 · Prince skills Z X C V (Extreme), Today's Boon, prince stats (S), reinforcement caches, heal while moving
+Operator asked for 7 things.
+
+- **Prince skills (Extreme only).** One more skill opens with each chapter: stages 1–10 Z · 11–20 Z X · 21–30 Z X C · 31–40 all four. A gold popup "A new skill learned!" shows the first time each one opens. Effects follow the skill design folder (MD spec + art book); the numbers are tuned to this game, where the prince's basic hit is 100%:
+  - **Z · Prince's Strike** — 3 golden crescent waves, 150% each (450% to the first foe hit). Each wave cuts up to 5 foes and loses 20% for every foe it has already cut. Cooldown 8 s.
+  - **X · Prince's Dash** — dashes 330 px the way you are moving, leaving blue afterimages. 120% to everything on the path and a 120% shockwave at the end. The prince can't be hit while dashing. Cooldown 8 s.
+  - **C · Royal Blessing** — violet rune circle, a crown and a light pillar. 50% damage and a 1.5 s stun to nearby foes (bosses 0.4 s, Tyrant Prince 0.8 s), then prince attack +50% for 8 s. Cooldown 18 s.
+  - **V · Phoenix Wings** — the prince leaps on wings of flame (can't be hit in the air), lands and sets off 3 fire rings of 200% each (bosses ×0.6). A phoenix rises from the impact. Cooldown 24 s.
+  - Skill bar at the bottom right with the key, a cooldown sweep and the stage each locked skill opens at. On phones the 4 slots sit next to STRIKE and work by touch.
+  - Bot sims (Extreme, all upgrades 10, no Legacy, 2 runs per stage): without skills 61/80 wins, 186 prince falls, 114 s average. With skills: 75/80 wins, 22 falls, 84 s. Boss stages 20 and 40 are still the hardest.
+- **Today's Boon** (title ▸ "Today's Boon", key D). Enter today's date as YYMMDD to get **ally attack +15%** or **ally damage taken −15%** for 20 real minutes. Once a day, by the device clock. Seven days in a row raises it to 20%. The title button glows while today's boon is unclaimed, and a timer chip shows in battle.
+- **Prince stats panel** (S on the title, map, armory, units and result screens; P → S in battle, because S moves the prince). Shows HP, attack (and boosted attack), crit chance, defence, speed, heal rate, Surge multiplier, active boons, and every skill with its cooldown or unlock stage.
+- **Lucky Caches can now bring reinforcements.** 7 new results summon free popular mercenaries around the prince: 2 Sun Priestesses, 2 Ember Magi, 1 Stone Bastion, 1 Ballista, 2 Gryphon Riders, 1 Minotaur or 2 Aurelian Dragons (29.4% in all), with a light pillar and a banner. The Field Events page lists all 7.
+- **Heal while moving.** Holding Q (or HEAL) no longer stops the prince: he walks at full speed while healing (it already worked with attacking).
+- **Thunder Crag rain** now falls in its own direction: every streak points the way it moves, in 3 depth layers, and splashes on the ground.
+- **Armory: sticky header.** The title and shard count stay at the top while you scroll. Descriptions now wrap only between meaning units, never in the middle of a phrase.
+- The Legacy stat "Royal Strike" is renamed **Keen Eye** so it doesn't share a name with skill Z.
+- Sim flags `&sk=0` (no skills) and `&daily=atk|def`; regression test grows to 48 checks.
+
 ## v0.6.0 — 2026-12-27 · Royal Legacy (4 new Extreme armory stats), two-row armory ranks, business strategy on the dashboard
 Operator asked for 4 things.
 

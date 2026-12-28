@@ -1,6 +1,6 @@
 // WANDERING PRINCE — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.6.0';
+const GAME_VER = '0.7.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -255,7 +255,7 @@ const UPGRADES = [
 ];
 // v0.6.0 Royal Legacy: a third shard sink that opens with Extreme (10 ranks, 3 shards each) and counts only in Extreme
 const LEGACY = [
- {k:'fang',name:'Royal Strike',desc:'Prince critical chance +2% per rank'},
+ {k:'fang',name:'Keen Eye',desc:'Prince critical chance +2% per rank'},
  {k:'might',name:'Surge Might',desc:'Prince Surge fills 3% faster and strikes 8% harder per rank'},
  {k:'spoils',name:'Spoils of War',desc:'Gold from defeated enemies +5% per rank'},
  {k:'rhythm',name:'Battle Rhythm',desc:'Mercenary attack speed +2.5% per rank'},
