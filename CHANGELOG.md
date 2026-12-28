@@ -12,6 +12,7 @@ Operator asked for 2 things after comparing the in-game skills with the GPT art 
   - When a skill is cast, the battlefield behind the units dims for a moment (longer for C and V) so the skill stands out; C and V also flash the screen and V adds a short hit-stop on landing.
 - **Skill bar moved to the top right**, under the Pause button, so it never covers the battlefield or the units. It stays clear of the boss bar on every screen width. Phone slots are a little bigger (50 px).
 - Regression test grows to 49 checks (art-book icons, bar position, effect pictures).
+- **Phones get the same look.** Devices without canvas blur (older iPhone Safari) now get the same glow by shrinking and stretching the picture back, instead of a weaker look; the blur check tests real pixels. Only the skills open on the stage are drawn ahead, so phones wait less at the start. Checked on a phone-sized screen: all four skill buttons cast by touch, and both glow methods look the same. The phone app cache is refreshed (wc-0.7.1-b).
 
 ## v0.7.0 — 2026-12-28 · Prince skills Z X C V (Extreme), Today's Boon, prince stats (S), reinforcement caches, heal while moving
 Operator asked for 7 things.
