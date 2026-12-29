@@ -1,5 +1,25 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.9.0 — 2026-12-29 · Azrakael's last phase, a harder Army of Death, physically based light, smoother battles
+Operator asked for 10 things after playing Impossible stages 1–40.
+
+- **No more win past a living boss.** Cerberus' Hell Charge used to carry him behind the player's army, which then walked into the enemy gate while he was still alive. The charge is shorter now and pushes every mercenary back with it. The same rule covers Abyss Step, and no mercenary can walk past any living boss.
+- **The Army of Death is bigger and stronger**: soldiers ×2 in size (bosses, the Giant of Bones and the Archfiend ×1.3), HP ×1.5, attack ×1.3. The number of soldiers per stage is unchanged; they come at shorter intervals.
+- **War supplies and Soul Essence** (added to keep Impossible clearable): more starting gold and gold income in Impossible, and later chapters pay more essence (first clear 4 / 7 / 10 / 13, again 2 / 4 / 6 / 8). Stages already cleared are paid the difference once.
+- **Azrakael's last phase.** At 0 HP the Monarch rises again as **Azrakael, the Twisted Monarch**: 120,000 HP, attack ×1.5, no fixed skill order. Each skill is announced with a cut-in and a progress chip:
+  - Procession of Fallen Kings — calls the boss of chapter I, II or III (half HP, one signature skill), 25 s cooldown
+  - Rays of Annihilation — a random number of magic circles open at the enemy gate and fire across the whole map
+  - Death Scythe — a map-sized reaper swings; 30–50% of max HP
+  - Real Meteor — covers the whole map, with much stronger neon marks
+  - The Last Apocalypse — everything in front of him, floor to ceiling; 40% of max HP. The ground behind him is safe
+- **Physically based light.** Units, props and battlefields are lit by a WebGL pass (normal, roughness, metal and shade per pixel, a sun with cast shadows, colour grading per battlefield). `?pbr=0` turns it off.
+- **Smoother with many units.** The slowdown came from redrawing every unit from vector strokes on every frame. Units are now drawn from prepared pictures: 54 units on an Intel UHD 620 went from 86 ms to 41 ms per frame on average. The battlefield is prepared while the briefing is open, so the first battle starts sooner, and a retry starts at once.
+- **Aurelian Dragon's Sun Breath** is a flame that sprays forward from the mouth instead of a straight beam.
+- **Sun Priestess' healing zone** is a faint turning magic circle instead of a dashed ring.
+- **Ending credits** play on the stage-40 battlefield of the difficulty just finished.
+- **Bot sims** (Impossible, armory 10, Legacy 10, affordable engravings, 5 runs per stage): 138/200 wins (69%); v0.8.0 was 74/80 (92%). Extreme is unchanged (119/120).
+- Tests: `smoke_dk.py` gains a `lord` part (13 checks); the test browser uses the real GPU.
+
 ## v0.8.0 — 2026-12-29 · Impossible difficulty: the Army of Death, 4 art-book bosses, the Death Archfiend, Transcendence
 Operator asked for a difficulty beyond Extreme, with a new army, bosses that follow the art book, a rival "Death Archfiend" and armory stats that keep growing.
 

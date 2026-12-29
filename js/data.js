@@ -1,6 +1,6 @@
 // WANDERING PRINCE — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.8.0';
+const GAME_VER = '0.9.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -183,8 +183,9 @@ const DIFFS = {
  hard:   {hp:[1.65,-.009], dmg:[1.42,-.007], inc:[1.26,-.0035], start:1.25, elite:.008,eliteFrom:10, tower:true, towerX:380, towerGap:1.4, towerDmg:.05},
  // v0.5.0 Extreme: new battlefields, every mercenary unsealed, a wider enemy pool, a rival Tyrant Prince every 5th stage, Meteor Rain + Lucky Caches
  extreme:{hp:[2.5,-.009], dmg:[1.95,-.007], inc:[1.45,-.0035], start:1.4, elite:.012,eliteFrom:5, tower:true, towerX:380, towerGap:1.25, towerDmg:.06, allUnits:true, wide:3, rival:true, omen:true},
- // v0.8.0 Impossible: the Army of Death (its units already have 150–180% of the Ash Host's HP and attack), the Death Archfiend every 5th stage
- impossible:{hp:[2.5,-.005], dmg:[1.95,-.004], inc:[2.3,.04], start:2.8, host:1.9, bossHost:[.6,.5,.3,.3], ease:{14:.7,15:.65}, elite:.018,eliteFrom:3, tower:true, towerX:380, towerGap:1.25, towerDmg:.06, allUnits:true, wide:3, fiend:true, omen:true},
+ // v0.8.0 Impossible: the Army of Death (its units already have more than twice the Ash Host's HP and attack; pace and bigGap: how close together they march), the Death Archfiend every 5th stage
+ impossible:{hp:[2.5,-.005], dmg:[1.95,-.004], inc:[3.5,.06], start:2.8, pace:.6, bigGap:6, bossMarch:{pace:.75,bigGap:8,inc:[2.6,.045]}, supply:[1.15,1.4,1.45,1.5, 2,1.9,1.7,1.55], supplyAt:{5:1.85,14:1.9,15:2.35,16:1.9,17:1.65,24:1.6,25:1.9,27:1.7,29:1.95,31:1.75,32:1.65,40:1.75},   // supply: gold income by chapter (field stages, then boss stages) and for single hard stages
+   host:1.9, bossHost:[.6,.5,.3,.3], ease:{14:.7,15:.65}, elite:.018,eliteFrom:3, tower:true, towerX:380, towerGap:1.25, towerDmg:.06, allUnits:true, wide:3, fiend:true, omen:true},
 };
 // v0.5.0 the rival: a dark mirror of the prince (stats are set in battle relative to your own prince)
 const TYRANT_LOOK = {skin:'#d8a888',arm:'#2a1418',trim:'#d8402a',cloth:'#1a0c10',helm:'crown',wpn:'royal',cape:'#6a0a12',hair:'#0e0a0a',glow:'#ff3a2a'};

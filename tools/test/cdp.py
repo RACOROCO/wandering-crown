@@ -11,7 +11,7 @@ with socket.socket() as _s: _s.bind(('127.0.0.1', 0)); PORT = _s.getsockname()[1
 def start():
     ud = tempfile.mkdtemp(prefix='wc_chrome_')
     p = subprocess.Popen([CHROME, '--headless=new', f'--remote-debugging-port={PORT}', f'--user-data-dir={ud}',
-        '--autoplay-policy=no-user-gesture-required', '--window-size=1280,720', '--disable-gpu', '--allow-file-access-from-files', 'about:blank'],
+        '--autoplay-policy=no-user-gesture-required', '--window-size=1280,720', *(['--disable-gpu'] if os.environ.get('WC_CPU') else ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist']), '--allow-file-access-from-files', 'about:blank'],
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for _ in range(50):
         try:
@@ -46,7 +46,9 @@ class C:
             time.sleep(1)
         (OUT / name).write_bytes(base64.b64decode(r['data']))
     def nav(s, url, wait=1.5):
-        s.call('Page.navigate', url=url); t = time.time()
+        s.ev('window.__old=1'); s.call('Page.navigate', url=url); t0 = time.time()
+        while time.time() - t0 < 40 and not s.ev("!window.__old&&document.readyState==='complete'&&typeof MODE!=='undefined'"): time.sleep(.1)
+        t = time.time()   # the page is ready; now let it run for the time asked for
         while time.time() - t < wait: s.ev('1'); time.sleep(.1)
     def wait(s, sec):
         t = time.time()

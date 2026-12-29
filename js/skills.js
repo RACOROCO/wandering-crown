@@ -113,7 +113,7 @@ const SKB={}; let SKB_F=null;
 function skCan(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
 function skRng(s){ let x=s*2654435761>>>0||1; return ()=>{ x^=x<<13; x^=x>>>17; x^=x<<5; return ((x>>>0)%100000)/100000; }; }
 // real test: blur one dot and look for colour beside it (a property that merely reads back is not enough)
-function skFilterOK(){ try{ if(typeof Q!=='undefined'&&Q.get('bloom')==='0') return false; const c=skCan(9,9), t=c.getContext('2d'); if(!('filter' in t)) return false;
+function skFilterOK(){ try{ if(typeof Q!=='undefined'&&Q.get('bloom')==='0') return false; const c=skCan(9,9), t=c.getContext('2d',{willReadFrequently:true}); if(!('filter' in t)) return false;
  t.filter='blur(2px)'; t.fillStyle='#fff'; t.fillRect(4,4,1,1); return t.getImageData(1,4,1,1).data[3]>0; }catch(e){ return false; } }
 function skBake(key,w,h,fn,bloom){
  if(SKB[key]) return SKB[key];
@@ -245,7 +245,7 @@ function sprBlast(){ return skBake('blast',520,380,g=>{ const r=skRng(29), cx=26
  for(let i=0;i<50;i++){ const an=-Math.PI*r(), d=60+r()*200; g.fillStyle=r()<.5?'#ffe08a':'#ff7a30'; g.beginPath(); g.arc(cx+Math.cos(an)*d*1.2,by+Math.sin(an)*d,1+r()*2.6,0,TAU); g.fill(); }
 },[[16,.9],[6,.6]]); }
 // only the skills open on this stage are drawn ahead (phones: less wait at the start); the rest draw on first use
-function skPrebake(){ const t0=performance.now(), n=skCount(G.s);
+function skPrebake(n){ const t0=performance.now(); n=n||skCount(G.s);
  sprCres(); sprHit('#ffe27a');
  if(n>1){ sprStreak(); sprAura(); sprXBurst(); sprHit('#9adfff'); }
  if(n>2){ sprRuneO(); sprRuneI(); sprCrown(); sprPillar(); }
