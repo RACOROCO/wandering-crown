@@ -1,6 +1,6 @@
 // WANDERING PRINCE — data: units, motions, enemies, stages
 'use strict';
-const GAME_VER = '0.7.1';
+const GAME_VER = '0.8.0';
 let FONT = '"Gungsuh","GungSeo","궁서","궁서체","Batang","Times New Roman",serif';
 // v0.1.5: battlefield cut to 2/5 (3400 -> 1360) and every unit marches 25% faster (UNIT_SPD)
 const WORLD = 1360, TITLE_W = 3400, UNIT_SPD = 1.25, LANE_TOP = 400, LANE_BOT = 582, BASE_VW = 1280, VH = 720;
@@ -183,6 +183,8 @@ const DIFFS = {
  hard:   {hp:[1.65,-.009], dmg:[1.42,-.007], inc:[1.26,-.0035], start:1.25, elite:.008,eliteFrom:10, tower:true, towerX:380, towerGap:1.4, towerDmg:.05},
  // v0.5.0 Extreme: new battlefields, every mercenary unsealed, a wider enemy pool, a rival Tyrant Prince every 5th stage, Meteor Rain + Lucky Caches
  extreme:{hp:[2.5,-.009], dmg:[1.95,-.007], inc:[1.45,-.0035], start:1.4, elite:.012,eliteFrom:5, tower:true, towerX:380, towerGap:1.25, towerDmg:.06, allUnits:true, wide:3, rival:true, omen:true},
+ // v0.8.0 Impossible: the Army of Death (its units already have 150–180% of the Ash Host's HP and attack), the Death Archfiend every 5th stage
+ impossible:{hp:[2.5,-.005], dmg:[1.95,-.004], inc:[2.3,.04], start:2.8, host:1.9, bossHost:[.6,.5,.3,.3], ease:{14:.7,15:.65}, elite:.018,eliteFrom:3, tower:true, towerX:380, towerGap:1.25, towerDmg:.06, allUnits:true, wide:3, fiend:true, omen:true},
 };
 // v0.5.0 the rival: a dark mirror of the prince (stats are set in battle relative to your own prince)
 const TYRANT_LOOK = {skin:'#d8a888',arm:'#2a1418',trim:'#d8402a',cloth:'#1a0c10',helm:'crown',wpn:'royal',cape:'#6a0a12',hair:'#0e0a0a',glow:'#ff3a2a'};
@@ -216,7 +218,7 @@ const XCHAPTERS = [
  {name:'The Eclipse Citadel',num:'IV',sky:['#020104','#1e0610','#6a1420'],sun:'#000000',sunY:190,far:'#0c0408',mid:'#180a0e',ground:['#2e1c1c','#140c0c'],dust:'rgba(255,90,70,',prop:'brazier',fx:'eclipse',
   intro:'The sun went black over the Tyrant\'s citadel. Here the two princes settle what the fire began.'},
 ];
-function CH(i){ return i>=4?XCHAPTERS[i-4]:CHAPTERS[i]; }
+function CH(i){ return i>=8?ICHAPTERS[i-8]:i>=4?XCHAPTERS[i-4]:CHAPTERS[i]; }   // 8–11: v0.8.0 Impossible (death.js)
 
 const STAGE_NAMES = [
  'The Last Ember','Dust Road','The Dry Well','Crows at Dusk','Broken Milestone','The Shepherd\'s Ruin','Wind of Exile','The Long Ridge','Ash Hollow','The Bone Colossus',

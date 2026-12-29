@@ -51,7 +51,7 @@ try:
     tabs = c.ev("[...document.querySelectorAll('#diffTabs .dtab')].map(b=>b.className.includes('locked')?0:1).join('')")
     c.ev("document.querySelectorAll('#diffTabs .dtab')[1].click()"); c.wait(.2)
     note = c.ev("$('mapDiffNote').textContent") or ''
-    check('map: Easy/Hard open, Extreme locked; Hard selectable', tabs == '110' and c.ev("SAVE.diff") == 'hard', f"tabs {tabs} diff {c.ev('SAVE.diff')} note {note[:40]}")
+    check('map: Easy/Hard open, Extreme + Impossible locked; Hard selectable', tabs == '1100' and c.ev("SAVE.diff") == 'hard', f"tabs {tabs} diff {c.ev('SAVE.diff')} note {note[:40]}")
     c.shot('map_hard.png')
     c.ev("startBattle(35)"); c.wait(.5)
     check('Hard battle multipliers + items', c.ev("G.dk") == 'hard' and c.ev("G.hm") > 1.3 and c.ev("G.rally") == 1 and c.ev("G.prince.def.look===SUN_LOOK"), f"rally {c.ev('G.rally')}")

@@ -227,6 +227,8 @@ const SFX = {
  boom(){ if(!sfxOK('boom',.1)) return; const t=AUD.ctx.currentTime; nz(t,.7,'lowpass',500,.6,.35,null,80); tone(t,.5,'sine',70,.4,30); },
  cast(){ if(!sfxOK('cast',.1)) return; const t=AUD.ctx.currentTime; [880,1320,1760].forEach((f,i)=>tone(t+i*.04,.35,'sine',f,.04,f*1.02,AUD.sfxRev)); },
  heal(){ if(!sfxOK('heal',.25)) return; const t=AUD.ctx.currentTime; [587,740,880,1175].forEach((f,i)=>{ tone(t+i*.06,.5,'sine',f,.05); tone(t+i*.06,.5,'sine',f,.03,null,AUD.sfxRev); }); },
+ // v0.8.0: a funeral bell with a rising breath — every strong boss attack is announced by it
+ dkWarn(){ if(!sfxOK('dkWarn',.25)) return; const t=AUD.ctx.currentTime; [98,147.5,196,263].forEach((f,i)=>tone(t,1.3-i*.2,'sine',f,.13-i*.025,f*.985,AUD.sfxRev)); tone(t,.6,'triangle',523,.035,null,AUD.sfxRev); nz(t,.7,'bandpass',300,2,.1,null,1500); },
  roar(){ if(!sfxOK('roar',.4)) return; const t=AUD.ctx.currentTime; tone(t,.9,'sawtooth',90,.12,55); nz(t,.9,'lowpass',700,1,.2,null,200); },
  summon(tier){ if(!sfxOK('summon',.08)) return; const t=AUD.ctx.currentTime; const hi=tier>=11;
   const c=AUD.ctx; const lp=c.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=hi?1800:1100; lp.connect(AUD.sfx); lp.connect(AUD.sfxRev);

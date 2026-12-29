@@ -15,14 +15,14 @@ const SK_Z = {m:1.5, hits:3, gap:.13, speed:960, range:480, pierce:5, fall:.2}; 
 const SK_X = {m:1.2, dist:330, dur:.24, endR:125};                  // dash 120% on the way + 120% shockwave at the end; untouchable while dashing
 const SK_C = {m:.5, r:250, stun:1.5, atk:.5, dur:8};                // stun 1.5 s (boss 0.4 s, rival 0.8 s), prince attack +50% for 8 s
 const SK_V = {m:2, pulses:3, gap:.32, r:300, boss:.6};              // leap, land: 3 fire pulses × 200% (boss ×0.6); untouchable in the air
-function skOn(){ return !!(G&&G.dk==='extreme'&&!(SIM&&Q.get('sk')==='0')); }
-function skCount(s){ return Math.min(4,Math.floor((s-1)/10)+1); }
+function skOn(){ return !!(G&&isX(G.dk)&&!(SIM&&Q.get('sk')==='0')); }
+function skCount(s,dk){ if((dk||(G&&G.dk))==='impossible') return 4; return Math.min(4,Math.floor((s-1)/10)+1); }
 function skUnlocked(i){ return skOn()&&i<skCount(G.s); }
 function skInit(){ G.sk={cd:[0,0,0,0],flash:[0,0,0,0],bless:0,dash:null,leap:null,waves:[],pulses:[],ghosts:[],fx:[],casts:0,hits:0,dim:0,dimT:0,dimA:0}; if(!SIM&&skOn()) skPrebake(); skHud(true); skLearnCheck(); }
 function skBusy(){ return !!(G&&G.sk&&(G.sk.dash||G.sk.leap)); }
 function princeAtkMul(){ return G&&G.sk&&G.sk.bless>0?1+SK_C.atk:1; }
 function princeCrit(){ return G.buffs.crit>0||Math.random()<.12+.02*(G.up.fang||0); }
-function skHit(P,f,m,o){ G.sk.hits++; return damage(P,f,P.dmg*m*princeAtkMul(),Object.assign({crit:princeCrit(),prince:1},o)); }
+function skHit(P,f,m,o){ G.sk.hits++; return damage(P,f,P.dmg*m*princeAtkMul()*G.tr.arts,Object.assign({crit:princeCrit(),prince:1},o)); }
 function skFx(f){ if(SIM) return; f.t=0; G.sk.fx.push(f); if(G.sk.fx.length>90) G.sk.fx.shift(); }
 
 /* ================= skills: casting ================= */
@@ -31,7 +31,8 @@ function skCast(i){
  if(!skUnlocked(i)) return false;
  const P=G.prince, S=G.sk;
  if(P.dead||P.stun>0||skBusy()||S.cd[i]>0){ if(!SIM) SFX.deny(); return false; }
- S.cd[i]=SK[i].cd; S.flash[i]=.4; S.casts++;
+ S.cd[i]=SK[i].cd*G.tr.cd; S.flash[i]=.4; if(i===1||i===3) P.root=0;   // v0.8.0: dash and leap break a hold
+  S.casts++;
  [skZ,skX,skC,skV][i](P);
  if(!SIM) skDim([.24,.3,.62,1.1][i],[.26,.3,.42,.5][i]);   // v0.7.1: the field dims for a moment so the skill stands out
  return true;
@@ -383,12 +384,12 @@ let SKB_KEY='';
 function skHud(rebuild){
  const bar=$('skBar'); if(!bar) return;
  const on=MODE==='battle'&&skOn()&&!SIM; bar.style.display=on?'flex':'none'; if(!on){ SKB_KEY=''; return; }
- if(rebuild||!bar.children.length){ bar.innerHTML=SK.map((d,i)=>`<div class="sk" data-i="${i}" style="--c:${d.col}"><img src="${skIcon(i,96)}" alt=""><i class="cdv"></i><b class="cdn"></b><kbd>${d.k}</kbd><span class="lk"></span></div>`).join('');
-  for(const el of bar.children) el.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); audInit(); skCast(+el.dataset.i); }); SKB_KEY=''; }
+ if(rebuild||!bar.children.length){ bar.innerHTML=SK.map((d,i)=>`<div class="sk" data-n="${i}" style="--c:${d.col}"><img src="${skIcon(i,96)}" alt=""><i class="cdv"></i><b class="cdn"></b><kbd>${d.k}</kbd><span class="lk"></span></div>`).join('');
+  for(const el of bar.children) el.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); audInit(); skCast(+el.dataset.n); }); SKB_KEY=''; }
  const S=G.sk; if(!S) return; const n=skCount(G.s); let key='';
  for(let i=0;i<4;i++) key+=(i<n?1:0)+':'+Math.ceil(S.cd[i]*10)+':'+(S.flash[i]>0?1:0)+'|';
  if(key===SKB_KEY) return; SKB_KEY=key;
- [...bar.children].forEach((el,i)=>{ const lock=i>=n, cd=S.cd[i], max=SK[i].cd;
+ [...bar.children].forEach((el,i)=>{ const lock=i>=n, cd=S.cd[i], max=SK[i].cd*G.tr.cd;
   el.classList.toggle('lock',lock); el.classList.toggle('ready',!lock&&cd<=0); el.classList.toggle('fl',S.flash[i]>0);
   el.style.setProperty('--p',lock?100:Math.round(cd/max*100));
   el.querySelector('.cdn').textContent=!lock&&cd>0?(cd<1?cd.toFixed(1):Math.ceil(cd)):'';
@@ -464,11 +465,11 @@ function statsCtx(){
 }
 function princeStats(){
  const c=statsCtx(), up=upEff(c.dk), P=c.live?G.prince:null;
- const mhp=P?P.mhp:Math.round(480*(1+.15*up.vigor)*(1+c.s*.02)), hp=P?P.hp:mhp, atk=P?P.dmg:26*(1+.12*up.blade)*(1+c.s*.025);
+ const T=trFor(c.dk), mhp=P?P.mhp:Math.round(Math.round(480*(1+.15*up.vigor)*(1+c.s*.02))*T.will), hp=P?P.hp:mhp, atk=P?P.dmg:26*(1+.12*up.blade)*(1+c.s*.025)*T.edge;
  const db=dailyBoon(), bless=c.live&&G.sk&&G.sk.bless>0;
  const crit=c.live&&G.buffs.crit>0?100:(12+2*(up.fang||0));
  const atkM=(bless?1+SK_C.atk:1)*(db&&db.k==='atk'?1+db.p:1)*(c.live&&G.buffs.fury>0?1.2:1);
- const defT=1-(1-.2)*(db&&db.k==='def'?1-db.p:1)*(c.live&&G.buffs.guard>0?.8:1);
+ const defT=1-(1-.2)*T.ward*(db&&db.k==='def'?1-db.p:1)*(c.live&&G.buffs.guard>0?.8:1);
  const spd=178*(c.live&&G.buffs.gale>0?2:1), heal=HEAL_PER_G*(1+.15*up.mend);
  const surgeM=(itemOn('sunCrown')?1.15:1)*(1+.03*(up.might||0));
  return {c,mhp,hp,atk,atkM,crit,defT,spd,heal,surgeM,db,bless,up};
@@ -490,7 +491,7 @@ function buildStats(){
  const bf=[]; if(s.db) bf.push(L(s.db.k==='def'?'dailyDef':'dailyAtk',Math.round(s.db.p*100))+(s.db.left!=null?` (${Math.ceil(s.db.left/60)}${L('st_min')})`:'')); if(s.bless) bf.push(L('sk_C')+' +50%');
  if(c.live) for(const k of ['fury','guard','crit','gale']) if(G.buffs[k]>0) bf.push(L('bf_'+k));
  html+=`<h5>${L('st_buffs')}</h5><p>${bf.length?bf.join('  ·  '):L('st_none')}</p>`;
- const n=c.dk==='extreme'?skCount(c.s):0;
- html+=`<h5>${L('st_skills')}</h5>`+(c.dk!=='extreme'?`<p>${L('st_skX')}</p>`:`<div class="stSk">`+SK.map((d,i)=>`<div class="${i<n?'':'off'}"><img src="${skIcon(i,64)}" alt=""><b style="color:${d.col}">${d.k} · ${L('sk_'+d.k)}</b><small>${L('skd_'+d.k)}</small><em>${i<n?L('st_cd',d.cd):L('skFrom',d.from)}</em></div>`).join('')+`</div>`);
+ const n=isX(c.dk)?skCount(c.s,c.dk):0;
+ html+=`<h5>${L('st_skills')}</h5>`+(!isX(c.dk)?`<p>${L('st_skX')}</p>`:`<div class="stSk">`+SK.map((d,i)=>`<div class="${i<n?'':'off'}"><img src="${skIcon(i,64)}" alt=""><b style="color:${d.col}">${d.k} · ${L('sk_'+d.k)}</b><small>${L('skd_'+d.k)}</small><em>${i<n?L('st_cd',+(d.cd*trFor(c.dk).cd).toFixed(1)):L('skFrom',d.from)}</em></div>`).join('')+`</div>`);
  $('statsBody').innerHTML=html;
 }

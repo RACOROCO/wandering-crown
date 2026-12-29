@@ -1,5 +1,26 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.8.0 — 2026-12-29 · Impossible difficulty: the Army of Death, 4 art-book bosses, the Death Archfiend, Transcendence
+Operator asked for a difficulty beyond Extreme, with a new army, bosses that follow the art book, a rival "Death Archfiend" and armory stats that keep growing.
+
+- **Impossible** opens after Extreme stage 40 (map tab 4, key 4). Four new battlefields — Gate of Hell, Spires of Black Magic, Graveyard of the Sky, Throne of the End. All four prince skills work from stage 1. To look around before clearing Extreme, add `?open=impossible` to the address: every Impossible stage is open and nothing is saved.
+- **The Army of Death: 12 new soldiers**, all original designs — Gravecrawler, Skull Thrower, Shroud Pikeman, Coffin Bearer, Ribbow Archer, Headless Reaver, Nightmare Lancer, Bell Necromancer, Tomb Hulk, Ossuary Mortar, Wailing Reaper, Death Marshal. HP and attack are 157–176% of the same-tier Ash Host unit.
+- **Undying.** A soldier killed by a mercenary may stand up once more with 45% HP where violet fire burns. A foe slain by the prince never rises.
+- **4 chapter bosses drawn after the operator's art book**, each with its own moves, floor marks and effects. HP and attack are about 150% of the Extreme boss of the same chapter:
+  - **Cerberus of the Hell Gate** (10) — Triple Devour, Hell Roar, Hellfire Breath (the heart lies bare after it: damage ×1.5), Hell Charge, Open the Hell Gate.
+  - **Morgath, the Dark Wizard** (20) — Soul Orb, Meteor Shower, Apocalypse, Summon Giant of Bones, Soul Bind, Corpse Burst.
+  - **Varganon, Colossus of Ruin** (30) — Grave Fist, Falling Gravestones, Brand of Gravity, Slam of Ruin, Soul Harvest (hit him hard to break it), Funeral of the Earth.
+  - **Azrakael, Monarch of the End** (40) — Reaper's Sentence, Eclipse of Death, Soul Prison, Descent of the Dead, Black Chalice (break the shield in 6 s), Judgement of the Throne, Declaration of the End (three waves over the whole field, with safe circles).
+  - Strong attacks always mark the ground first. Bosses change phase at the yellow lines on the boss bar.
+- **The Death Archfiend** comes for the prince on every 5th stage (0:22, or 1:10 on boss stages) with four skills of his own: Soul Crescents, Abyss Step, Grasp of the Dead, Eclipse of the Dead King. Defeating him gives 250 gold, Surge +40% and +1 Soul Essence on victory.
+- **Transcendence** — six armory stats with no last rank, after the Royal Legacy. Impossible clears pay Soul Essence (first clear 4, again 2, 3 stars +1, boss stage +2, Archfiend +1; 3 spare shards = 1). Every 10th rank is a breakthrough worth 3 extra ranks. Counts only in Impossible.
+- **Bot sims** (Impossible, armory 10, Legacy 10, 4 runs per stage): 139/160 wins with the engravings a player could afford by each stage, 30/80 without any. Extreme is unchanged (74/80; it was 75/80).
+- **Field Events page has two tabs**: Random Events and The Army of Death.
+- **Fixed**
+  - The "Prince Stats" buttons on the title, map and pause screens showed the result-screen text ("Time {0} · Kills {1}…") since v0.7.0.
+  - Changing the language during a battle turned the four skill icons into the numbers 0–3.
+- Tests: new `tools/test/smoke_dk.py` (23 checks, `ui` and `boss` parts can run side by side) next to the 49 checks of `smoke.py`. Each test browser now gets its own free port. Sim flags `tr=<rank>|auto` and `dd=`.
+
 ## v0.7.1 — 2026-12-28 · Art-book skill icons, stronger skill effects, skill bar moved to the top right
 Operator asked for 2 things after comparing the in-game skills with the GPT art book.
 

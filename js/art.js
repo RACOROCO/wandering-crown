@@ -448,7 +448,7 @@ function drawMachine(g,L,p,ph,moving,o){
 
 /* ---------------- unit dispatch ---------------- */
 function drawBody(g,def,p,ph,moving,o){
- const L=def.look;
+ const L=def.look; if(DK_BODY[def.body]){ drawDkBody(g,def,p,ph,moving,o); return; }   // v0.8.0 Army of Death
  switch(def.body){
   case 'human': drawHuman(g,L,p,ph,moving,o); break;
   case 'horse': drawMount(g,L,p,ph,moving,false,o); break;
@@ -468,7 +468,7 @@ function bodyScale(def){
 const WS=1.2;
 function hgt(def){ return bodyHeight(def)*WS; }
 function bodyHeight(def){
- return ({human:56,horse:84,warg:66,gryphon:92,golem:96,minotaur:104,wraith:72,dragon:120,machine:50}[def.body]||56)*bodyScale(def);
+ return ({human:56,horse:84,warg:66,gryphon:92,golem:96,minotaur:104,wraith:72,dragon:120,machine:50}[def.body]||(DK_BODY[def.body]||{h:56}).h)*bodyScale(def);
 }
 
 // portrait cache
@@ -479,11 +479,11 @@ function portrait(def,w,h){
  g.scale(2,2);
  const bh = bodyHeight(def);
  let s = Math.min((h-10)/bh, 1.35);
- if(def.body==='dragon') s*=.72; if(def.body==='gryphon') s*=.9; if(def.body==='horse'||def.body==='warg') s*=.95;
+ if(def.body==='dragon') s*=.72; if(def.body==='gryphon') s*=.9; if(def.body==='horse'||def.body==='warg'||def.body==='dkr'||def.body==='dkk') s*=.95; if(def.body==='cerb'||def.body==='varg') s*=.82; if(def.body==='azra') s*=.92;
  g.translate(w/2 - (def.body==='dragon'?4*s:0), h-6);
  g.scale(s*bodyScale(def), s*bodyScale(def));
  const p=poseOf(null,0,def.look.wpn);
- const isE = def.id>100 || (typeof ENEMIES!=='undefined' && ENEMIES.indexOf(def)>=0);
+ const isE = def.id>100 || DK_BODY[def.body] || (typeof ENEMIES!=='undefined' && ENEMIES.indexOf(def)>=0);
  drawBody(g,def,p,0,false,{time:.6,enemy:isE});
  return PORTRAITS[key]=c;
 }
@@ -494,6 +494,7 @@ function drawProj(g,pr){
  g.save(); g.translate(pr.x,pr.y-pr.z);
  const ang = Math.atan2(pr.vy - pr.vz, pr.vx);
  switch(pr.kind){
+  case 'skull': case 'soularrow': case 'headstone': dkProj(g,pr,ang); break;
   case 'arrow': g.rotate(ang); g.strokeStyle='#d8c8a0'; g.lineWidth=1.4; line(g,-12,0,6,0); g.fillStyle='#aaa'; g.beginPath(); g.moveTo(6,-2); g.lineTo(10,0); g.lineTo(6,2); g.fill(); g.fillStyle='#e8e0d0'; g.fillRect(-12,-2,4,1.2); g.fillRect(-12,.8,4,1.2); break;
   case 'bolt': g.rotate(ang); g.strokeStyle='#c8c8c8'; g.lineWidth=2.2; line(g,-10,0,6,0); g.fillStyle='#eee'; g.beginPath(); g.moveTo(6,-2.6); g.lineTo(11,0); g.lineTo(6,2.6); g.fill(); break;
   case 'spear': g.rotate(ang); g.strokeStyle='#8a6a40'; g.lineWidth=3.4; line(g,-26,0,12,0); g.fillStyle='#ddd'; g.beginPath(); g.moveTo(12,-4); g.lineTo(22,0); g.lineTo(12,4); g.fill(); break;
@@ -518,6 +519,7 @@ function buildBackground(ch, seed, W){
  let gr=g.createLinearGradient(0,0,0,LANE_TOP+20); gr.addColorStop(0,C.sky[0]); gr.addColorStop(.62,C.sky[1]); gr.addColorStop(1,C.sky[2]);
  g.fillStyle=gr; g.fillRect(0,0,VW,VH);
  const sx=VW*.68, sy=C.sunY;
+ if(C.dk) dkSky(g,C,R,sx,sy); else {
  gr=g.createRadialGradient(sx,sy,10,sx,sy,260); gr.addColorStop(0,rgba(C.sun.length===7?C.sun:'#ffffff',.55)); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,VW,VH);
  if(FX==='eclipse'){ // black sun with a burning corona
   gr=g.createRadialGradient(sx,sy,40,sx,sy,120); gr.addColorStop(0,'rgba(255,120,80,.9)'); gr.addColorStop(.25,'rgba(255,60,40,.35)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; circ(g,sx,sy,120);
@@ -530,10 +532,12 @@ function buildBackground(ch, seed, W){
  if(ch===2||ch===3||FX==='storm'||FX==='eclipse'||FX==='twilight'){ g.fillStyle='rgba(255,255,255,.5)'; for(let i=0;i<60;i++) g.fillRect(R()*VW,R()*200,1.2,1.2); }
  // clouds
  for(let i=0;i<7;i++){ g.fillStyle=`rgba(255,240,220,${.04+R()*.06})`; const cx=R()*VW, cy=40+R()*200; for(let j=0;j<5;j++) ell(g,cx+j*40-80,cy+R()*10,90,10+R()*8); }
+ }
  bg.sky=sky;
  // far mountains (parallax .15)
  const fw = Math.ceil(VW + W*.15)+40;
  const far=document.createElement('canvas'); far.width=fw; far.height=260; g=far.getContext('2d');
+ if(C.dk) dkFar(g,C,R,fw); else {
  g.fillStyle=C.far; g.beginPath(); g.moveTo(0,260);
  let y=150; for(let x=0;x<=fw;x+=24){ y+= (R()-.5)*30; y=Math.max(40,Math.min(210,y)); if(ch===1&&R()<.15) y=120+R()*20; g.lineTo(x,y); }
  g.lineTo(fw,260); g.closePath(); g.fill();
@@ -544,13 +548,15 @@ function buildBackground(ch, seed, W){
  if(FX==='eclipse'){ // the Tyrant's citadel on the horizon
   const cx=fw*.55; g.fillStyle='#050203'; for(let i=0;i<7;i++){ const tx2=cx-190+i*62, th=90+((i*53)%70); g.fillRect(tx2,260-th,30,th); g.beginPath(); g.moveTo(tx2-6,260-th); g.lineTo(tx2+15,260-th-34); g.lineTo(tx2+36,260-th); g.fill();
    g.fillStyle='rgba(255,60,40,.85)'; g.fillRect(tx2+12,260-th+20,5,8); g.fillRect(tx2+12,260-th+44,5,8); g.fillStyle='#050203'; } }
+ }
  gr=g.createLinearGradient(0,60,0,260); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(1,rgba(C.sky[2],.35)); g.fillStyle=gr; g.fillRect(0,0,fw,260);
  bg.far=far;
  // mid mesas (parallax .4)
  const mw=Math.ceil(VW+W*.4)+40;
  const mid=document.createElement('canvas'); mid.width=mw; mid.height=200; g=mid.getContext('2d');
+ if(C.dk) dkMid(g,C,R,mw); else {
  g.fillStyle=C.mid; g.beginPath(); g.moveTo(0,200);
- let x=0; y=150;
+ let x=0, y=150;
  while(x<mw){ const kind=R(); if(kind<.25){ const w=80+R()*160, h=60+R()*70; g.lineTo(x,y); g.lineTo(x+14,200-h); g.lineTo(x+w-14,200-h); g.lineTo(x+w,y); x+=w; } else { x+=40+R()*60; y=130+R()*50; g.lineTo(x,y); } }
  g.lineTo(mw,200); g.closePath(); g.fill();
  // silhouettes on mid layer
@@ -561,6 +567,7 @@ function buildBackground(ch, seed, W){
   else if(C.prop==='crystal'){ g.beginPath(); g.moveTo(px-8,200); g.lineTo(px,py-14); g.lineTo(px+8,200); g.fill(); }
   else if(C.prop==='spike'||C.prop==='brazier'){ g.beginPath(); g.moveTo(px-6,200); g.lineTo(px,py-20); g.lineTo(px+6,200); g.fill(); }
   else { g.fillRect(px,py+10,6,30); g.fillRect(px+14,py+18,6,22); g.fillRect(px-2,py+8,24,4); }
+ }
  }
  bg.mid=mid;
  // ground strip & props (world coordinates)
@@ -578,6 +585,7 @@ function buildBackground(ch, seed, W){
  if(FX==='lava'){ for(let i=0;i<14;i++){ let x=R()*512, y=R()*gt.height; g.strokeStyle='rgba(255,90,30,.55)'; g.lineWidth=1.5+R()*1.5; g.beginPath(); g.moveTo(x,y); for(let j=0;j<5;j++){ x+=(R()-.3)*40; y+=(R()-.5)*14; g.lineTo(x,y); } g.stroke(); g.strokeStyle='rgba(255,200,90,.35)'; g.lineWidth=.8; g.stroke(); } }
  if(FX==='storm'){ for(let i=0;i<10;i++){ g.fillStyle='rgba(150,210,240,.07)'; ell(g,R()*512,R()*gt.height,20+R()*40,3+R()*4); } }
  if(FX==='twilight'){ for(let i=0;i<40;i++){ g.fillStyle='rgba(30,16,12,.25)'; g.fillRect(R()*512,R()*gt.height,6+R()*10,2); } }
+ if(C.dk) dkGround(g,C,R,512,gt.height);
  // worn path
  g.fillStyle='rgba(255,240,210,.05)'; g.fillRect(0,(LANE_TOP+LANE_BOT)/2-LANE_TOP+20-30,512,60);
  bg.groundTile=gt;
@@ -596,6 +604,7 @@ function drawProp(g,pr,C,t){
    drawGlow(g,0,-18,22,'#7fe3ff',.35*fl); break; }
   case 'brazier': { const fl=.7+.3*Math.sin(t*9+pr.x); g.fillStyle='#120a0a'; g.fillRect(-2,-26,4,26); g.beginPath(); g.moveTo(-10,-26); g.lineTo(10,-26); g.lineTo(6,-34); g.lineTo(-6,-34); g.fill();
    drawGlow(g,0,-40,24,'#ff4a20',.7*fl); g.fillStyle='#ffb040'; g.beginPath(); g.moveTo(-5,-34); g.quadraticCurveTo(0,-34-18*fl,5,-34); g.fill(); break; }
+  case 'grave': case 'soulpyre': case 'hellspike': dkProp(g,pr,C,t); break;
   case 'spike': g.fillStyle='#120a0c'; g.beginPath(); g.moveTo(-8,0); g.lineTo(-2,-48); g.lineTo(4,0); g.fill(); g.beginPath(); g.moveTo(2,0); g.lineTo(10,-30); g.lineTo(14,0); g.fill(); break;
   case 'bones': g.fillStyle='#e8e0cc'; ell(g,0,-4,7,5); g.strokeStyle='#e8e0cc'; g.lineWidth=2; for(let i=0;i<4;i++) line(g,8+i*4,-2,8+i*4,-10); line(g,8,-6,22,-6); break;
   case 'rock': g.fillStyle=shade(C.ground[1],-.25); g.beginPath(); g.moveTo(-14,0); g.lineTo(-10,-10); g.lineTo(2,-14); g.lineTo(12,-6); g.lineTo(14,0); g.closePath(); g.fill(); g.fillStyle=shade(C.ground[0],.08); g.beginPath(); g.moveTo(-10,-10); g.lineTo(2,-14); g.lineTo(0,-6); g.fill(); break;

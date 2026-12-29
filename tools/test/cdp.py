@@ -5,7 +5,8 @@ CHROME = os.environ.get('CHROME') or next((p for p in [r"C:\Program Files\Google
 GAME = pathlib.Path(os.environ.get('WC_GAME') or pathlib.Path(__file__).resolve().parents[2] / 'WanderingCrown.html').resolve().as_uri()
 OUT = pathlib.Path(os.environ.get('WC_OUT') or pathlib.Path(tempfile.gettempdir()) / 'wc_test') / (sys.argv[1] if len(sys.argv) > 1 else 'run'); OUT.mkdir(parents=True, exist_ok=True)
 import random
-PORT = random.randint(9400,9900)
+import socket
+with socket.socket() as _s: _s.bind(('127.0.0.1', 0)); PORT = _s.getsockname()[1]   # a free port, so tests can run side by side
 
 def start():
     ud = tempfile.mkdtemp(prefix='wc_chrome_')
@@ -39,7 +40,10 @@ class C:
         r = s.call('Runtime.evaluate', expression=expr, awaitPromise=aw, returnByValue=True)
         return r.get('result', {}).get('value') if isinstance(r, dict) else r
     def shot(s, name):
-        r = s.call('Page.captureScreenshot', format='png')
+        for _ in range(3):   # a busy computer can miss one frame
+            r = s.call('Page.captureScreenshot', format='png')
+            if 'data' in r: break
+            time.sleep(1)
         (OUT / name).write_bytes(base64.b64decode(r['data']))
     def nav(s, url, wait=1.5):
         s.call('Page.navigate', url=url); t = time.time()
