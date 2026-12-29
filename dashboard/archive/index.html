@@ -8,7 +8,7 @@ h2{font-size:18px;color:#fff;border-bottom:1px solid rgba(127,227,255,.25);paddi
 ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monospace;color:#9fe8ff;background:rgba(127,227,255,.1);padding:0 4px;border-radius:4px}
 .q{border-left:3px solid #7fe3ff;padding:4px 10px;background:rgba(127,227,255,.07);border-radius:0 8px 8px 0}
 .st{font-size:11px;font-weight:700;padding:0 6px;border-radius:5px;margin-right:4px}.st.ok{background:#1f8f5a;color:#fff}.st.on{background:#2f8fd8;color:#fff}.st.no{background:#b3261e;color:#fff}</style></head><body><div class="wrap"><header><h1>방랑의 왕관 · 일일 개발 아카이브</h1><p>날짜별 운영자 지시 · 배포 버전 · 커밋 · 결정 필요 · 다음 할 일 (최신순 5일)</p></header><nav><a href="#d2026-12-29">2026-12-29</a><a href="#d2026-12-28">2026-12-28</a><a href="#d2026-12-26">2026-12-26</a><a href="#d2026-12-16">2026-12-16</a><a href="#d2026-12-15">2026-12-15</a></nav><article id="d2026-12-29"><h2>2026-12-29 · 방랑의 왕관 일일 아카이브</h2>
-<p class="q">v0.8.0 임파서블 배포 후 v0.9.0 — 아즈라켈 라스트 페이즈, 죽음의 군세 상향, 사실적 빛 표현, 렉 개선, v0.9.1 보스 처치 후 느려짐 수정</p>
+<p class="q">임파서블 난이도 출시(v0.8.0) → 라스트 페이즈 · 빛 표현(v0.9.0) → 플레이 녹화 기반 수정(v0.9.1), 모바일 배포 확인</p>
 <h3>운영자 지시</h3>
 <ul>
 <li><b>DIR-01</b> <span class="st ok">완료</span> [1차] 익스트림 다음 난이도 「임파서블」 형성
@@ -87,6 +87,14 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <ul>
 <li>보고: 치유 마법진 · 브레스 겹침 밝기, 타이틀 안내 줄바꿈만 수정</li>
 </ul></li>
+<li><b>DIR-20</b> <span class="st ok">완료</span> [4차] GitHub 최신화로 모바일 패치
+<ul>
+<li>보고: 배포 주소를 휴대폰 크기 · 터치 조건으로 열어 v0.9.1, 앱 캐시 갱신, 스킬 터치, 보스 처치 후 속도 복귀(1.2초)를 확인. 실제 기기 시험은 아님</li>
+</ul></li>
+<li><b>DIR-21</b> <span class="st ok">완료</span> [4차] 대시보드 최신화
+<ul>
+<li>보고: 개발 현황 · 벤치마크 기록 · 일일 아카이브 갱신</li>
+</ul></li>
 </ul>
 <h3>오늘 배포한 버전</h3>
 <h4>v0.9.1 — 2026-12-29 · Full speed again after a boss kill, Army of Death back to 1.2× size</h4>
@@ -125,11 +133,12 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li><b>Fixed</b></li>
 <li>Tests: new <code>tools/test/smoke_dk.py</code> (23 checks, <code>ui</code> and <code>boss</code> parts can run side by side) next to the 49 checks of <code>smoke.py</code>. Each test browser now gets its own free port. Sim flags <code>tr=&lt;rank&gt;|auto</code> and <code>dd=</code>.</li>
 </ul>
-<h3>커밋 (3건)</h3>
+<h3>커밋 (4건)</h3>
 <ul>
 <li>19:32 <code>962d8a8</code> v0.8.0 Impossible difficulty: Army of Death, 4 art-book bosses, Death Archfiend, Transcendence</li>
 <li>19:34 <code>313a983</code> Dashboard: 12/29 archive</li>
 <li>22:29 <code>2002802</code> v0.9.0 Azrakael&#x27;s last phase, stronger Army of Death, physically based light, smoother battles</li>
+<li>23:25 <code>f912aa5</code> v0.9.1 Full speed after a boss kill, Army of Death at 1.2x size, healing circles no longer stack to white</li>
 </ul>
 <h3>확인한 것</h3>
 <ul>
@@ -141,21 +150,25 @@ ul{margin:4px 0;padding-left:20px}li{margin:2px 0}code{font:12px Consolas,monosp
 <li>v0.9.0: smoke 5개 파트 전부 통과, smoke_dk 37/37 통과</li>
 <li>v0.9.0 임파서블 봇 시뮬 138/200승(69%), v0.8.0은 74/80승(92%). 익스트림 119/120승</li>
 <li>v0.9.1: 회귀 시험 전부 통과, 임파서블 봇 123/200승</li>
+<li>모바일 배포본(844×390, 터치): v0.9.1 실행, 오류 0건, 앱 캐시 wc-0.9.1</li>
+<li>보스 처치 9초 뒤 게임 속도: 수정 전 35% → 수정 후 3초 뒤 100%</li>
 </ul>
 <h3>남은 문제</h3>
 <ul>
 <li>v0.7.0부터 능력치 버튼 문구가 깨져 있던 버그 · 전투 중 언어 변경 시 스킬 아이콘이 숫자로 바뀌던 버그 수정</li>
-<li>임파서블 24 · 30 · 35스테이지는 봇이 5판 중 1승 — 실제 플레이 후 조정</li>
 <li>유닛 50기 이상에서 내장 그래픽 기준 초당 약 25~30장</li>
+<li>임파서블 봇 승률 62%(123/200). 14 · 27 · 29 · 31스테이지가 5판 중 1승으로 가장 낮음</li>
+<li>실제 휴대폰에서의 속도는 아직 재지 못함</li>
+<li>구글 드라이브 업로드 대기 항목 1개(12/28자)가 남아 있음</li>
 </ul>
 <h3>결정 필요</h3>
 <ul>
-<li>임파서블 난도 보정 여부 (권장: 실제 플레이 후)</li>
-<li>오늘의 전장 · 유료화 방향 승인 (12/27부터 대기)</li>
+<li>임파서블 난도 보정 여부 (권장: 보스 스테이지를 직접 해 본 뒤)</li>
+<li>「오늘의 전장」 · 유료화 방향 승인 (12/27부터 대기, 권장: 「오늘의 전장」 먼저)</li>
 </ul>
 <h3>다음 할 일</h3>
 <ul>
-<li>자가검진 3건 (미결리스트)</li>
+<li>보스 스테이지 플레이 녹화 확인</li>
 <li>2027-01-03 벤치마크 재점검</li>
 </ul>
 <h3>그날 대시보드 스냅숏</h3>
