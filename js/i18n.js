@@ -577,3 +577,5 @@ function setLang(l){
  if(typeof SAVE!=='undefined'){ SAVE.lang=l; persist(); }
  applyLang(); if(typeof syncSettings==='function') syncSettings();
 }
+// v0.9.1: the key hint on the title breaks between keys, never inside one
+UI.keys=UI.keys.map(s=>s.split(' &nbsp;·&nbsp; ').map(x=>'<span style="white-space:nowrap">'+x+'</span>').join(' &nbsp;·&nbsp; '));

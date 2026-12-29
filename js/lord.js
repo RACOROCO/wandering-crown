@@ -3,7 +3,7 @@
 'use strict';
 
 /* ================= Army of Death v0.9.0: bigger, tougher, harder hitting, faster marching ================= */
-const DK_SIZE=2, DK_BSIZE=1.3, DK_HPX=1.5, DK_ATKX=1.3;   // relative to v0.8.0
+const DK_SIZE=1.2, DK_BSIZE=1.2, DK_HPX=1.5, DK_ATKX=1.3;   // relative to v0.8.0 (v0.9.1: every size back to 1.2, was 2 and 1.3)
 for(const d of [...DEATH,DKX.whelp]) d.sz*=DK_SIZE;
 for(const d of [DKX.giant,FIEND,...Object.values(DBOSSES)]) d.sz*=DK_BSIZE;
 for(const d of [...DEATH,...Object.values(DKX),...Object.values(DBOSSES)]){ d.hp=Math.round(d.hp*DK_HPX); d.dmg=Math.round(d.dmg*DK_ATKX*10)/10; }
@@ -35,7 +35,7 @@ function spawnMini(u,def,x,y){
 function dkRebirth(u){
  u.hp=1; u.dead=false; u.inv=99; u.act=null; u.stagger=0; u.shield=0; u.shieldT=0; u.expose=0; u.stun=0; u.reborn=1; u.reb={t:0,x0:u.x,x1:Math.min(u.x,1130),i:0}; G.dth.z.length=0; G.dth.wells.length=0; G.dth.hy=null; G.reborn=(G.reborn||0)+1;
  G.gold+=300; G.surge=Math.min(100,G.surge+50); dkThrowBack(u.x-420,WORLD,170);
- if(!SIM){ skDim(REB_T,.62); SFX.roar(); SFX.skVBoom(0); G.shake=20; G.slow=.5; G.flashS=.4; G.flashC=DC.soul; setBanner(L('rebA'),L('rebB'),2.1); addText(u.x,u.y-hgt(u.def)*.6,'+300','#f0c860',20); }
+ if(!SIM){ skDim(REB_T,.62); SFX.roar(); SFX.skVBoom(0); G.shake=20; slowMo(.5); G.flashS=.4; G.flashC=DC.soul; setBanner(L('rebA'),L('rebB'),2.1); addText(u.x,u.y-hgt(u.def)*.6,'+300','#f0c860',20); }
 }
 const REB_BAKE=[()=>sprSoft(TW),()=>sprFlame(TW,0),()=>sprFlame(TW,1),()=>sprFlame(TW,2),()=>sprDRune(TW),()=>sprShard(TW),()=>sprJudge(TW),()=>sprDMeteor(TW),()=>sprDCres(TW),()=>sprGiant(),()=>sprGScythe(),()=>sprPortal(),()=>sprMoon(),()=>sprShard(DC.hell),()=>sprDRune(DC.hell),()=>sprClaw(DC.hell),()=>sprClaw(DC.soul),()=>sprDMeteor(DC.soul),()=>portrait(TWISTED,48,40),()=>portrait(TWISTED,150,120),()=>sprBrokenRing()];
 function updRebirth(u,dt){

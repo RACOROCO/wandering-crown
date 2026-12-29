@@ -227,16 +227,20 @@ function drawBuffs(g){
 }
 // v0.4.0: Sun Priestess healing zone — a very faint aura, and a '+' on the prince while he stands inside one
 function drawHealAura(g){
- const P=G.prince; let inZone=0;
+ const P=G.prince, seen=[]; let inZone=0;
  for(const u of G.units){ if(u.dead||u.side!==0||!u.healer) continue; const r=u.healR, ry=r*.7;
   if(!P.dead&&Math.abs(P.x-u.x)<=r&&Math.abs(P.y-u.y)<ry) inZone++;   // v0.5.0: zones stack (each priestess heals on her own)
-  if(u.x+r<G.camX||u.x-r>G.camX+VW) continue;
-  const pul=.5+.5*Math.sin(G.t*2+u.id);
+  // v0.9.1: priestesses standing together share one circle, and circles that still overlap split the light, so a crowd never burns the ground white
+  const lead=seen.find(o=>Math.abs(o.x-u.x)<r*.62&&Math.abs(o.y-u.y)<ry*.8); if(!lead) seen.push(u);
+  u.auA=clamp((u.auA==null?(lead?0:1):u.auA)+(lead?-.05:.05),0,1);
+  if(u.auA<=0||u.x+r<G.camX||u.x-r>G.camX+VW) continue;
+  let near=0; for(const o of seen) if(o!==u&&Math.abs(o.x-u.x)<r*1.7) near+=.55;
+  const dim=u.auA/(1+near), pul=.5+.5*Math.sin(G.t*2+u.id);
   // v0.9.0: two faint layers of a sun circle, turning against each other; where it reaches the horizon it thins out in steps instead of being cut off
-  const C=pbHealCircle(), s=r/276, top=LANE_TOP-18, N=u.y-ry<top+44?5:1;
-  for(let i=0;i<N;i++){ g.save(); g.beginPath(); g.rect(G.camX-60,top+i*11,VW+120,LANE_BOT+20-top-i*11); g.clip(); g.translate(u.x,u.y); g.scale(1,ry/r); g.globalCompositeOperation='lighter';
-   g.globalAlpha=(.19+.05*pul)/N; g.save(); g.rotate(G.t*.16+u.id); g.scale(s,s); g.drawImage(C,-300,-300); g.restore();
-   g.globalAlpha=(.09+.05*(1-pul))/N; g.rotate(-G.t*.28); g.scale(s*.62,s*.62); g.drawImage(C,-300,-300); g.restore(); } }
+  const C=pbHealCircle(), s=r/276, top=LANE_TOP-18, N=u.y-ry<top+44?3:1;
+  for(let i=0;i<N;i++){ g.save(); g.beginPath(); g.rect(G.camX-60,top+i*18,VW+120,LANE_BOT+20-top-i*18); g.clip(); g.translate(u.x,u.y); g.scale(1,ry/r); g.globalCompositeOperation='lighter';
+   g.globalAlpha=(.19+.05*pul)*dim/N; g.save(); g.rotate(G.t*.16+u.id); g.scale(s,s); g.drawImage(C,-300,-300); g.restore();
+   g.globalAlpha=(.09+.05*(1-pul))*dim/N; g.rotate(-G.t*.28); g.scale(s*.62,s*.62); g.drawImage(C,-300,-300); g.restore(); } }
  G.inHeal=inZone>0; G.healStacks=inZone;
 }
 
@@ -416,7 +420,7 @@ function kill(f,src){
   G.gold+=bounty; G.kills++;
   if(!SIM){ addText(f.x,f.y-hgt(f.def)-20,'+'+bounty,'#f0c860',14); if(src&&src.isPrince) SFX.coin(); }
   if(f.mini&&!SIM){ G.shake=14; SFX.roar(); setBanner(L('miniDown',tx(f.def.name)),'',1.6); }
-  if(f.boss&&!f.mini&&!SIM){ G.shake=22; setBanner(L('victoryOver',tx(f.def.name)),L('hostWavers'),3); if(f.def.dkb){ G.slow=.35; G.flashS=.5; G.flashC=f.def.dkb==='cerb'?DC.hell:f.def.look.tw?TW:DC.soul; SFX.roar(); SFX.skVBoom(0); } for(let i=0;i<60;i++) addPart(f.x+rnd(-40,40),f.y,rnd(10,120),rnd(-200,200),rnd(-60,60),rnd(50,260),1.4,'#ffcf80',3,'ember'); }
+  if(f.boss&&!f.mini&&!SIM){ G.shake=22; setBanner(L('victoryOver',tx(f.def.name)),L('hostWavers'),3); if(f.def.dkb){ slowMo(.35); G.flashS=.5; G.flashC=f.def.dkb==='cerb'?DC.hell:f.def.look.tw?TW:DC.soul; SFX.roar(); SFX.skVBoom(0); } for(let i=0;i<60;i++) addPart(f.x+rnd(-40,40),f.y,rnd(10,120),rnd(-200,200),rnd(-60,60),rnd(50,260),1.4,'#ffcf80',3,'ember'); }
  }
  if(!SIM){ SFX.die(); const col=f.side?'#8a8480':'#c8b89a'; for(let i=0;i<10;i++) addPart(f.x+rnd(-8,8),f.y,rnd(5,hgt(f.def)*.8),rnd(-50,50),rnd(-20,20),rnd(10,70),.9,col,rnd(2,4),'ash'); }
 }
@@ -883,9 +887,9 @@ function drawFx(g,f){
 }
 // v0.9.0 Solar Breath: fire is poured out of the open mouth, rolls forward over the ground and burns out from behind
 function drawBreath(g,f,k){
- const S=pbBreath(f.col); if(!S) return false; const u=f.u, z=bodyScale(u.def)*depthScale(u.y)*WS, x=u.dead?f.x:u.x+f.dir*MOUTH[0]*z, y=(u.dead?f.y:u.y)+MOUTH[1]*z+(u.pbh||0)*z, i=Math.min(PB_BN-1,Math.floor(k*PB_BN)), W=f.r*1.85, H=W*S.fh/S.fw*.92, fade=k>.8?(1-k)/.2:1;
- g.save(); g.translate(x,y); g.scale(f.dir,1); g.rotate(.2+.03*Math.sin(f.t*13)); g.drawImage(S,(i%5)*S.fw,Math.floor(i/5)*S.fh,S.fw,S.fh,0,-H/2,W,H); g.globalCompositeOperation='lighter'; g.globalAlpha=.55; g.drawImage(S,(i%5)*S.fw,Math.floor(i/5)*S.fh,S.fw,S.fh,0,-H/2,W,H); g.globalAlpha=1;
- const m=Math.max(0,1-k*1.7); drawGlowA(g,8,0,46,f.col,m); drawGlowA(g,6,0,20,'#ffffff',m); g.save(); g.translate(W*Math.min(1,k*2)*.6,H*.34); g.scale(1,.3); drawGlowA(g,0,0,W*.55,f.col,.55*fade*Math.min(1,k*5)); g.restore(); g.restore(); return true;
+ const S=pbBreath(f.col); if(!S) return false; const u=f.u, z=bodyScale(u.def)*depthScale(u.y)*WS, x=u.dead?f.x:u.x+f.dir*MOUTH[0]*z, y=(u.dead?f.y:u.y)+MOUTH[1]*z+(u.pbh||0)*z, i=Math.min(PB_BN-1,Math.floor(k*PB_BN)), W=f.r*1.85, H=W*S.fh/S.fw*.92, fade=k>.8?(1-k)/.2:1; let nb=0; for(const o of G.fx) if(o.type==='breath') nb++; const glow=1/Math.max(1,nb);   // v0.9.1: several dragons share the glow
+ g.save(); g.translate(x,y); g.scale(f.dir,1); g.rotate(.2+.03*Math.sin(f.t*13)); g.drawImage(S,(i%5)*S.fw,Math.floor(i/5)*S.fh,S.fw,S.fh,0,-H/2,W,H); g.globalCompositeOperation='lighter'; g.globalAlpha=.55*glow; g.drawImage(S,(i%5)*S.fw,Math.floor(i/5)*S.fh,S.fw,S.fh,0,-H/2,W,H); g.globalAlpha=1;
+ const m=Math.max(0,1-k*1.7)*Math.sqrt(glow); drawGlowA(g,8,0,46,f.col,m); drawGlowA(g,6,0,20,'#ffffff',m); g.save(); g.translate(W*Math.min(1,k*2)*.6,H*.34); g.scale(1,.3); drawGlowA(g,0,0,W*.55,f.col,.55*glow*fade*Math.min(1,k*5)); g.restore(); g.restore(); return true;
 }
 const MOUTH=[97,-84];   // the open mouth of a dragon, body units
 function drawParts(g,dt){
@@ -1062,11 +1066,14 @@ function renderTitle(g,dt){
 }
 
 /* ================= main loop ================= */
+// v0.9.1: a short slow motion. It is timed on the real clock (hold .3 s, back to full speed at 1.1 s); before, only the end of the battle ever restored the speed
+function slowMo(v){ G.slow=G.slow0=v; G.slowT=0; }
+function slowTick(rdt){ if(G.over||G.slowT==null||G.slow>=1) return; G.slowT+=rdt; const q=clamp((G.slowT-.3)/.8,0,1); G.slow=G.slow0+(1-G.slow0)*q*q*(3-2*q); }
 function frame(ts){
  requestAnimationFrame(frame);
  PERF.t0=performance.now();
- let dt=Math.min(.05,Math.max(0,(ts-lastT)/1000)); lastT=ts; FRAME++;
- if(MODE==='battle'&&G&&!G.paused){
+ const rdt=Math.min(.25,Math.max(0,(ts-lastT)/1000)); let dt=Math.min(.05,rdt); lastT=ts; FRAME++;
+ if(MODE==='battle'&&G&&!G.paused){ slowTick(rdt);
   if(G.hitstop>0){ G.hitstop-=dt; }
   else { let sdt=dt*G.slow; if(G.over) G.slow=Math.min(1,G.slow+dt*.3);
    const n=Math.ceil(sdt/(1/60)); for(let i=0;i<n;i++) step(sdt/n); }

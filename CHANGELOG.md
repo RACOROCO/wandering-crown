@@ -1,5 +1,15 @@
 # WANDERING PRINCE — Patch Notes
 
+## v0.9.1 — 2026-12-29 · Full speed again after a boss kill, Army of Death back to 1.2× size
+Operator sent a gameplay recording (Impossible stage 26) and 3 requests.
+
+- **The game no longer stays slow after a boss dies.** Killing a chapter boss set the game speed to 35% (50% when Azrakael rises again), and only the end of the battle ever restored it. The slow motion is now timed on the real clock and is over after about 1.1 s.
+- **Army of Death size**: soldiers, bosses, the Giant of Bones and the Archfiend are all 1.2× their original v0.8.0 size (were 2× and 1.3×). HP, attack and pace are unchanged.
+- **Healing circles no longer burn the ground white.** Priestesses standing together share one circle, and overlapping circles split their light. The healing itself is unchanged. Several dragons breathing at once share the glow in the same way.
+- The key hint on the title screen breaks between keys instead of leaving one word alone.
+- Measured with the same 36-unit scene: 9 s after a boss kill the old version still ran at 35% speed although it drew 54 frames a second; now 100%. The healing circles cost only about 2 ms a frame.
+- **Bot sims** (Impossible, 5 runs per stage): 123/200 wins (138/200 before the size change).
+
 ## v0.9.0 — 2026-12-29 · Azrakael's last phase, a harder Army of Death, physically based light, smoother battles
 Operator asked for 10 things after playing Impossible stages 1–40.
 

@@ -53,13 +53,16 @@ try:
         c.nav(GAME + '?open=impossible', 1.2)
         c.ev("window.requestAnimationFrame=()=>0; window.BASE=s=>{ startBattle(s); G.wave=[]; G.queue=[]; G.rivalAt=-1; G.omenAt=[]; G.boxAt=[]; dkInit(); }; 1")
         r = c.ev("(()=>{const D={1:[200,18,1.12],9:[1650,44,1.06],12:[1950,90,1]}; const o=[]; for(const k in D){ const d=DEATH[k-1]; o.push(d.hp/D[k][0],d.dmg/D[k][1],d.sz/D[k][2]); } const B={10:[5500,90,1.32],40:[30800,134,1.3]}; for(const k in B){ const d=DBOSSES[k]; o.push(d.hp/B[k][0],d.dmg/B[k][1],d.sz/B[k][2]); } return o})()")
-        want = [1.5, 1.3, 2] * 3 + [1.5, 1.3, 1.3] * 2
-        check('Army of Death: size x2 (bosses x1.3), HP x1.5, attack x1.3 against v0.8.0', all(abs(a - b) < .02 for a, b in zip(r, want)), [round(x, 2) for x in r])
+        want = [1.5, 1.3, 1.2] * 5
+        check('Army of Death: size x1.2 (bosses too), HP x1.5, attack x1.3 against v0.8.0', all(abs(a - b) < .02 for a, b in zip(r, want)), [round(x, 2) for x in r])
         # the charge: nobody ends up behind the boss, and a living boss cannot be walked past
         r = c.ev("(()=>{BASE(10); const b=spawnEnemy(G.si.boss,700,490); updDkBoss(b,.001); b.gcd=99; b.hp=b.mhp=1e9; for(let i=0;i<8;i++){ const u=makeUnit(UNITS[i%15],0,520+i*18,410+i*22); u.hp=u.mhp=1e9; G.units.push(u); } G.prince.x=60; step(1/60); const x0=b.x; dkStart(b,'dash'); let lo=x0; for(let i=0;i<100;i++){ step(1/60); lo=Math.min(lo,b.x); } const behind=G.allies.filter(u=>!u.isPrince&&u.x>b.x).length; const mv=x0-lo; const m=G.allies.find(u=>!u.isPrince); m.x=WORLD+30; for(let i=0;i<90;i++) step(1/60); return [behind,Math.round(mv),G.over,m.x<b.x+1]})()")
         check('Hell Charge carries the army back; no win past a living boss', r[0] == 0 and r[1] > 150 and r[2] is None and r[3], r)
         r = c.ev("(()=>{BASE(10); G.wave=[{def:G.si.boss,at:99,boss:1}]; const u=makeUnit(UNITS[0],0,WORLD-30,480); u.hp=u.mhp=1e9; G.units.push(u); for(let i=0;i<90;i++) step(1/60); return [!!G.bossRef,G.over]})()")
         check('reaching the frontier early calls the boss out instead of winning', r[0] and r[1] is None, r)
+        # v0.9.1: slow motion at a boss kill and at the rebirth is over within 1.5 s of real time, even at 12 frames a second
+        r = c.ev("(()=>{const o=[]; for(const [st,fps] of [[20,60],[20,12],[40,30]]){ BASE(st); const b=spawnEnemy(G.si.boss,800,490); updDkBoss(b,.001); const w=spawnEnemy(DEATH[0],900,480); w.hp=1e9; kill(b); const s0=G.slow; let t=0; while(G.slow<1&&t<5){ slowTick(1/fps); t+=1/fps; } o.push([s0,+t.toFixed(2),G.over]); } return o})()")
+        check('boss kill: slow motion ends within 1.5 s', all(x[0] < .6 and x[1] <= 1.5 and x[2] is None for x in r), r)
         # pace: same soldiers, closer together
         r = c.ev("(()=>{const Q=k=>{ startBattle(17); G.rivalAt=-1; G.omenAt=[]; G.D=Object.assign({},G.D,k); const n=G.hostTotal; let c=0; const S=spawnEnemy; spawnEnemy=(...a)=>{c++; return S(...a)}; for(let i=0;i<30*60;i++){ for(const u of G.units) if(u.side===1) u.x=WORLD; G.prince.x=60; step(1/60);} spawnEnemy=S; return [n,c]; }; return [Q({}),Q({pace:1,bigGap:10,inc:[2.3,.04]})]})()")
         check('Army of Death marches closer together, same number in all', r[0][0] == r[1][0] and r[0][1] > r[1][1], r)
@@ -85,7 +88,7 @@ try:
     if PART in ('all', 'boss'):
         c.nav(GAME + '?open=impossible', 1.2)
         # every act of every boss, stepped quickly with real drawing every 6th frame
-        c.ev("window.requestAnimationFrame=()=>0; window.GO=(s,who,id)=>{ G.over=null; G.units=G.units.filter(u=>!u.boss&&!u.rival&&!u.called&&u.side===0); dkInit(); const P=G.prince; P.dead=false; P.x=520; P.y=500; P.hp=P.mhp; P.inv=0; P.stun=0; let u; if(who){ spawnFiend(); u=G.rival; u.x=640; u.phase=2; u.hp=u.mhp*.5; } else { u=spawnEnemy(G.si.boss,760,500); updDkBoss(u,.001); u.phase=u.def.phase.length; u.hp=u.mhp*.2; } u.gcd=99; u.stun=0; dkStart(u,id); const h=P.hp; let seen=0; for(let i=0;i<330;i++){ FRAME++; if(P.dead){P.dead=false;P.hp=P.mhp;} step(1/60); if(G.over) G.over=null; seen=Math.max(seen,G.dth.z.length+G.dth.fx.length); if(i%15===0) render(.25); } return seen; }; 1")
+        c.ev("window.requestAnimationFrame=()=>0; window.GO=(s,who,id)=>{ G.over=null; G.units=G.units.filter(u=>!u.boss&&!u.rival&&!u.called&&u.side===0); dkInit(); const P=G.prince; P.dead=false; P.x=520; P.y=500; P.hp=P.mhp; P.inv=0; P.stun=0; let u; if(who){ spawnFiend(); u=G.rival; u.x=640; u.phase=2; u.hp=u.mhp*.5; } else { u=spawnEnemy(G.si.boss,760,500); updDkBoss(u,.001); u.phase=u.def.phase.length; u.hp=u.mhp*.2; } u.gcd=99; u.stun=0; dkStart(u,id); const h=P.hp; let seen=0; for(let i=0;i<330;i++){ FRAME++; if(P.dead){P.dead=false;P.hp=P.mhp;} step(1/60); if(G.over) G.over=null; seen=Math.max(seen,G.dth.z.length+G.dth.fx.length+G.projs.length); if(i%15===0) render(.25); } return seen; }; 1")
         for s, k in ((10, 'cerb'), (20, 'morg'), (30, 'varg'), (40, 'azra'), (15, 'fiend')):
             c.ev(f"startBattle({s}); G.wave=[]; G.queue=[]; G.rivalAt=-1; G.omenAt=[]; for(let i=0;i<5;i++) G.units.push(makeUnit(UNITS[i],0,440+i*30,430+i*28)); 1")
             acts = c.ev(f"Object.keys(DKA.{k})"); n0 = len(c.logs); bad = [a for a in acts if not c.ev(f"GO({s},{1 if k=='fiend' else 0},'{a}')")]
